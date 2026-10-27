@@ -59,6 +59,7 @@ public class WorkstationRentalRequestService {
     private final PermissionService permissionService;
     private final WorkstationService workstationService;
     private final WorkstationOccupancyHistoryService historyService;
+    private final SeatMonthClaimService seatMonthClaimService;
 
     @Transactional
     public String create(String labNanoId, RentalRequestCreateRequest req) {
@@ -101,6 +102,10 @@ public class WorkstationRentalRequestService {
             this.itemRepository.save(item);
         }
         if (this.permissionService.has("workstation:rent:approve")) {
+            // 有审批权的人自建申请会直接通过，同样要先占位（走同一道护栏，不绕过）。
+            for (Workstation ws : workstations) {
+                this.seatMonthClaimService.claim(ws.getId(), r.getStartMonth(), r.getEndMonth(), r.getId());
+            }
             r.setStatus(RentalRequestStatus.APPROVED);
             r.setApproverUserId(SecurityContextUtil.currentUserId());
             r.setApprovedAt(LocalDateTime.now());
@@ -122,6 +127,13 @@ public class WorkstationRentalRequestService {
         List<Long> wsIds = items.stream().map(WorkstationRentalRequestItem::getWorkstationId).toList();
         if (this.itemRepository.countApprovedConflictsExcluding(r.getId(), wsIds, r.getStartMonth(), r.getEndMonth()) > 0L) {
             throw new BizException(ResultCode.BAD_REQUEST, "\u6240\u9009\u5de5\u4f4d\u5728\u6307\u5b9a\u6708\u4efd\u5185\u5df2\u6709\u5176\u4ed6\u5ba1\u6279\u901a\u8fc7\u7684\u6708\u79df\u7533\u8bf7\uff0c\u5b58\u5728\u51b2\u7a81");
+        }
+        // 唯一性护栏：先把 (workstation_id, month) 占位写进 claim 表，由主键保证原子性。
+        // 并发审批时后到的事务会撞主键 -> DuplicateKeyException -> BizException -> 整单回滚并保持 PENDING。
+        for (WorkstationRentalRequestItem item : items) {
+            String claimEnd = item.getEndMonth() != null && !item.getEndMonth().isBlank()
+                    ? item.getEndMonth() : r.getEndMonth();
+            this.seatMonthClaimService.claim(item.getWorkstationId(), r.getStartMonth(), claimEnd, r.getId());
         }
         r.setStatus(RentalRequestStatus.APPROVED);
         r.setApproverUserId(SecurityContextUtil.currentUserId());
@@ -184,6 +196,8 @@ public class WorkstationRentalRequestService {
                 throw new BizException(ResultCode.NO_PERMISSION, "\u5df2\u901a\u8fc7\u7684\u7533\u8bf7\u4ec5\u7ba1\u7406\u5458\u53ef\u53d6\u6d88");
             }
             List<WorkstationRentalRequestItem> items = this.itemRepository.findByRentalRequestId(r.getId());
+            // 已通过的申请被取消：释放 seat-month 占位，让该工位该月重新可租
+            this.seatMonthClaimService.release(r.getId());
             WorkstationRentalRequestService.StudentInfo studentInfo = WorkstationRentalRequestService.parseStudentInfo(r.getReason());
             if (studentInfo != null) {
                 for (WorkstationRentalRequestItem item : items) {
@@ -533,7 +547,7 @@ public class WorkstationRentalRequestService {
         }
     }
 
-    public WorkstationRentalRequestService(WorkstationRentalRequestRepository requestRepository, WorkstationRentalRequestItemRepository itemRepository, WorkstationOccupancyHistoryRepository historyRepository, WorkstationRepository workstationRepository, LabRepository labRepository, UserIdResolver userIdResolver, MentorGroupResolver mentorGroupResolver, PermissionService permissionService, WorkstationService workstationService, WorkstationOccupancyHistoryService historyService) {
+    public WorkstationRentalRequestService(WorkstationRentalRequestRepository requestRepository, WorkstationRentalRequestItemRepository itemRepository, WorkstationOccupancyHistoryRepository historyRepository, WorkstationRepository workstationRepository, LabRepository labRepository, UserIdResolver userIdResolver, MentorGroupResolver mentorGroupResolver, PermissionService permissionService, WorkstationService workstationService, WorkstationOccupancyHistoryService historyService, SeatMonthClaimService seatMonthClaimService) {
         this.requestRepository = requestRepository;
         this.itemRepository = itemRepository;
         this.historyRepository = historyRepository;
@@ -544,6 +558,7 @@ public class WorkstationRentalRequestService {
         this.permissionService = permissionService;
         this.workstationService = workstationService;
         this.historyService = historyService;
+        this.seatMonthClaimService = seatMonthClaimService;
     }
 
     private static LocalDateTime resolveOpenRentalEnd(WorkstationRentalRequestRepository repo, WorkstationOccupancyHistory h) {

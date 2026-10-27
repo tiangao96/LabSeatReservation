@@ -527,3 +527,20 @@ CREATE TABLE `workstation_rental_request_item` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
+-- ---------------------------------------------------------------------------
+-- seat-month 唯一性护栏（v1.1.0 新增）
+--
+-- 月租的冲突域是「工位 x 月份」的矩形；MySQL/MariaDB 无法对月份区间建唯一键，
+-- 因此把区间展开成 (workstation_id, month) 单元格，由本表主键保证唯一性。
+-- 写入点：WorkstationRentalRequestService#approve / #create(自审批分支)
+-- 释放点：WorkstationRentalRequestService#cancel(APPROVED 分支)
+-- 详见 docs/REPRODUCING.md 与 SeatMonthClaimService。
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `workstation_month_claim` (
+  `workstation_id` bigint(20) NOT NULL COMMENT '工位ID(逻辑外键 workstation)',
+  `month` char(7) NOT NULL COMMENT '占用月份 YYYY-MM',
+  `rental_request_id` bigint(20) NOT NULL COMMENT '月租申请ID(逻辑外键 workstation_rental_request)',
+  `sys_create_datetime` datetime NOT NULL DEFAULT current_timestamp() COMMENT '创建时间',
+  PRIMARY KEY (`workstation_id`,`month`),
+  KEY `idx_wmc_request` (`rental_request_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='工位-月份占位(月租互斥的唯一性护栏)';

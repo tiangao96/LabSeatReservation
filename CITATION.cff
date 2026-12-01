@@ -24,11 +24,11 @@ keywords:
   - web application
 preferred-citation:
   type: article
-  title: "Visualizing seat allocation and automating space-charge calculations in shared university laboratories: The LabSeatReservation platform"
+  title: "Concurrency-safe seat-month accounting for shared university laboratories: the LabSeatReservation platform"
   authors:
     - family-names: "Gao"
       given-names: "Tian"
-  journal: "SoftwareX"
+  journal: "PeerJ Computer Science"
   # volume: ""
   # issue: ""
   # year: 2026

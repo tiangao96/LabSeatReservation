@@ -8,6 +8,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.SQLRestriction;
 
@@ -31,6 +32,8 @@ extends BaseEntity {
     private LocalDateTime occupiedAt;
     private LocalDateTime releasedAt;
     private Integer durationMonths;
+    @Column(name="workstation_area_snapshot")
+    private BigDecimal workstationAreaSnapshot;
 
     public WorkstationOccupancyHistory() {
     }
@@ -105,6 +108,14 @@ extends BaseEntity {
 
     public void setDurationMonths(Integer durationMonths) {
         this.durationMonths = durationMonths;
+    }
+
+    public BigDecimal getWorkstationAreaSnapshot() {
+        return this.workstationAreaSnapshot;
+    }
+
+    public void setWorkstationAreaSnapshot(BigDecimal workstationAreaSnapshot) {
+        this.workstationAreaSnapshot = workstationAreaSnapshot;
     }
 
     public String toString() {

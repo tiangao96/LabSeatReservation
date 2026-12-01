@@ -10,8 +10,10 @@ import com.lab.module.workstation.entity.OccupancyType;
 import com.lab.module.workstation.entity.WorkstationOccupancyHistory;
 import com.lab.module.workstation.repository.WorkstationOccupancyHistoryRepository;
 import com.lab.module.workstation.repository.WorkstationRentalRequestRepository;
+import com.lab.module.workstation.repository.WorkstationRepository;
 import com.lab.module.workstation.service.RentalCalculator;
 import com.lab.module.workstation.service.WorkstationOccupancyHistoryService;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.List;
@@ -28,6 +30,7 @@ public class WorkstationOccupancyHistoryService {
     private final WorkstationRentalRequestRepository rentalRequestRepository;
     private final UserIdResolver userIdResolver;
     private final MentorGroupResolver mentorGroupResolver;
+    private final WorkstationRepository workstationRepository;
 
     @Transactional(propagation=Propagation.MANDATORY)
     public void startSegment(Long wsId, OccupancyType occType, OccupancySourceType src, Long sourceId, Long occupantMentorGroupId, Long occupantUserId) {
@@ -39,6 +42,7 @@ public class WorkstationOccupancyHistoryService {
         h.setOccupantMentorGroupId(occupantMentorGroupId);
         h.setOccupantUserId(occupantUserId);
         h.setOccupiedAt(LocalDateTime.now());
+        h.setWorkstationAreaSnapshot(this.resolveAreaSnapshot(wsId));
         this.historyRepository.save(h);
     }
 
@@ -66,6 +70,7 @@ public class WorkstationOccupancyHistoryService {
         h2.setOccupantMentorGroupId(occupantMentorGroupId);
         h2.setOccupantUserId(occupantUserId);
         h2.setOccupiedAt(occurredAt);
+        h2.setWorkstationAreaSnapshot(this.resolveAreaSnapshot(wsId));
         this.historyRepository.save(h2);
     }
 
@@ -77,6 +82,20 @@ public class WorkstationOccupancyHistoryService {
     @Transactional(readOnly=true)
     public OpenRentalInfo openRentalInfo(Long wsId) {
         return this.historyRepository.findFirstByWorkstationIdAndReleasedAtIsNullOrderByOccupiedAtDesc(wsId).filter(h -> h.getSourceType() == OccupancySourceType.RENTAL && h.getSourceId() != null).flatMap(h -> this.rentalRequestRepository.findById(h.getSourceId()).map(r -> new OpenRentalInfo(r.getId(), r.getStartMonth()))).orElse(null);
+    }
+
+    private BigDecimal resolveAreaSnapshot(Long wsId) {
+        List<Object[]> raw = this.workstationRepository.findWithLabRaw(wsId);
+        if (raw.isEmpty()) {
+            return null;
+        }
+        Object[] r = raw.get(0);
+        BigDecimal area = r[6] instanceof BigDecimal ? (BigDecimal) r[6] : null;
+        Integer capacity = r[7] instanceof Number ? ((Number) r[7]).intValue() : null;
+        if (area == null || area.signum() <= 0 || capacity == null || capacity <= 0) {
+            return null;
+        }
+        return RentalCalculator.workstationArea(area, capacity);
     }
 
     private void closeSegmentAt(WorkstationOccupancyHistory h, LocalDateTime endAt) {
@@ -109,11 +128,12 @@ public class WorkstationOccupancyHistoryService {
         return vo;
     }
 
-    public WorkstationOccupancyHistoryService(WorkstationOccupancyHistoryRepository historyRepository, WorkstationRentalRequestRepository rentalRequestRepository, UserIdResolver userIdResolver, MentorGroupResolver mentorGroupResolver) {
+    public WorkstationOccupancyHistoryService(WorkstationOccupancyHistoryRepository historyRepository, WorkstationRentalRequestRepository rentalRequestRepository, UserIdResolver userIdResolver, MentorGroupResolver mentorGroupResolver, WorkstationRepository workstationRepository) {
         this.historyRepository = historyRepository;
         this.rentalRequestRepository = rentalRequestRepository;
         this.userIdResolver = userIdResolver;
         this.mentorGroupResolver = mentorGroupResolver;
+        this.workstationRepository = workstationRepository;
     }
 
     public record OpenRentalInfo(Long rentalId, String startMonth) {

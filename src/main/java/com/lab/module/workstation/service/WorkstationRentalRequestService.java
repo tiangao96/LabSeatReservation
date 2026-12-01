@@ -282,7 +282,7 @@ public class WorkstationRentalRequestService {
             String wsCode = (String)r[2];
             String labNanoId = r[4] == null ? null : (String)r[4];
             String labName = r[5] == null ? null : (String)r[5];
-            BigDecimal area = WorkstationRentalRequestService.resolveRawArea((Object)r[6], (Object)r[7]);
+            BigDecimal area = h.getWorkstationAreaSnapshot();
             studentIds.add(h.getOccupantUserId());
             ItemAgg it = agg.computeIfAbsent(h.getOccupantUserId(), k -> new LinkedHashMap<Long, ItemAgg>()).computeIfAbsent(wsId, k -> new ItemAgg());
             YearMonth s = YearMonth.from(realStart);

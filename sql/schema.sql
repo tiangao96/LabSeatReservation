@@ -447,6 +447,7 @@ CREATE TABLE `workstation_occupancy_history` (
   `occupied_at` datetime NOT NULL COMMENT '本段开始时间',
   `released_at` datetime DEFAULT NULL COMMENT '本段结束时间(NULL=当前占用中)',
   `duration_months` int(11) DEFAULT NULL COMMENT '本段时长(月,闭区间含首尾月,不足一月算一月;释放时回填)',
+  `workstation_area_snapshot` decimal(10,2) DEFAULT NULL COMMENT '工位面积快照(m2)=lab.area/lab.capacity,创建记录时写入',
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键ID(自增)',
   `nano_id` varchar(21) NOT NULL COMMENT '对外业务ID(NanoId)',
   `sort` int(11) DEFAULT NULL COMMENT '排序',

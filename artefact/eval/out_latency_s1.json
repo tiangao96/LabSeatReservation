@@ -1,0 +1,186 @@
+{
+ "endpoints": [
+  "GET /api/labs",
+  "GET /api/workstations (200 rows)",
+  "GET /api/workstation-rental-requests",
+  "GET student usage (group)"
+ ],
+ "levels": [
+  {
+   "conc": 1,
+   "endpoint": "GET /api/labs",
+   "n": 400,
+   "rps": 397.9,
+   "p50": 2.2,
+   "p95": 3.5,
+   "p99": 5.9,
+   "mean": 2.4,
+   "errors": 0
+  },
+  {
+   "conc": 1,
+   "endpoint": "GET /api/workstations (200 rows)",
+   "n": 400,
+   "rps": 42.4,
+   "p50": 22.2,
+   "p95": 28.8,
+   "p99": 34.3,
+   "mean": 23.2,
+   "errors": 0
+  },
+  {
+   "conc": 1,
+   "endpoint": "GET /api/workstation-rental-requests",
+   "n": 400,
+   "rps": 567.4,
+   "p50": 1.6,
+   "p95": 2.1,
+   "p99": 5.4,
+   "mean": 1.7,
+   "errors": 0
+  },
+  {
+   "conc": 1,
+   "endpoint": "GET student usage (group)",
+   "n": 400,
+   "rps": 293.8,
+   "p50": 3.0,
+   "p95": 4.8,
+   "p99": 7.8,
+   "mean": 3.3,
+   "errors": 0
+  },
+  {
+   "conc": 4,
+   "endpoint": "GET /api/labs",
+   "n": 400,
+   "rps": 688.1,
+   "p50": 4.6,
+   "p95": 10.5,
+   "p99": 19.8,
+   "mean": 5.5,
+   "errors": 0
+  },
+  {
+   "conc": 4,
+   "endpoint": "GET /api/workstations (200 rows)",
+   "n": 400,
+   "rps": 73.8,
+   "p50": 50.4,
+   "p95": 88.9,
+   "p99": 134.0,
+   "mean": 52.8,
+   "errors": 0
+  },
+  {
+   "conc": 4,
+   "endpoint": "GET /api/workstation-rental-requests",
+   "n": 400,
+   "rps": 515.3,
+   "p50": 5.1,
+   "p95": 17.3,
+   "p99": 66.9,
+   "mean": 7.5,
+   "errors": 0
+  },
+  {
+   "conc": 4,
+   "endpoint": "GET student usage (group)",
+   "n": 400,
+   "rps": 312.5,
+   "p50": 10.0,
+   "p95": 24.1,
+   "p99": 54.8,
+   "mean": 12.3,
+   "errors": 0
+  },
+  {
+   "conc": 8,
+   "endpoint": "GET /api/labs",
+   "n": 400,
+   "rps": 834.9,
+   "p50": 8.0,
+   "p95": 17.8,
+   "p99": 31.1,
+   "mean": 9.0,
+   "errors": 0
+  },
+  {
+   "conc": 8,
+   "endpoint": "GET /api/workstations (200 rows)",
+   "n": 400,
+   "rps": 75.9,
+   "p50": 99.4,
+   "p95": 187.9,
+   "p99": 275.8,
+   "mean": 102.3,
+   "errors": 0
+  },
+  {
+   "conc": 8,
+   "endpoint": "GET /api/workstation-rental-requests",
+   "n": 400,
+   "rps": 772.3,
+   "p50": 7.3,
+   "p95": 24.0,
+   "p99": 31.2,
+   "mean": 9.8,
+   "errors": 0
+  },
+  {
+   "conc": 8,
+   "endpoint": "GET student usage (group)",
+   "n": 400,
+   "rps": 685.4,
+   "p50": 9.7,
+   "p95": 21.0,
+   "p99": 41.2,
+   "mean": 11.1,
+   "errors": 0
+  },
+  {
+   "conc": 16,
+   "endpoint": "GET /api/labs",
+   "n": 400,
+   "rps": 1013.7,
+   "p50": 13.2,
+   "p95": 31.6,
+   "p99": 40.7,
+   "mean": 15.0,
+   "errors": 0
+  },
+  {
+   "conc": 16,
+   "endpoint": "GET /api/workstations (200 rows)",
+   "n": 400,
+   "rps": 83.8,
+   "p50": 181.2,
+   "p95": 297.7,
+   "p99": 359.3,
+   "mean": 184.9,
+   "errors": 0
+  },
+  {
+   "conc": 16,
+   "endpoint": "GET /api/workstation-rental-requests",
+   "n": 400,
+   "rps": 960.5,
+   "p50": 13.4,
+   "p95": 34.1,
+   "p99": 38.0,
+   "mean": 15.3,
+   "errors": 0
+  },
+  {
+   "conc": 16,
+   "endpoint": "GET student usage (group)",
+   "n": 400,
+   "rps": 527.7,
+   "p50": 20.3,
+   "p95": 82.4,
+   "p99": 99.2,
+   "mean": 28.7,
+   "errors": 0
+  }
+ ]
+}

@@ -157,8 +157,9 @@ The main flows can be driven through the OpenAPI UI at
 | 7 | Usage statistics | `GET /api/usage/...` |
 | 8 | Expiry job | runs at `00:05` daily (`app.workstation.expiry-cron`) |
 
-Note: the repository does not ship an automated end-to-end suite; the table above is the
-manual baseline used for the functional-conformance pass.
+The automated harnesses for Section 3 (conformance, race, latency, scale, and the
+deployment aggregates) live under `artefact/`; see `artefact/REPRODUCING.md` for the full
+reproduction guide and the raw results in `artefact/eval/*.json`.
 
 ---
 

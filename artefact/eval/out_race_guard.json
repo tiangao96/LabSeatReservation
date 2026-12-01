@@ -1,0 +1,546 @@
+{
+ "rounds": [
+  {
+   "seat": "BENCH-L001-S002",
+   "approve_codes": {
+    "B": [
+     0,
+     12.6,
+     "success"
+    ],
+    "A": [
+     400,
+     20.4,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S003",
+   "approve_codes": {
+    "A": [
+     0,
+     13.9,
+     "success"
+    ],
+    "B": [
+     500,
+     53.7,
+     "could not execute statement [Duplicate entry '3-2027-06' for key 'PRIMARY'] [upd"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S006",
+   "approve_codes": {
+    "B": [
+     0,
+     10.3,
+     "success"
+    ],
+    "A": [
+     400,
+     12.4,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S007",
+   "approve_codes": {
+    "B": [
+     400,
+     10.6,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ],
+    "A": [
+     0,
+     13.7,
+     "success"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S008",
+   "approve_codes": {
+    "A": [
+     0,
+     16.3,
+     "success"
+    ],
+    "B": [
+     500,
+     22.9,
+     "could not execute statement [Duplicate entry '8-2027-06' for key 'PRIMARY'] [upd"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S009",
+   "approve_codes": {
+    "A": [
+     0,
+     17.4,
+     "success"
+    ],
+    "B": [
+     500,
+     25.4,
+     "could not execute statement [Duplicate entry '9-2027-06' for key 'PRIMARY'] [upd"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S010",
+   "approve_codes": {
+    "B": [
+     0,
+     25.3,
+     "success"
+    ],
+    "A": [
+     500,
+     30.6,
+     "could not execute statement [Duplicate entry '10-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S012",
+   "approve_codes": {
+    "A": [
+     0,
+     9.8,
+     "success"
+    ],
+    "B": [
+     400,
+     13.2,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S015",
+   "approve_codes": {
+    "A": [
+     0,
+     14.2,
+     "success"
+    ],
+    "B": [
+     500,
+     20.8,
+     "could not execute statement [Duplicate entry '15-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S016",
+   "approve_codes": {
+    "A": [
+     0,
+     16.4,
+     "success"
+    ],
+    "B": [
+     500,
+     25.7,
+     "could not execute statement [Duplicate entry '16-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S017",
+   "approve_codes": {
+    "B": [
+     0,
+     14.5,
+     "success"
+    ],
+    "A": [
+     500,
+     23.2,
+     "could not execute statement [Duplicate entry '17-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S018",
+   "approve_codes": {
+    "B": [
+     0,
+     14.3,
+     "success"
+    ],
+    "A": [
+     500,
+     19.9,
+     "could not execute statement [Duplicate entry '18-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S019",
+   "approve_codes": {
+    "A": [
+     400,
+     11.1,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ],
+    "B": [
+     0,
+     39.0,
+     "success"
+    ]
+   },
+   "statuses": [
+    "APPROVED",
+    "PENDING"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S020",
+   "approve_codes": {
+    "A": [
+     0,
+     145.3,
+     "success"
+    ],
+    "B": [
+     500,
+     164.0,
+     "could not execute statement [Duplicate entry '20-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "APPROVED",
+    "PENDING"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S021",
+   "approve_codes": {
+    "A": [
+     0,
+     7.8,
+     "success"
+    ],
+    "B": [
+     400,
+     14.9,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S023",
+   "approve_codes": {
+    "A": [
+     0,
+     8.4,
+     "success"
+    ],
+    "B": [
+     400,
+     20.5,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ]
+   },
+   "statuses": [
+    "APPROVED",
+    "PENDING"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S024",
+   "approve_codes": {
+    "A": [
+     0,
+     11.6,
+     "success"
+    ],
+    "B": [
+     500,
+     17.6,
+     "could not execute statement [Duplicate entry '24-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S025",
+   "approve_codes": {
+    "A": [
+     0,
+     12.8,
+     "success"
+    ],
+    "B": [
+     400,
+     17.6,
+     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+    ]
+   },
+   "statuses": [
+    "APPROVED",
+    "PENDING"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S026",
+   "approve_codes": {
+    "B": [
+     0,
+     14.5,
+     "success"
+    ],
+    "A": [
+     500,
+     19.8,
+     "could not execute statement [Duplicate entry '26-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "3",
+   "violation": false
+  },
+  {
+   "seat": "BENCH-L001-S027",
+   "approve_codes": {
+    "A": [
+     0,
+     7.1,
+     "success"
+    ],
+    "B": [
+     500,
+     14.1,
+     "could not execute statement [Duplicate entry '27-2027-06' for key 'PRIMARY'] [up"
+    ]
+   },
+   "statuses": [
+    "PENDING",
+    "APPROVED"
+   ],
+   "approved": 1,
+   "occupancy_rows": 0,
+   "final_group": "2",
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S028",
+   "codes": {
+    "A": 0,
+    "B": 500
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S030",
+   "codes": {
+    "B": 0,
+    "A": 500
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S031",
+   "codes": {
+    "B": 0,
+    "A": 500
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S032",
+   "codes": {
+    "A": 0,
+    "B": 500
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S033",
+   "codes": {
+    "A": 0,
+    "B": 400
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S034",
+   "codes": {
+    "B": 0,
+    "A": 500
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S035",
+   "codes": {
+    "B": 0,
+    "A": 400
+   },
+   "approved_requests": 1,
+   "violation": false
+  },
+  {
+   "mode": "admin_create",
+   "seat": "BENCH-L001-S038",
+   "codes": {
+    "A": 0,
+    "B": 500
+   },
+   "approved_requests": 1,
+   "violation": false
+  }
+ ],
+ "violations_approve": 0,
+ "violations_create": 0
+}

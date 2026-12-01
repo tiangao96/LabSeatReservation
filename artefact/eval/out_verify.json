@@ -1,0 +1,50 @@
+[
+ {
+  "case": "C1 sequential duplicate seat-month",
+  "expected": "second rejected",
+  "observed": "second code=400 所选工位在指定月份内已有审批通过的工位申请，存在冲突",
+  "pass": true
+ },
+ {
+  "case": "C2 month-boundary hold (2 months)",
+  "expected": "month_count=2",
+  "observed": "code=0 month_count=2",
+  "pass": true
+ },
+ {
+  "case": "C3 multi-seat with one seat taken in same month",
+  "expected": "whole request rejected",
+  "observed": "code=400 所选工位在指定月份内已有审批通过的工位申请，存在冲突",
+  "pass": true
+ },
+ {
+  "case": "C4 MAINTENANCE seat not allocatable",
+  "expected": "rejected",
+  "observed": "code=400 工位维护中: BENCH-L001-S013",
+  "pass": true
+ },
+ {
+  "case": "C5 mentor scoped listing",
+  "expected": "only own group rows",
+  "observed": "code=0 n=6",
+  "pass": true
+ },
+ {
+  "case": "C6 workstation area = area/capacity",
+  "expected": "3.55",
+  "observed": "135.0 / 38.0 = 3.55",
+  "pass": true
+ },
+ {
+  "case": "C7 end month before start month",
+  "expected": "rejected",
+  "observed": "code=400 结束月不能早于起始月",
+  "pass": true
+ },
+ {
+  "case": "C8 cancel approved request",
+  "expected": "status=CANCELLED",
+  "observed": "code=0 status=CANCELLED",
+  "pass": true
+ }
+]

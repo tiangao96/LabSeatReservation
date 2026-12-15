@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""LabSeatReservation 基准测试套件（在服务器本机运行，纯标准库）。
+"""LabSeatReservation benchmark suite (run on the server itself, standard library only).
 
-用法：
+Usage:
   python3 bench.py latency --base http://127.0.0.1:8091 --out /root/lab-bench/out_latency.json
   python3 bench.py race    --base http://127.0.0.1:8091 --rounds 30
   python3 bench.py accounting --base http://127.0.0.1:8091
@@ -198,7 +198,7 @@ def exp_race(base, rounds=30):
 
 # ---------------------------------------------------------------- accounting
 def exp_accounting(base):
-    """用 SQL 独立重算工位月/面积月，与 API 返回的分组明细对比。"""
+    """Recompute workstation-month / area-month totals independently with SQL and compare against the grouped details returned by the API."""
     tok = login(base, *ADMIN)
     groups = http(base, 'GET', '/api/mentor-groups', token=tok)[1]['data']
     rows = []

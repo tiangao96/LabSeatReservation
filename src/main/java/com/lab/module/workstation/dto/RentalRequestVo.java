@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * 工位申请 VO。
- * 学生公开申请时 studentName/studentNo/gradeName/mentorName 有值。
+ * Workstation rental request view object.
+ * For public student applications studentName/studentNo/gradeName/mentorName are populated.
  */
 public class RentalRequestVo {
     private String nanoId;
@@ -28,13 +28,13 @@ public class RentalRequestVo {
     private LocalDateTime sysCreateDatetime;
     private List<String> workstationNanoIds;
     private List<RentalItemVo> workstations;
-    /** 学生申请: 姓名 */
+    /** Student application: full name */
     private String studentName;
-    /** 学生申请: 学号 */
+    /** Student application: student number */
     private String studentNo;
-    /** 学生申请: 年级号 */
+    /** Student application: cohort year */
     private String gradeName;
-    /** 学生申请: 导师姓名 */
+    /** Student application: mentor name */
     private String mentorName;
 
     public RentalRequestVo() {

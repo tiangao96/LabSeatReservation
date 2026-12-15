@@ -29,11 +29,14 @@ spreadsheet-based tracking fragments group allocation views across rooms and hin
 billing traceability. To address these issues, we present **LabSeatReservation**, an open-source web
 application that unifies seat lifecycle management with a real-time floor-plan interface and an
 automated historical accounting engine. A five-state machine (`IDLE`, `PRE_RESERVED`, `OCCUPIED`,
-`MAINTENANCE`, `DISABLED`) with dual-stage conflict detection prevents two groups from taking the
-same workstation-month. The same occupancy rows drive a floor plan, a month-by-month grid, and
-workstation-month and area-month totals per group. The software is implemented in Java (Spring Boot
-3.5) and TypeScript (Vue 3), uses MariaDB and Redis, and is released under the MIT License. It has
-been deployed in four shared laboratories (155 workstations, 28 mentor groups).
+`MAINTENANCE`, `DISABLED`) governs availability, and the released build checks conflicts in the
+application layer. Because such a check does not serialise competing approvals, the release package
+also ships an optional **database guard** (`db/seat_month_guard.sql`: a `seat_month_lock` table whose
+primary key, maintained by triggers, admits at most one approved request per workstation-month). The
+same occupancy rows drive a floor plan, a month-by-month grid, and workstation-month and area-month
+totals per group. The software is implemented in Java (Spring Boot 3.5) and TypeScript (Vue 3), uses
+MariaDB and Redis, and is released under the MIT License. It has been deployed in four shared
+laboratories (182 workstation records, 155 nominal seats, 30 mentor groups, 132 accounts).
 
 ## Screenshots
 
@@ -69,7 +72,9 @@ re-entered.
   doors and windows per room.
 - **Reviewed reservation workflow** — a mentor group proposes seats and a month range; the
   administrator reviews, approves or rejects the request.
-- **Two-stage conflict detection** — availability and overlap are checked before a seat can be held.
+- **Conflict detection with an optional database guard** — availability and overlap are checked before
+  a seat can be held; the shipped guard enforces seat-month uniqueness in the database, which the
+  application-level check alone does not (see `REPRODUCING.md` and `db/seat_month_guard.sql`).
 - **Workstation status state machine** — `IDLE` → `PRE_RESERVED` → `OCCUPIED`, plus `MAINTENANCE`
   and `DISABLED`; only valid transitions are accepted, and occupied states cannot be set by hand.
 - **Monthly usage accounting** — seat-months and shared floor area per mentor group, derived from
@@ -186,7 +191,7 @@ If you use LabSeatReservation in academic work, please cite it. Machine-readable
 ```bibtex
 @software{labseatreservation,
   title        = {Concurrency-safe seat-month accounting for shared university laboratories: the LabSeatReservation platform},
-  author       = {Gao, Tian and Ye, AiPeng and Huang, GuiJian and Gao, ZhiJian and Ou, Yang Yang},
+      author       = {Gao, Tian and Ye, AiPeng and Huang, GuiJian and Gao, ZhiJian and Ouyang, Yang},
   year         = {2026},
   version      = {1.0.0},
   license      = {MIT},

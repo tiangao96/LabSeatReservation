@@ -28,7 +28,7 @@ public class StudentTypeController {
                                        @RequestBody Map<String, Object> body) {
         CoreUser u = this.userRepository.findByNanoId(nanoId);
         if (u == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "用户不存在: " + nanoId);
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "User not found: " + nanoId);
         }
         Object raw = body.get("userType");
         Integer userType = null;
@@ -36,10 +36,10 @@ public class StudentTypeController {
             try {
                 userType = Integer.valueOf(String.valueOf(raw).trim());
             } catch (NumberFormatException e) {
-                throw new BizException(ResultCode.BAD_REQUEST, "userType 必须为 1(本科)/2(硕士)/3(博士)");
+                throw new BizException(ResultCode.BAD_REQUEST, "userType must be 1 (undergraduate) / 2 (master) / 3 (doctoral)");
             }
             if (userType.intValue() < 1 || userType.intValue() > 3) {
-                throw new BizException(ResultCode.BAD_REQUEST, "userType 必须为 1(本科)/2(硕士)/3(博士)");
+                throw new BizException(ResultCode.BAD_REQUEST, "userType must be 1 (undergraduate) / 2 (master) / 3 (doctoral)");
             }
         }
         u.setUserType(userType);
@@ -52,7 +52,7 @@ public class StudentTypeController {
     public Result<Map<String, Object>> getStudentType(@PathVariable(name = "nanoId") String nanoId) {
         CoreUser u = this.userRepository.findByNanoId(nanoId);
         if (u == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "用户不存在: " + nanoId);
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "User not found: " + nanoId);
         }
         Map<String, Object> result = new HashMap<String, Object>();
         result.put("userType", u.getUserType() == null ? Integer.valueOf(0) : u.getUserType());

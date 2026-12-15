@@ -1,4 +1,4 @@
-/* Lab System 浏览器兼容 polyfill (支持 Chromium 86+ / 旧版360 / 鸿蒙 / 安卓 WebView) */
+/* Lab System browser-compatibility polyfill (Chromium 86+, legacy 360 Browser, HarmonyOS, Android WebView) */
 (function () {
   'use strict';
   // ================= Array.prototype =================

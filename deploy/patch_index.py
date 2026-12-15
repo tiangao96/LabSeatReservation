@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 幂等:把 /_mentor_patch.js 的 script 标签插到 /_i18n_patch.js 之后;已存在则只校正版本号
+# Idempotent: insert the /_mentor_patch.js script tag after /_i18n_patch.js; if it is already present, only fix the version string
 import io, re, sys
 P = '/usr/share/nginx/lab-reservation/index.html'
 VER = '20260913c'

@@ -1,9 +1,9 @@
 #!/bin/bash
-# 服务器侧初始化: 安装 Redis + 生成后端配置(app.env / RSA 密钥对) + 启动后端 + 探活。
-# 注意: 本脚本不含任何真实凭据, DB 口令/JWT 由环境变量或交互输入提供。
+# Server-side bootstrap: install Redis, generate the backend config (app.env / RSA key pair), start the backend and probe it.
+# Note: this script contains no real credentials; the DB password and JWT secret come from environment variables or interactive input.
 set -e
 
-echo "===== 1. 安装 Redis ====="
+echo "===== 1. install Redis ====="
 if ! command -v redis-server >/dev/null 2>&1; then
   (dnf install -y redis 2>&1 || yum install -y redis 2>&1 || echo "REPOS_FAIL")
 fi
@@ -12,16 +12,16 @@ if command -v redis-server >/dev/null 2>&1; then
   sleep 2
   echo "redis ping => $(redis-cli ping 2>&1)"
 else
-  echo "!!! redis-server 仍不可用, 需人工处理 (可选项, 仅用于会话白名单)"
+  echo "!!! redis-server is still unavailable; manual handling required (optional, only for the session whitelist)"
 fi
 
-echo "===== 2. 生成 config/app.env ====="
-cd "$(dirname "$0")"          # deploy/ (lab-deploy.sh 在此查找 config/)
+echo "===== 2. generate config/app.env ====="
+cd "$(dirname "$0")"          # deploy/ (lab-deploy.sh looks for config/ here)
 mkdir -p config
 if [[ -f config/app.env ]]; then
-  echo "config/app.env 已存在, 跳过 (如需重建请先备份删除)"
+  echo "config/app.env already exists, skipping (back up and delete it first to rebuild)"
 else
-  DB_PASS_IN="${DB_PASS:?请用环境变量 DB_PASS=<口令> 运行本脚本, 避免把凭据写进仓库}"
+  DB_PASS_IN="${DB_PASS:?run this script with the environment variable DB_PASS=<password> to avoid committing credentials}"
   JWT=$(openssl rand -hex 48)
   cat > config/app.env <<ENVEOF
 DB_HOST=${DB_HOST:-127.0.0.1}
@@ -34,12 +34,12 @@ PORT=${PORT:-8090}
 SERVER_PORT=${SERVER_PORT:-8090}
 ENVEOF
   chmod 600 config/app.env
-  echo "config/app.env 已生成 (port=${SERVER_PORT:-8090})"
+  echo "config/app.env generated (port=${SERVER_PORT:-8090})"
 fi
 
-echo "===== 3. 生成 RSA 登录密钥对 ====="
+echo "===== 3. generate the RSA login key pair ====="
 if [[ -f config/rsa.env ]]; then
-  echo "config/rsa.env 已存在, 跳过"
+  echo "config/rsa.env already exists, skipping"
 else
   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out config/rsa.priv.pem
   openssl pkey -in config/rsa.priv.pem -pubout -out config/rsa.pub.pem
@@ -47,16 +47,16 @@ else
     printf 'RSA_PRIVATE_KEY='; sed '1d;$d' config/rsa.priv.pem | tr -d "\n"; echo; } > config/rsa.env
   chmod 600 config/rsa.env
   rm -f config/rsa.priv.pem config/rsa.pub.pem
-  echo "config/rsa.env 已生成 (不入库)"
+  echo "config/rsa.env generated (not committed)"
 fi
 
-echo "===== 4. 启动后端 ====="
+echo "===== 4. start the backend ====="
 chmod +x lab-deploy.sh
 ./lab-deploy.sh start
 
-echo "===== 5. 后端状态 ====="
+echo "===== 5. backend status ====="
 ./lab-deploy.sh status
 PORT="${SERVER_PORT:-8090}"
-echo "===== 公钥接口探测 ====="
+echo "===== public-key endpoint probe ====="
 curl -s "http://127.0.0.1:$PORT/api/auth/public-key" | head -c 120
 echo

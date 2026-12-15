@@ -1,10 +1,10 @@
-/* _mentor_patch.js — 导师查询页(v20260913c)
- * 背景:菜单表虽有 iframe_src 列,但本构建的菜单→路由转换器只白名单拷贝
- *      title/icon/order/component/badge/children,iframe_src / link 会被丢弃。
- *      → 因此这里在运行时给 /lab/mentor 路由补 meta.iframeSrc,
- *        由框架自带的 IFrameRouterView 渲染内嵌页面。
- * 安全:纯增量赋值;取不到 router 就静默退出,不影响任何既有功能。
- *     + 平面图导师高亮幂等兜底(见文末,规则与线上一致,不会与既有逻辑打架)。
+/* _mentor_patch.js - mentor query page (v20260913c)
+ * Background: the menu table has an iframe_src column, but the menu-to-route converter in
+ *      this build whitelists only title/icon/order/component/badge/children, so iframe_src
+ *      and link are dropped. This patch therefore adds meta.iframeSrc to the /lab/mentor
+ *      route at runtime, so the framework's own IFrameRouterView renders the embedded page.
+ * Safety: additive assignment only; if the router cannot be reached it exits silently and
+ *      affects no existing behaviour. It also provides an idempotent fallback for the floor-plan mentor highlight (see below).
  */
 (function () {
   'use strict';
@@ -43,18 +43,18 @@
     }, 500);
   }
 
-  run(90);                                                   // 首次:最多 45s
-  window.addEventListener('hashchange', function () { run(40); }); // 路由变化后再补一次
+  run(90);                                                   // first run: up to 45s
+  window.addEventListener('hashchange', function () { run(40); }); // re-run after a route change
 
-  /* ===================== 平面图导师高亮幂等兜底 =====================
-   * 为什么需要:线上 __fpMv2 的 _hiMentor 只在“路由就绪”时跑一次,并把结果
-   * 记在 _hiN 里,900ms 后才用 _hiN 判断是否需要自动跳实验室。若那一次跑得
-   * 太早(卡片还没渲染完 / dept 还没填),高亮会整体丢失且不会重试。
-   * 做法:按 500ms 幂等补齐。规则与 _hiMentor 完全一致(读 .ws-dept === ?m=),
-   *      **只在状态真正变化时写 style**,不会触发 MutationObserver 死循环。
-   * 边界:不是 “工位视图 + ?m=” 场景时直接 return,零开销。
+  /* ===================== idempotent fallback for the floor-plan mentor highlight =====================
+   * Why: in production the __fpMv2 _hiMentor runs once when the route becomes ready and caches
+   * the result in _hiN, then decides 900 ms later whether to switch laboratory. If that single
+   * run happens too early (cards not rendered yet / dept not filled in), the highlight is lost for good.
+   * Remedy: re-apply it idempotently every 500 ms with exactly the same rule as _hiMentor
+   * (.ws-dept === ?m=), writing style only when the value really changes, so the
+   * MutationObserver cannot loop. Outside the workstation-view + ?m= case it returns immediately at zero cost.
    */
-  var _fpM = null; // null=未进入高亮场景 '' 不存放;字符串=当前已应用的导师名
+  var _fpM = null; // null=highlight not active, ''=nothing stored; string=the mentor name currently applied
   function _fpReadM() {
     var h = location.hash || '';
     if (h.indexOf('/lab/workstations/') < 0) return '';
@@ -69,7 +69,7 @@
   }
   function _fpTick() {
     var m = _fpReadM();
-    if (!m && _fpM === null) return;                      // 非本功能场景:零开销
+    if (!m && _fpM === null) return;                      // not this feature's scenario: zero overhead
     var area = document.querySelector('.floor-plan-wrap .canvas-area');
     if (area) {
       var cards = area.querySelectorAll('.ws-card');

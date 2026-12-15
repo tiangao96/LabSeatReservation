@@ -14,19 +14,19 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 座位-月份占位（seat-month claim）唯一性护栏。
+ * Uniqueness guard for the seat-month claim.
  *
- * <p>月租的冲突域是「工位 x 月份」的一个矩形，而不是单行。MySQL/MariaDB 无法对
- * 「月份区间」直接建唯一键，因此这里把区间展开成 (workstation_id, month) 单元格，
- * 由 {@code workstation_month_claim} 表的主键来保证唯一性。
+ * <p>The conflict domain of a monthly rental is a "workstation x month" rectangle rather than a single row.
+ * MySQL/MariaDB cannot build a unique key directly on a month interval, so the interval is expanded into
+ * (workstation_id, month) cells and uniqueness is enforced by the primary key of the {@code workstation_month_claim} table.
  *
- * <p>写入路径只发生在审批（APPROVED）时：先占位、再改状态。两个并发审批事务中，
- * 必然有一个在主键上撞车，Spring 会把它翻译成 {@link DuplicateKeyException}，
- * 本类转换成业务异常并回滚，申请保持 PENDING。释放路径（取消/驳回后回滚）按
- * rental_request_id 删除占位。
+ * <p>Writes only happen at approval (APPROVED): claim first, then change the status. Between two concurrent
+ * approval transactions one necessarily collides on the primary key; Spring translates that into
+ * {@link DuplicateKeyException}, which this class converts into a business exception and rolls back, leaving the
+ * request PENDING. The release path (rollback after cancel/reject) deletes the claims by rental_request_id.
  *
- * <p>该类刻意使用 {@link JdbcTemplate} 而不是 JPA：主键是复合键，且必须在事务内
- * 立即落库（不能等到 flush），否则「先查后插」的窗口依然存在。
+ * <p>This class deliberately uses {@link JdbcTemplate} rather than JPA: the primary key is composite and must be
+ * persisted immediately within the transaction (not deferred to flush), otherwise the check-then-insert window remains.
  */
 @Service
 public class SeatMonthClaimService {
@@ -47,12 +47,12 @@ public class SeatMonthClaimService {
     }
 
     /**
-     * 为一段月份区间占位。任一月份已被占用则整段回滚并抛出业务异常。
+     * Claim a month interval. If any month is already taken the whole interval is rolled back and a business exception is thrown.
      *
-     * @param workstationId    工位主键
-     * @param startMonth       起始月，YYYY-MM
-     * @param endMonth         结束月，YYYY-MM；为空表示与起始月相同
-     * @param rentalRequestId  月租申请主键
+     * @param workstationId    workstation primary key
+     * @param startMonth       start month, YYYY-MM
+     * @param endMonth         end month, YYYY-MM; empty means the same as the start month
+     * @param rentalRequestId  monthly rental request primary key
      */
     @Transactional(propagation = Propagation.REQUIRED)
     public void claim(Long workstationId, String startMonth, String endMonth, Long rentalRequestId) {
@@ -62,16 +62,16 @@ public class SeatMonthClaimService {
                 this.jdbcTemplate.update(INSERT_SQL, workstationId, month, rentalRequestId);
             } catch (DuplicateKeyException e) {
                 String holder = this.claimedBy(workstationId, month);
-                log.warn("seat-month 冲突: ws={} month={} 已由 request={} 占用, 本次 request={}",
+                log.warn("seat-month conflict: ws={} month={} already claimed by request={}, current request={}",
                         workstationId, month, holder, rentalRequestId);
                 throw new BizException(ResultCode.BAD_REQUEST,
-                        "工位在该月已被其他审批通过的申请占用: 工位=" + workstationId + ", 月份=" + month);
+                        "The workstation is already occupied in that month by another approved request: workstation=" + workstationId + ", month=" + month);
             }
         }
-        log.debug("seat-month 占位成功: ws={} {}~{} request={}", workstationId, startMonth, endMonth, rentalRequestId);
+        log.debug("seat-month claim succeeded: ws={} {}~{} request={}", workstationId, startMonth, endMonth, rentalRequestId);
     }
 
-    /** 释放某个申请持有的全部月份占位，返回删除行数。 */
+    /** Release all month claims held by a request; returns the number of deleted rows. */
     @Transactional(propagation = Propagation.REQUIRED)
     public int release(Long rentalRequestId) {
         if (rentalRequestId == null) {
@@ -80,13 +80,13 @@ public class SeatMonthClaimService {
         return this.jdbcTemplate.update(DELETE_BY_REQUEST_SQL, rentalRequestId);
     }
 
-    /** 诊断用：某工位某月是否已被占位。 */
+    /** Diagnostic: whether a workstation-month is already claimed. */
     public int countClaims(Long workstationId, String month) {
         Integer n = this.jdbcTemplate.queryForObject(COUNT_SQL, Integer.class, workstationId, month);
         return n == null ? 0 : n;
     }
 
-    /** 诊断用：返回占位者（rental_request_id），无则 null。 */
+    /** Diagnostic: return the claim holder (rental_request_id), or null if none. */
     public String claimedBy(Long workstationId, String month) {
         List<Long> ids = this.jdbcTemplate.queryForList(
                 "SELECT rental_request_id FROM workstation_month_claim WHERE workstation_id = ? AND month = ?",
@@ -94,13 +94,13 @@ public class SeatMonthClaimService {
         return ids.isEmpty() ? null : String.valueOf(ids.get(0));
     }
 
-    /** 把月份区间展开成 YYYY-MM 列表（含首尾）。 */
+    /** Expand a month interval into a YYYY-MM list (inclusive of both ends). */
     static List<String> expandMonths(String startMonth, String endMonth) {
         YearMonth start = parse(startMonth);
         YearMonth end = (endMonth == null || endMonth.isBlank()) ? start : parse(endMonth);
         if (end.isBefore(start)) {
             throw new BizException(ResultCode.BAD_REQUEST,
-                    "结束月不能早于起始月: " + startMonth + " ~ " + endMonth);
+                    "End month cannot be earlier than start month: " + startMonth + " ~ " + endMonth);
         }
         List<String> months = new ArrayList<>();
         for (YearMonth m = start; !m.isAfter(end); m = m.plusMonths(1L)) {
@@ -111,12 +111,12 @@ public class SeatMonthClaimService {
 
     private static YearMonth parse(String month) {
         if (month == null || month.isBlank()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "月份不能为空");
+            throw new BizException(ResultCode.BAD_REQUEST, "Month must not be empty");
         }
         try {
             return YearMonth.parse(month);
         } catch (RuntimeException e) {
-            throw new BizException(ResultCode.BAD_REQUEST, "月份格式非法（应为 YYYY-MM）: " + month);
+            throw new BizException(ResultCode.BAD_REQUEST, "Invalid month format (expected YYYY-MM): " + month);
         }
     }
 }

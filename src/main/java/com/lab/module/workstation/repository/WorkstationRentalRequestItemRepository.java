@@ -39,7 +39,7 @@ extends JpaRepository<WorkstationRentalRequestItem, Long> {
     public List<Object[]> findNextApprovedRentalByWorkstation(@Param(value="workstationId") Long var1, @Param(value="month") String var2, @Param(value="excludeRequestId") Long var3);
 
     /**
-     * 按工位 ID 集合查询所有关联的租赁申请明细。
+     * Return all rental request items that reference any of the given workstation ids.
      */
     public List<WorkstationRentalRequestItem> findByWorkstationIdIn(Collection<Long> workstationIds);
 }

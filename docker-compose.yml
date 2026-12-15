@@ -1,18 +1,18 @@
 # ---------------------------------------------------------------------------
-# 一键复现环境：MariaDB + Redis + 应用本体
+# One-command reproduction environment: MariaDB + Redis + the application itself
 #
-#   docker compose up -d            # 起全套（db + redis + app）
-#   docker compose logs -f app      # 看应用日志
-#   docker compose down -v          # 停并清库
+#   docker compose up -d            # start the full stack (db + redis + app)
+#   docker compose logs -f app      # follow the application log
+#   docker compose down -v          # stop and wipe the volumes
 #
-# 数据库初始化：sql/schema.sql 通过 /docker-entrypoint-initdb.d/ 自动导入。
-# 该脚本刻意只使用 MySQL 8 与 MariaDB 10.5+ 都支持的字符集/排序规则
-# （utf8mb4 / utf8mb4_unicode_ci / utf8mb4_bin），不使用 MySQL 8 专有的
-# utf8mb4_0900_* 规则，因此换用 MySQL 8 镜像也能直接跑。
+# Database bootstrap: sql/schema.sql is imported automatically via /docker-entrypoint-initdb.d/.
+# The script deliberately uses only charsets and collations supported by both MySQL 8 and MariaDB 10.5+
+# (utf8mb4 / utf8mb4_unicode_ci / utf8mb4_bin) and avoids the MySQL 8 specific
+# utf8mb4_0900_* collations, so the MySQL 8 image also works out of the box.
 #
-# 应用默认以 prod profile 启动；为便于评审时直接登录调试，
-# 这里把 RSA 登录加密关掉（APP_CRYPTO_RSA_ENABLED=false）。
-# 真实部署请打开并注入 config/rsa.env，见 README。
+# The application starts with the prod profile. To let reviewers log in directly,
+# RSA login encryption is disabled here (APP_CRYPTO_RSA_ENABLED=false).
+# For a real deployment enable it and inject config/rsa.env; see the README.
 # ---------------------------------------------------------------------------
 
 services:

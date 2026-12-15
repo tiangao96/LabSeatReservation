@@ -2443,7 +2443,7 @@
   "OK": "确定"
   };
 
-  // 人名: 中文姓名 -> 拼音(名在前, 西式 Given-name-first)
+  // person names: Chinese name -> pinyin (given name first, Western order)
   var NAMES = {
   "测试数据清理": "Test data cleanup",
   "测试学生丁": "Test Student D",
@@ -2623,7 +2623,7 @@
   "叶娜": "Na Ye"
   };
 
-  // 头像首字母
+  // avatar initial
   var CHARS = {
   "丁": "D",
   "世": "S",
@@ -2892,7 +2892,7 @@
   "龚": "G"
   };
 
-  // 整句(避免中英混杂)
+  // whole sentences (avoids mixed Chinese/English output)
   var SENT = {
   "勾选菜单与权限后点击「保存」将全量覆盖该角色的菜单与权限。初始勾选为该角色当前已分配项。": "Saving after checking menus and permissions will fully overwrite this role's menus and permissions. The initial selection reflects the role's current assignments.",
   "总计使用面积：": "Total area used: ",
@@ -2916,9 +2916,9 @@
 
   var CN_KEYS = Object.keys(CN2EN).sort(function (a, b) { return b.length - a.length; });
   var EN_KEYS = Object.keys(EN2CN).sort(function (a, b) { return b.length - a.length; });
-  // 人名统一正则: 前边界非汉字 + 姓名 + 后边界非汉字(兼容 刘芳 这种带年级后缀)
+  // unified person-name regex: non-CJK leading boundary + name + non-CJK trailing boundary (also covers names that carry a cohort suffix)
   var NAME_RE = new RegExp('(^|[^\\u4e00-\\u9fff])(' + '测试数据清理|测试学生丁|测试学生丙|测试学生乙|测试学生己|测试学生戊|测试学生甲|周伟|赵芳|谭伟|测试清理|测试铃铛|杨芳|徐娜|何远强|佟冠明|冯宇轩|刘俊升|郭娜|邓娜|罗芳|卢芳|郭芳|刘森吉|胡娜|区昊雄|吴芳|唐芳|冯娜|林娜|周华峰|黄娜|朱娜|周陈标|唐亚宁|黄芳|罗娜|周芳|周娜|廖健翔|叶芳|张云龙|张卓然|赵娜|朱芳|曹芳|邓芳|蔡芳|宋芳|曾圣浩|李娜|陈娜|朱立兴|李佳风|李俊杰|李健勇|杨娜|李天利|李宇健|谭芳|马芳|李颖康|王娜|丁芳|冯芳|彭芳|梁豪晴|胡芳|陈芳|吴娜|测试用|田芳|魏芳|温民强|高芳|熊玉鹏|王佳豪|何娜|刘娜|马娜|唐娜|曾芳|王珊林|王观宇|梁芳|白小山|蒋芳|钟芳|程实基|管理员|何芳|曹娜|苏敏仪|袁芳|董文杰|孙娜|蔡璐潇|谢芳|孙芳|苏芳|詹阳光|韩芳|沈芳|高娜|韩娜|邱国元|徐芳|梁娜|郑芳|郭盟龙|姚芳|宋娜|钟伟威|张娜|钟小品|闫艺鸿|郑娜|董芳|陈嘉伟|潘芳|陈建宇|林芳|陈慧明|任芳|陈科熹|陈立平|顾鸿玮|谢娜|颜鑫承|马骏驰|程芳|肖芳|黄海军|杜芳|魏娜|杜娜|袁娜|彭娜|刘聪|李敏|吕昊|吴意|黄敏|丁娜|刘敏|肖娜|田娜|张博|陈敏|卢娜|张禹|赵敏|李徕|李澳|张敏|程娜|蔡娜|王欢|苏娜|蒋娜|谭娜|肖晶|周敏|董娜|潘娜|钟娜|邹娴|任娜|郑佩|姚娜|王敏|陈敏|曾娜|杨敏|沈娜|叶娜' + ')(?=$|[^\\u4e00-\\u9fff])', 'g');
-  // 人名候选首字(快速跳过)
+  // characters that can start a person name (fast reject)
   var NAME_HEADS = {};
   Object.keys(NAMES).forEach(function (k) { NAME_HEADS[k.charAt(0)] = 1; });
 
@@ -2960,18 +2960,18 @@
     if (dir === 'cn2en') {
       if (!hasCn(text)) return text;
       var t = text.trim();
-      // 1) 整句精确匹配
+      // 1) exact whole-sentence match
       if (SENT[t]) return SENT[t];
-      // 1b) 整句前缀匹配(后面接动态数字等情况)
+      // 1b) whole-sentence prefix match (followed by dynamic digits and similar)
       for (var s = 0; s < SENT_KEYS.length; s++) {
         var sk = SENT_KEYS[s];
         if (t.indexOf(sk) === 0) {
           return SENT[sk] + trByName(trNames(t.slice(sk.length)));
         }
       }
-      // 2) 长句/含中文标点: 视为数据备注,不翻(避免中英混杂)
+      // 2) long sentences and lines with Chinese punctuation: treated as data remarks, left untranslated to avoid mixed output
       if (t.length > 10 && CN_PUNCT.test(t)) return text;
-      // 3) 人名 + 4) UI 词条
+      // 3) person names and 4) UI terms
       return trByName(trNames(text));
     }
     if (!hasEn(text)) return text;
@@ -2989,14 +2989,14 @@
     if (!c || c.length !== 1 || c[0].nodeType !== 3) return;
     var t = (c[0].nodeValue || '').trim();
     if (!/^[\u4e00-\u9fff]{1,3}$/.test(t)) return;
-    if (t === '\u7406\u5458') { c[0].nodeValue = 'A'; return; }   // 管理员/超级管理员头像
+    if (t === '\u7406\u5458') { c[0].nodeValue = 'A'; return; }   // admin / super-admin avatar
     var nv = CHARS[t.charAt(0)] || (t === '\u5458' ? 'A' : (t === '\u6237' ? 'U' : null));
     if (nv && nv !== t) c[0].nodeValue = nv;
   }
 
   function avInit(s) {
-    if (s === '\u7406\u5458' || s === '\u5458') return 'A';   // 管理员/周伟
-    if (s === '\u6237') return 'U';                              // 谭伟
+    if (s === '\u7406\u5458' || s === '\u5458') return 'A';   // admin avatar -> A
+    if (s === '\u6237') return 'U';                              // user avatar -> U
     return CHARS[s.charAt(0)] || null;
   }
 
@@ -3082,7 +3082,7 @@
     mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['lang'], characterData: true });
   }
 
-  // 兵底: 每 5 秒轻量检查一次,如页面仍有中文文本节点则重扫(涵盖异步渲染/节点复用)
+  // fallback: light check every 5 s; if Chinese text nodes remain, rescan (covers async rendering and node reuse)
   var __sweep = null;
   function startSweep() {
     if (__sweep) return;

@@ -102,7 +102,7 @@ public class WorkstationRentalRequestService {
             this.itemRepository.save(item);
         }
         if (this.permissionService.has("workstation:rent:approve")) {
-            // 有审批权的人自建申请会直接通过，同样要先占位（走同一道护栏，不绕过）。
+            // A self-created request by someone with approval rights is approved directly, so it must also claim first (same guard, no bypass).
             for (Workstation ws : workstations) {
                 this.seatMonthClaimService.claim(ws.getId(), r.getStartMonth(), r.getEndMonth(), r.getId());
             }
@@ -128,8 +128,8 @@ public class WorkstationRentalRequestService {
         if (this.itemRepository.countApprovedConflictsExcluding(r.getId(), wsIds, r.getStartMonth(), r.getEndMonth()) > 0L) {
             throw new BizException(ResultCode.BAD_REQUEST, "\u6240\u9009\u5de5\u4f4d\u5728\u6307\u5b9a\u6708\u4efd\u5185\u5df2\u6709\u5176\u4ed6\u5ba1\u6279\u901a\u8fc7\u7684\u6708\u79df\u7533\u8bf7\uff0c\u5b58\u5728\u51b2\u7a81");
         }
-        // 唯一性护栏：先把 (workstation_id, month) 占位写进 claim 表，由主键保证原子性。
-        // 并发审批时后到的事务会撞主键 -> DuplicateKeyException -> BizException -> 整单回滚并保持 PENDING。
+        // Uniqueness guard: write the (workstation_id, month) claim into the claim table first; the primary key provides atomicity.
+        // On concurrent approval the later transaction hits the primary key -> DuplicateKeyException -> BizException -> the whole request rolls back and stays PENDING.
         for (WorkstationRentalRequestItem item : items) {
             String claimEnd = item.getEndMonth() != null && !item.getEndMonth().isBlank()
                     ? item.getEndMonth() : r.getEndMonth();
@@ -196,7 +196,7 @@ public class WorkstationRentalRequestService {
                 throw new BizException(ResultCode.NO_PERMISSION, "\u5df2\u901a\u8fc7\u7684\u7533\u8bf7\u4ec5\u7ba1\u7406\u5458\u53ef\u53d6\u6d88");
             }
             List<WorkstationRentalRequestItem> items = this.itemRepository.findByRentalRequestId(r.getId());
-            // 已通过的申请被取消：释放 seat-month 占位，让该工位该月重新可租
+            // An approved request is cancelled: release the seat-month claims so that workstation-month becomes rentable again
             this.seatMonthClaimService.release(r.getId());
             WorkstationRentalRequestService.StudentInfo studentInfo = WorkstationRentalRequestService.parseStudentInfo(r.getReason());
             if (studentInfo != null) {
@@ -460,7 +460,7 @@ public class WorkstationRentalRequestService {
 
     @Transactional
     public String createStudentApply(String labNanoId, String workstationNanoId, String studentName, String studentNo, String gradeName, String mentorName, Long mentorGroupId, String endMonth) {
-        // 导师组为空也允许提交(管理员后台手动确认)
+        // Submission is allowed with an empty mentor group as well (an administrator confirms manually in the back office)
         Workstation ws = this.workstationRepository.findByNanoId(workstationNanoId);
         if (ws == null) {
             throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + workstationNanoId);

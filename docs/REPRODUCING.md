@@ -110,7 +110,7 @@ REQ_A=<nanoId-A>; REQ_B=<nanoId-B>
 ```
 
 Expected: one `200` and one `400` whose message is
-`工位在该月已被其他审批通过的申请占用: 工位=..., 月份=YYYY-MM`
+`The workstation is already occupied in that month by another approved request: workstation=..., month=YYYY-MM`
 (`Result.code = 400`).
 
 Verify in the database:

@@ -1,18 +1,18 @@
-# 开发/评审用配置（spring.profiles.active=dev 时加载）。
+# Development and review configuration (loaded when spring.profiles.active=dev).
 #
-# 目标：`mvn spring-boot:run` 在**零外部依赖**的情况下也能把服务起起来。
-#   - 数据库：H2 内存库（MySQL 兼容模式），schema 由 Hibernate 依据实体自动建
-#   - Redis ：默认指向本机 6379。Redis 不可用时应用**仍能启动**（RedisWarmupRunner
-#             会重试 5 次后仅告警），但登录等依赖会话的功能需要 Redis 才能工作。
-#             需要完整体验时请用仓库根目录的 docker compose（自带 MariaDB + Redis）。
-#   - RSA ：关闭，登录直接用明文密码，方便调试
+# Goal: `mvn spring-boot:run` brings the service up with no external dependencies at all.
+#   - Database: in-memory H2 in MySQL compatibility mode; Hibernate creates the schema from the entities
+#   - Redis: points to localhost:6379 by default. The application still starts when Redis is
+#     unavailable (RedisWarmupRunner retries five times and only warns), but session-dependent
+#     features such as login need Redis. For the full experience use the docker compose file in the repository root (MariaDB + Redis included).
+#   - RSA: disabled, so login posts the plain password, which simplifies debugging
 #
-# 需要贴近生产的配置时请改用 prod profile，见 application-prod.yml。
+# Use the prod profile for a production-like setup; see application-prod.yml.
 spring:
   sql:
     init:
       mode: always
-      schema-locations: classpath:schema-h2.sql   # 补充护栏表（无对应实体，Hibernate 不会建）
+      schema-locations: classpath:schema-h2.sql   # add the guard table (no mapped entity, so Hibernate does not create it)
   datasource:
     url: "jdbc:h2:mem:lab_reservation;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=MONTH;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
     driver-class-name: org.h2.Driver

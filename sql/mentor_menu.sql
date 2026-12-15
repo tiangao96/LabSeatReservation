@@ -1,5 +1,5 @@
--- 导师查询页:注册侧边栏菜单 + 按现有「实验室管理」授权面自动授权
--- 幂等:重复执行不会产生第二条
+-- Mentor query page: register the sidebar menu and derive its grants from the existing laboratory-management permission set
+-- Idempotent: re-running does not create a duplicate row
 SELECT '--- parent(lab catalog) ---' AS step;
 SET @pid := (SELECT id FROM core_menu WHERE nano_id = 'wFavRiokXc9Q8hI-HtwJv' AND (is_deleted IS NULL OR is_deleted = 0) LIMIT 1);
 SELECT @pid AS parent_id;
@@ -7,7 +7,7 @@ SELECT @pid AS parent_id;
 SELECT '--- insert menu ---' AS step;
 INSERT INTO core_menu
   (parent_id, name, title, path, type, component, icon, `order`, is_system, hide_in_menu, nano_id, is_deleted)
-SELECT @pid, 'lab_mentor', '导师查询', '/lab/mentor', 'menu', 'IFrameView', 'lucide:user-search', 5, 1, 0,
+SELECT @pid, 'lab_mentor', 'Mentor Query', '/lab/mentor', 'menu', 'IFrameView', 'lucide:user-search', 5, 1, 0,
        'MPmentorQuery00000001', 0
 FROM DUAL
 WHERE @pid IS NOT NULL

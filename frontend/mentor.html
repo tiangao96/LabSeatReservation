@@ -19,7 +19,7 @@
     font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   }
   .mp-wrap{max-width:1180px;margin:0 auto;padding:18px 18px 40px}
-  /* ---------- 头部 ---------- */
+  /* ---------- header ---------- */
   .mp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
   .mp-title{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600}
   .mp-title svg{width:22px;height:22px;stroke:var(--primary)}
@@ -27,7 +27,7 @@
   .mp-stat-mini{display:flex;gap:8px;flex-wrap:wrap}
   .mp-chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--sub)}
   .mp-chip b{color:var(--txt);font-weight:600}
-  /* ---------- 搜索 ---------- */
+  /* ---------- search ---------- */
   .mp-search{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:relative;z-index:5;margin-bottom:8px}
   .mp-iw{position:relative;flex:1 1 320px;min-width:220px}
   .mp-iw input{
@@ -45,7 +45,7 @@
   .mp-btn:hover{background:#0f62d9}
   .mp-btn.ghost{background:var(--card);color:var(--sub);border:1px solid var(--line)}
   .mp-btn.ghost:hover{color:var(--txt);border-color:#cbd5e1}
-  /* 候选下拉 */
+  /* suggestion dropdown */
   .mp-sug{
     position:absolute;left:0;right:0;top:46px;background:var(--card);border:1px solid var(--line);
     border-radius:var(--radius);box-shadow:0 10px 26px rgba(15,23,42,.10);max-height:290px;overflow:auto;display:none;
@@ -56,10 +56,10 @@
   .mp-sug .it .nm{font-weight:500}
   .mp-sug .it .ct{color:var(--muted);font-size:12.5px;white-space:nowrap}
   .mp-sug .empty{padding:12px 13px;color:var(--muted)}
-  /* ---------- 状态行 ---------- */
+  /* ---------- status line ---------- */
   .mp-status{color:var(--sub);font-size:13px;min-height:22px;margin:2px 0 12px}
   .mp-status.err{color:#dc2626}
-  /* ---------- 热门 ---------- */
+  /* ---------- popular ---------- */
   .mp-hot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
   .mp-hot .lb{color:var(--muted);font-size:12.5px;margin-right:2px}
   .mp-hot button{
@@ -68,7 +68,7 @@
   }
   .mp-hot button:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-weak)}
   .mp-hot button span{color:var(--muted);margin-left:4px;font-size:12px}
-  /* ---------- 导师摘要 ---------- */
+  /* ---------- mentor summary ---------- */
   .mp-hero{
     background:linear-gradient(135deg,#1677ff,#3b8cff);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:18px;
     display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
@@ -84,11 +84,11 @@
   .mp-kpi div{text-align:right}
   .mp-kpi b{display:block;font-size:22px;font-weight:600;line-height:1.2}
   .mp-kpi span{font-size:12.5px;opacity:.85}
-  /* ---------- 区块标题 ---------- */
+  /* ---------- section title ---------- */
   .mp-sec{display:flex;align-items:center;gap:9px;margin:22px 0 11px}
   .mp-sec h2{font-size:15.5px;font-weight:600;margin:0}
   .mp-sec .n{background:var(--gray-bg);color:var(--sub);border-radius:999px;padding:1px 9px;font-size:12px}
-  /* ---------- 实验室卡片 ---------- */
+  /* ---------- laboratory card ---------- */
   .mp-labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
   .mp-lab{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;cursor:pointer;
@@ -110,7 +110,7 @@
   .mp-lab .ft .jmp:hover{color:var(--primary);text-decoration:underline}
   .mp-labgroup .gh .fp{margin-left:auto;font-size:12.5px;color:var(--primary);cursor:pointer;border:1px solid #dce9fb;background:#f2f7ff;border-radius:999px;padding:2px 10px;font-weight:500}
   .mp-labgroup .gh .fp:hover{background:#e8f1ff}
-  /* ---------- 工位卡片 ---------- */
+  /* ---------- workstation card ---------- */
   .mp-labgroup{margin-bottom:14px}
   .mp-labgroup .gh{
     display:flex;align-items:center;gap:9px;padding:8px 2px;font-size:13.5px;color:var(--sub);
@@ -129,7 +129,7 @@
   .st-PRE_RESERVED{border-left-color:var(--warn)} .st-PRE_RESERVED .s{background:var(--warn-bg);color:var(--warn)}
   .st-MAINTENANCE{border-left-color:#f97316}   .st-MAINTENANCE .s{background:#fef0e6;color:#ea580c}
   .st-DISABLED{border-left-color:var(--gray)}  .st-DISABLED .s{background:var(--gray-bg);color:var(--gray)}
-  /* ---------- 空态 ---------- */
+  /* ---------- empty state ---------- */
   .mp-empty{
     background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:44px 20px;text-align:center;color:var(--muted);
   }
@@ -210,10 +210,10 @@
       .then(function (j) { return (j && j.data !== undefined) ? j.data : j; });
   }
 
-  /* -------- 跳转工位视图(平面图)并高亮该导师工位 --------
-   * 注意:故意**不带** auto=1。线上高亮逻辑里 auto=1 会在“本实验室一个都没
-   * 匹配上”时自动跳到该导师涉及的另一个实验室,表现为“我点 404B 它自己跑去
-   * 724B”。这里只做“去我看的那个实验室 + 高亮”,跨实验室切换交给顶部快捷条。
+  /* -------- open the workstation view (floor plan) and highlight this mentor's workstations --------
+   * Note: auto=1 is deliberately NOT set. In the production highlight logic auto=1 jumps to
+   * another laboratory of the same mentor when nothing matches in the current one, so
+   * clicking 404B would land on 724B. Here we only open the laboratory being viewed and highlight it; cross-laboratory switching stays with the top shortcut bar.
    */
   function fpHash(labNano, mentor, groups) {
     var list = groups || [];
@@ -243,7 +243,7 @@
     } catch (e) { return 'fail'; }
   }
 
-  /* ---------------- 载入 ---------------- */
+  /* ---------------- loading ---------------- */
   function loadAll() {
     loaded = false;
     $('mpStatus').className = 'mp-status';
@@ -299,7 +299,7 @@
     MENTORS.sort(function (a, b) { return b.total - a.total || a.name.localeCompare(b.name, 'zh'); });
   }
 
-  /* ---------------- 候选 ---------------- */
+  /* ---------------- suggestions ---------------- */
   function suggest(kw) {
     kw = (kw || '').trim().toLowerCase();
     if (!kw) return [];
@@ -382,7 +382,7 @@
     });
   }
 
-  /* ---------------- 查询 ---------------- */
+  /* ---------------- query ---------------- */
   function nameEq(a, b) { return (a || '').trim() === (b || '').trim(); }
 
   function doQuery(raw, silent) {

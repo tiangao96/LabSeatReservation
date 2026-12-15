@@ -52,7 +52,7 @@ public class StudentGraduationReleaseJob {
                 + "WHERE h.released_at IS NULL AND h.occupant_user_id IS NOT NULL AND h.is_deleted = 0";
         List<Map<String, Object>> rows = this.jdbcTemplate.queryForList(sql);
         if (rows.isEmpty()) {
-            log.info("毕业工位扫描({}): 无开放占用段", now);
+            log.info("graduation workstation scan ({}): no open occupancy windows", now);
             return;
         }
         int released = 0;
@@ -81,16 +81,16 @@ public class StudentGraduationReleaseJob {
                 }
                 releaseDirect(ws, wsId);
                 released++;
-                log.info("毕业释放: {} (类型{}, 毕业{}) -> 工位 {}", u != null ? u.getName() : userId, u != null ? u.getUserType() : "?", grad, ws.getCode());
+                log.info("graduation release: {} (type {}, graduated {}) -> workstation {}", u != null ? u.getName() : userId, u != null ? u.getUserType() : "?", grad, ws.getCode());
             } catch (Exception e) {
                 failed++;
-                log.error("毕业释放失败 workstationId={} userId={}", wsId, userId, e);
+                log.error("graduation release failed workstationId={} userId={}", wsId, userId, e);
             }
         }
-        log.info("毕业工位扫描完成({}): 命中 {}，释放 {}，跳过 {}，失败 {}", now, rows.size(), released, skipped, failed);
+        log.info("graduation workstation scan done ({}): matched {}, released {}, skipped {}, failed {}", now, rows.size(), released, skipped, failed);
     }
 
-    /** 直接释放: 关闭占用段 + 工位回 IDLE + 清占用学生 (保留导师组, 空位仍属该导师) */
+    /** Release immediately: close the occupancy interval, set the workstation back to IDLE and clear the student (the mentor group is kept, so the free seat still belongs to that mentor) */
     private void releaseDirect(Workstation ws, Long wsId) {
         LocalDateTime releasedAt = LocalDateTime.now();
         String sql = "UPDATE workstation_occupancy_history SET released_at = ? WHERE workstation_id = ? AND released_at IS NULL AND is_deleted = 0";
@@ -108,11 +108,11 @@ public class StudentGraduationReleaseJob {
         int type = u.getUserType().intValue();
         int years;
         if (type == 1) {
-            years = 4;      // 本科
+            years = 4;      // undergraduate
         } else if (type == 2) {
-            years = 3;      // 硕士
+            years = 3;      // master's
         } else {
-            return null;    // 博士等不自动推算
+            return null;    // doctoral and others are not auto-derived
         }
         Integer grade = parseGrade(u.getUsername());
         if (grade == null) {

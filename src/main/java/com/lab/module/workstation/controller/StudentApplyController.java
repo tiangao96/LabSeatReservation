@@ -38,10 +38,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * 学生工位申请公开接口(免登录)。
- * 路径 /api/public/** 已在 SecurityConfig 放行。
+ * Public (unauthenticated) workstation application endpoint for students.
+ * The /api/public/** paths are permitted in SecurityConfig.
  */
-@Tag(name = "学生工位申请(公开)")
+@Tag(name = "Student Workstation Application (public)")
 @RestController
 @RequestMapping(value = {"/api/public"})
 public class StudentApplyController {
@@ -57,7 +57,7 @@ public class StudentApplyController {
     @PostMapping(value = {"/apply"})
     public Result<String> apply(@RequestBody @Valid StudentApplyRequest req) {
         Long mentorGroupId = this.resolveMentorGroupId(req);
-        // 导师匹配不到也允许提交(导师组留空), 由管理员在后台手动确认
+        // Submission is allowed even when no mentor matches (the mentor group stays empty) and an administrator confirms manually in the back office
         String nanoId = this.rentalRequestService.createStudentApply(req.getLabNanoId(), req.getWorkstationNanoId(), req.getStudentName(), req.getStudentNo(), req.getGradeName(), req.getMentorName(), mentorGroupId, req.getEndMonth());
         return Result.ok(nanoId);
     }
@@ -214,9 +214,9 @@ public class StudentApplyController {
     }
 
     /**
-     * 真实占用者名: 与管理员工位视图口径一致。
-     * 优先级: 系统学生账号(currentUserId) > 手动占用名(manual_occupant_name) > 已通过的学生申请解析名。
-     * IDLE 但存在手动占用名的工位视为已有人(不允许再申请), 同样返回该名字。
+     * Actual occupant name, resolved exactly as in the administrator workstation view.
+     * Priority: system student account (currentUserId) > manual occupant name (manual_occupant_name) > name resolved from an approved student application.
+     * An IDLE workstation that carries a manual occupant name is treated as taken (no further applications) and returns that name as well.
      */
     private String realOccupantName(Workstation ws, String approvedName) {
         WorkstationStatus st = ws.getStatus();

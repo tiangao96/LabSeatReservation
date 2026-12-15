@@ -5,28 +5,28 @@ import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 
 /**
- * 工位申请请求。
- * 导师组月租申请: mentorGroupNanoId 必填, 学生字段可空。
- * 学生公开申请: studentName/studentNo/gradeName/mentorName 必填, 走公开通道。
+ * Workstation rental request payload.
+ * Mentor-group monthly rental: mentorGroupNanoId is required, the student fields are optional.
+ * Public student application: studentName/studentNo/gradeName/mentorName are required and it uses the public channel.
  */
 public class RentalRequestCreateRequest {
     private String labNanoId;
-    @NotEmpty(message = "至少选择一个工位")
+    @NotEmpty(message = "Select at least one workstation")
     private List<String> workstationNanoIds;
-    @NotBlank(message = "起始月不能为空")
+    @NotBlank(message = "Start month must not be empty")
     private String startMonth;
-    @NotBlank(message = "结束月不能为空")
+    @NotBlank(message = "End month must not be empty")
     private String endMonth;
-    @NotBlank(message = "申请导师组不能为空")
+    @NotBlank(message = "Applicant mentor group must not be empty")
     private String mentorGroupNanoId;
     private String reason;
-    /** 学生申请: 姓名 */
+    /** Student application: full name */
     private String studentName;
-    /** 学生申请: 学号 */
+    /** Student application: student number */
     private String studentNo;
-    /** 学生申请: 年级号(如 2023级) */
+    /** Student application: cohort year (e.g. the 2023 intake) */
     private String gradeName;
-    /** 学生申请: 导师姓名 */
+    /** Student application: mentor name */
     private String mentorName;
 
     public RentalRequestCreateRequest() {

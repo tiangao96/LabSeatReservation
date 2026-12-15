@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""为 lab_bench 生成合成数据集（可扩展），并写入服务器。
-规模：scale=1 时 5 实验室 / 190 工位 / 34 导师组 / 130 用户 / 195 条占用记录（≈生产库）。
+"""Generate a synthetic (scalable) dataset for lab_bench and write it to the server.
+Scale: at scale=1 it produces 5 laboratories / 190 workstations / 34 mentor groups / 130 users / 195 occupancy records (approximately the production database).
 """
 import io, os, random, string, sys
 sys.path.insert(0, r'C:\Users\Administrator\.openclaw\workspace')
@@ -16,7 +16,7 @@ def q(s):
     return "'" + str(s).replace("'", "''") + "'"
 
 def ws_type(wid):
-    """WorkstationType 枚举只有 SEAT/DOOR/WINDOW（无 DESK）。"""
+    """The WorkstationType enum only has SEAT/DOOR/WINDOW (no DESK)."""
     if wid % 57 == 0:
         return 'DOOR'
     if wid % 41 == 0:
@@ -32,14 +32,14 @@ def build(scale):
     n_user = 130 * scale
 
     for i in range(1, n_group + 1):
-        groups.append((i, nid(), f'G{i:04d}', f'导师组{i:04d}'))
+        groups.append((i, nid(), f'G{i:04d}', f'MentorGroup{i:04d}'))
     for i in range(1, n_lab + 1):
         area = 120 + (i % 7) * 15
-        labs.append((i, nid(), f'BENCH-L{i:03d}', f'基准实验室{i:03d}', area, per_lab,
+        labs.append((i, nid(), f'BENCH-L{i:03d}', f'BenchLab{i:03d}', area, per_lab,
                      i % 2))
     for i in range(1, n_user + 1):
         gid = (i % n_group) + 1 if i % 9 else None
-        users.append((i, nid(), f'bench{i:05d}', f'用户{i:05d}', gid))
+        users.append((i, nid(), f'bench{i:05d}', f'User{i:05d}', gid))
     wid = 0
     for li, _, code, name, area, cap, _ in labs:
         for j in range(1, cap + 1):

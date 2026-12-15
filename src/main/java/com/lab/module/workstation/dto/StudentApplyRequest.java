@@ -3,24 +3,24 @@ package com.lab.module.workstation.dto;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * 学生公开申请工位请求(免登录)。
+ * Public (unauthenticated) student workstation application payload.
  */
 public class StudentApplyRequest {
-    @NotBlank(message = "实验室不能为空")
+    @NotBlank(message = "Laboratory must not be empty")
     private String labNanoId;
-    @NotBlank(message = "请选择工位")
+    @NotBlank(message = "Please select a workstation")
     private String workstationNanoId;
-    @NotBlank(message = "姓名不能为空")
+    @NotBlank(message = "Name must not be empty")
     private String studentName;
-    @NotBlank(message = "学号不能为空")
+    @NotBlank(message = "Student ID must not be empty")
     private String studentNo;
-    @NotBlank(message = "年级不能为空")
+    @NotBlank(message = "Grade must not be empty")
     private String gradeName;
-    @NotBlank(message = "导师不能为空")
+    @NotBlank(message = "Mentor must not be empty")
     private String mentorName;
-    /** 可选:不传时按导师姓名自动匹配导师组 */
+    /** Optional: when omitted the mentor group is resolved from the mentor name */
     private String mentorGroupNanoId;
-    /** 可选:预计使用到 YYYY-MM, 不传默认次年6月 */
+    /** Optional: intended end month as YYYY-MM; defaults to June of the following year */
     private String endMonth;
 
     public StudentApplyRequest() {

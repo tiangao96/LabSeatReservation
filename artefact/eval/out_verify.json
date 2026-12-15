@@ -2,7 +2,7 @@
  {
   "case": "C1 sequential duplicate seat-month",
   "expected": "second rejected",
-  "observed": "second code=400 所选工位在指定月份内已有审批通过的工位申请，存在冲突",
+  "observed": "second code=400 The selected workstation already has an approved workstation request in the specified month; conflict",
   "pass": true
  },
  {
@@ -14,13 +14,13 @@
  {
   "case": "C3 multi-seat with one seat taken in same month",
   "expected": "whole request rejected",
-  "observed": "code=400 所选工位在指定月份内已有审批通过的工位申请，存在冲突",
+  "observed": "code=400 The selected workstation already has an approved workstation request in the specified month; conflict",
   "pass": true
  },
  {
   "case": "C4 MAINTENANCE seat not allocatable",
   "expected": "rejected",
-  "observed": "code=400 工位维护中: BENCH-L001-S013",
+  "observed": "code=400 workstation under maintenance: BENCH-L001-S013",
   "pass": true
  },
  {
@@ -38,7 +38,7 @@
  {
   "case": "C7 end month before start month",
   "expected": "rejected",
-  "observed": "code=400 结束月不能早于起始月",
+  "observed": "code=400 end month cannot be earlier than start month",
   "pass": true
  },
  {

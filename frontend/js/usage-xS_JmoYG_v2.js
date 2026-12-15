@@ -38,7 +38,7 @@ import{A as e,D as t,I as n,Mt as r,N as i,O as a,P as o,Vt as s,an as c,bt as l
 
 ;(function(){try{
 if(window.__ulv)return;window.__ulv=1;
-/* --- token(复用/捕获) --- */
+/* --- token (reuse / capture) --- */
 function _setTok(v){if(v&&String(v).length>8){try{window.__mgTok=v}catch(e){}}}
 try{
   var _ox=XMLHttpRequest.prototype.open;
@@ -59,14 +59,14 @@ function _fj(u,at){at=at||0;return new Promise(function(res,rej){var h={'Content
   if(!r.ok){rej(new Error('HTTP'+r.status));return}
   r.json().then(function(j){if(j&&j.data!=null){res(j.data)}else{rej(new Error('bad-resp'))}}).catch(rej);
 }).catch(rej)})}
-/* --- 状态 --- */
+/* --- state --- */
 var LABS=[],labEl=null,menEl=null,tipEl=null;
 function _labsLoaded(){return LABS.length>0}
 function _loadLabs(){
   if(_labsLoaded())return;
   _fj('/api/labs').then(function(ls){ls=(ls||[]).filter(function(l){return l&&l.name});LABS=ls;_fillLab()}).catch(function(e){console.log('[UL-ERR]',e&&e.message)});
 }
-/* --- 主表定位 --- */
+/* --- locate the main table --- */
 function _mainTable(){
   var ts=_qsa('.el-table');
   for(var i=0;i<ts.length;i++){var t=ts[i],tx=t.innerText||'';if(tx.indexOf('导师组')>=0&&tx.indexOf('占用面积')>=0&&tx.indexOf('labCode')<0)return t}
@@ -86,7 +86,7 @@ function _rowLabs(r){
 function _rowGrp(r){return (r.cells&&r.cells[0])?r.cells[0].innerText.trim():''}
 function _rowNum(r,i){var c=r.cells&&r.cells[i];if(!c)return 0;var s=c.innerText.replace(/[^\d.]/g,'');var n=parseFloat(s);return isNaN(n)?0:n}
 function _esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-/* --- 汇总条定位 --- */
+/* --- locate the summary bar --- */
 function _sumE(){
   var bs=_qsa('b');
   for(var i=0;i<bs.length;i++){
@@ -95,7 +95,7 @@ function _sumE(){
   }
   return null;
 }
-/* --- 应用过滤 + 重算汇总 --- */
+/* --- apply filters and recompute the summary --- */
 function _labHit(rl,lab){
   if(!lab)return true;
   var a=(''+rl).toLowerCase().replace(/\s+/g,'');
@@ -104,8 +104,8 @@ function _labHit(rl,lab){
   if(a.indexOf(b)===0||b.indexOf(a)===0)return true;
   return a===b;
 }
-function _apply(){} /* 筛选已下沉 owner 聚合入口,DOM 过滤不再需要 */
-/* --- lab/导师选择 -> 主人重查 --- */
+function _apply(){} /* filtering is delegated to the owner aggregation endpoint, so DOM filtering is no longer needed */
+/* --- laboratory/mentor selection -> re-query the owner component --- */
 var _goT=null;
 function _go(){
   if(_goT)clearTimeout(_goT);
@@ -117,7 +117,7 @@ function _go(){
     }catch(e){}
   },600);
 }
-/* owner 聚合入口的过滤判定(labName 与 lab 化名前缀/相等;导师精确相等) */
+/* filter predicate for the owner aggregation endpoint (labName matched by slug prefix or equality; mentor by exact match) */
 window.__ulKeepItem=function(it){
   try{
     var lab=window.__ulLab||'',men=window.__ulMen||'';
@@ -156,7 +156,7 @@ function _recalc(rows){
   var _yv='';try{var _sls=document.querySelectorAll('select');for(var _si=0;_si<_sls.length;_si++){var _o=_sls[_si].options;if(!_o||!_o.length)continue;var _v=(_o[_o.selectedIndex]&&_o[_o.selectedIndex].value)||'';if(/^\d{4}$/.test(_v)){_yv=_v;break}}}catch(_e){}if(D&&D.children){D.innerHTML='<span>'+((window.__ulScopeTxt&&window.__ulScopeTxt())||'')+'</span><span>正在使用学生 <b class="text-gray-900 dark:text-gray-100">'+Object.keys(stu).length+'</b> 人</span><span>已使用工位(含导师预占用) <b class="text-gray-900 dark:text-gray-100">'+Object.keys(ws).length+'</b> 个</span><span>'+( _yv?'该年('+_yv+'年)使用总月数 ':'该年使用总月数 ')+'<b class="text-gray-900 dark:text-gray-100">'+mon+'</b> 月</span>'}
   if(J){J.innerHTML='<span class="text-gray-600 dark:text-gray-400">总计使用面积：</span><span class="text-lg font-semibold text-primary">'+Math.round(area*100)/100+' m²·月 </span>'}
 }
-/* --- 导师下拉选项(从主表行推导,随 lab 过滤) --- */
+/* --- mentor dropdown options (derived from main-table rows, filtered by laboratory) --- */
 function _fillMen(){
   if(!menEl)return;
   var t=_mainTable();if(!t)return;
@@ -177,7 +177,7 @@ function _fillMen(){
   menEl.innerHTML='<option value="">全部导师</option>'+order.map(function(g){return '<option value="'+_esc(g)+'">'+_esc(g)+'</option>'}).join('');
   if(old&&set[old]!==undefined){menEl.value=old}else{menEl.value=''}
 }
-/* --- 注入 UI --- */
+/* --- injected UI --- */
 function _mkSel(w){
   var s=_D2('select');
   s.style.cssText='height:32px;border:1px solid #d1d5db;border-radius:4px;padding:0 8px;font-size:14px;background:#fff;outline:none;cursor:pointer;margin-right:10px;width:'+w+'px';
@@ -205,7 +205,7 @@ function _tryInject(){
   }
   row.insertBefore(labEl,row.firstChild);
   row.insertBefore(menEl,labEl.nextSibling);
-  /* 隐藏原生导师组选择器(请选择导师组),避免双导师选择 */
+  /* hide the native mentor-group selector so there is only one mentor picker */
   var mg=_qs('.mentor-group-selector',row);
   if(mg){mg.style.display='none';var pw=mg;
     while(pw&&pw.parentElement&&pw.parentElement!==row&&/width\s*:\s*260/.test((pw.getAttribute&&pw.getAttribute('style'))||'')){pw=pw.parentElement}
@@ -240,7 +240,7 @@ function _fillLab(){
   }
   _fillMen();
 }
-/* --- 年份处理:>=2024 选年自动查当年;<2024 提示 --- */
+/* --- year handling: >= 2024 queries the selected year automatically; < 2024 shows a hint --- */
 var _yrSel=null,_yrLast='',_yrBound=false,_yrRestoring=false;
 function _toast(msg){
   try{
@@ -283,7 +283,7 @@ function _bindYear(){
       return;
     }
     _yrLast=this.value;
-    /* owner 组件已把月份区间设为当年 1-12 月;等它渲染后自动点「搜索」(全文档找,可能在 page-header 其它位置) */
+    /* the owner component already set the month range to January-December of that year; click Search once it has rendered (searched document-wide, it may sit elsewhere in the page header) */
     setTimeout(function(){
       try{
         var btns=Array.prototype.slice.call(document.querySelectorAll('button'));
@@ -295,7 +295,7 @@ function _bindYear(){
   });
   _yrBound=true;
 }
-/* --- 可输入下拉增强(与工位管理一致:打字过滤+动态全量名单) --- */
+/* --- type-ahead enhancement for the dropdown (same as workstation management: keystroke filtering plus a dynamically loaded full list) --- */
 var _grpTs=0,_grpAll=null;
 function _grpNamesAll(){
   if(Date.now()-_grpTs<60000)return;
@@ -355,7 +355,7 @@ function _commitCombo(w,sel,kind){
 }
 function _upgradeSels(){
   if(!labEl||!menEl)return;
-  /* 实验室下拉保持原生:房间列表由管理员维护,只选不输入 */
+  /* the laboratory dropdown stays native: the room list is maintained by administrators, selection only */
   if(labEl.__ulWrapped){
     try{var _wl0=labEl.__ulWrapped;if(_wl0&&_wl0.parentNode)_wl0.parentNode.removeChild(_wl0)}catch(_e){}
     try{labEl.__ulWrapped=null;labEl.style.display=''}catch(_e){}
@@ -391,12 +391,12 @@ function _upgradeSels(){
     })(pairs[i][0],pairs[i][1],pairs[i][2]);
   }
 }
-/* --- 轮询/观察 --- */
+/* --- polling and observation --- */
 function _tick(){
   try{_tryInject()}catch(e){}
   try{_upgradeSels()}catch(e){}
   try{_bindYear()}catch(e){}
-  /* 返回页面后 DOM 重建:LABS 缓存仍在,_loadLabs 会短路,_fillLab 不触发 -> 补一次幂等填充 */
+  /* after navigating back the DOM is rebuilt: LABS is still cached, _loadLabs short-circuits and _fillLab never fires, so re-apply the fill idempotently */
   try{if(LABS.length&&labEl&&labEl.options.length<=1){_fillLab()}}catch(_e){}
   var t=_mainTable();
   if(t){
@@ -519,7 +519,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')_close()});
 
 ;(function(){
 if(window.__umc)return;window.__umc=1;
-/* ===== 手动补充记录 编辑/新增/删除 接管(owner 弹窗失效,注入层自建) ===== */
+/* ===== take over create/edit/delete for manual usage records (the owner dialog is broken here, so the injection layer provides its own) ===== */
 var _RECS=null,_loadedAt=0;
 function _tok(){return window.__mgTok||''}
 function _api(method,url,body){
@@ -546,7 +546,7 @@ function _findNano(rowKey){
   for(var i=0;i<_RECS.length;i++){if(_keyOf(_RECS[i])===rowKey)return _RECS[i]}
   return null;
 }
-/* ---------- 弹窗 UI ---------- */
+/* ---------- dialog UI ---------- */
 var _box=null;
 function _close(){try{if(_box&&_box.parentNode)_box.parentNode.removeChild(_box)}catch(e){}_box=null}
 function _toast2(msg){
@@ -558,7 +558,7 @@ function _toast2(msg){
   }catch(e){}
 }
 function _sync(){
-  /* 保存/删除成功后: 触发 owner 搜索(K() 已在搜索前自动重拉手动记录), 原地刷新不刷新页面 */
+  /* after a successful save or delete: trigger the owner search (K() reloads manual records before searching) and refresh in place without reloading the page */
   setTimeout(function(){
     try{
       var bs=document.querySelectorAll('button');
@@ -567,7 +567,7 @@ function _sync(){
   },700);
 }
 function _normLab(v){
-  /* 房间号自动规范: s404->S404B s724->S724B s819->S819B s214->S214B s105b->S105B ... */
+  /* normalise room codes: s404->S404B s724->S724B s819->S819B s214->S214B s105b->S105B ... */
   v=String(v||'').trim();
   if(!v)return v;
   var low=v.toLowerCase();
@@ -666,7 +666,7 @@ function _openForm(rec,isEdit){
   document.body.appendChild(ov);
   _box=ov;
 }
-/* ---------- 接管按钮 ---------- */
+/* ---------- button takeover ---------- */
 function _take(btn,fn){
   if(btn.__umc)return;
   btn.__umc=1;
@@ -732,7 +732,7 @@ function _doDelete(btn){
   ov.addEventListener('click',function(e){if(e.target===ov&&ov.parentNode)ov.parentNode.removeChild(ov)});
   document.body.appendChild(ov);
 }
-/* ---------- 扫描接管(轻量轮询) ---------- */
+/* ---------- takeover scan (light polling) ---------- */
 var _scanDone=0;
 function _scan(){
   var ts=document.querySelectorAll('.el-table');
@@ -751,7 +751,7 @@ function _scan(){
       else if(tx2==='删除')_take(bts[k],_doDelete);
     }
   }
-  /* 手动新增按钮(owner 汇总条区,文本含"手动新增") */
+  /* manual-add button (in the owner summary bar, label contains the manual-add caption) */
   var all=document.querySelectorAll('button');
   for(var m2=0;m2<all.length;m2++){
     var tx3=(all[m2].innerText||'').trim();
@@ -760,11 +760,11 @@ function _scan(){
   _scanDone++;
 }
 setInterval(function(){try{_scan()}catch(e){console.log('[UMC-ERR]',e&&e.message)}},1200);
-/* 立即先加载记录列表备用 */
+/* preload the record list immediately for later use */
 _loadRecs().catch(function(){});
 window.__ulOpenAdd=function(){_loadRecs().then(function(){_openForm(null,false)}).catch(function(e){_toast2('加载失败：'+(e&&e.message||'网络错误'))})};
 })();
-/* ===== ULM: 双模式(统计/手动记录) ===== */
+/* ===== ULM: dual mode (statistics / manual records) ===== */
 ;(function(){
 try{
 if(window.__ulModeInit)return;window.__ulModeInit=1;
@@ -831,7 +831,7 @@ setInterval(function(){try{_tick()}catch(e){console.log('[ULM-ERR]',e&&e.message
 }catch(_e){console.log('[ULM-ERR2]',_e&&_e.message)}})();
 ;(function(){try{
 if(window.__uljx)return;window.__uljx=1;
-/* --- 工位数跳转修正:数据层 fallback 补 lab nanoId + DOM 层对齐 href/点击(修复 el-table 行复用导致 href 串行,点 404B 行跳到 726 视图) --- */
+/* --- fix the workstation-count jump: fall back to the laboratory nanoId at the data layer and realign href/click at the DOM layer (repairs el-table row reuse that made hrefs leak between rows, so clicking a 404B row opened the 726 view) --- */
 var _labTs=0,_labMap={},_labArea={},_labAreaFilled=0;
 function _norm(v){return String(v||'').replace(/\s+/g,'').toUpperCase()}
 function _tok(){try{return window.__mgTok||window.__ulTok||''}catch(e){return ''}}
@@ -881,7 +881,7 @@ function _singleArea(code){
     return Math.ceil(Number(x.a)/Number(x.c)*100)/100;
   }catch(e){return 0}
 }
-/* 面积补算:聚合行中无面积贡献的段(手动录入等)按 lab 总面积/座位数 补足,与 rental 单座面积口径一致 */
+/* area top-up: segments of an aggregated row that contribute no area (manual entries) are filled in at laboratory area / seat count, consistent with the single-seat rental definition */
 function _areaFix(rows){
   if(!rows||!Object.keys(_labArea).length)return;
   (rows||[]).forEach(function(r){
@@ -1053,17 +1053,17 @@ setTimeout(function(){try{_loadLabs()}catch(e){}},1500);
 /*__ULFILL_V1__*/
 ;(function(){try{
 if(window.__ulfill)return;window.__ulfill=1;
-/* 占用面积列加 Excel 式数据条, 把该列左侧大片空白变成有用信息; 内容块定宽保证各行条尾对齐 */
+/* add Excel-style data bars to the occupied-area column, turning its large left-hand whitespace into information; the content block has a fixed width so the bar ends line up */
 var CW=300;
 function _mainTbl(){
   var ts=document.querySelectorAll('.el-table'),i;
-  /* 优先按结构找(与语言无关): 含跳往工位视图链接的那张表 */
+  /* prefer a structural match (language independent): the table containing the link to the workstation view */
   for(i=0;i<ts.length;i++){
     var o=ts[i];
     if(getComputedStyle(o).display==='none')continue;
     if(o.querySelector('a[href*="#/lab/workstation"]'))return o;
   }
-  /* 回退: 中文表头文本匹配 */
+  /* fallback: match on the Chinese header text */
   for(i=0;i<ts.length;i++){var t=ts[i],tx=t.innerText||'';
     if(tx.indexOf('\u5bfc\u5e08\u7ec4')>=0&&tx.indexOf('\u5360\u7528\u9762\u79ef')>=0&&tx.indexOf('labCode')<0&&getComputedStyle(t).display!=='none')return t}
   return null;

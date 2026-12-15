@@ -152,13 +152,13 @@ public class WorkstationController {
             String mn = (name == null || name.trim().isEmpty()) ? null : name.trim();
             ws.setManualOccupantName(mn);
             if (mn != null && !mn.isEmpty()) {
-                // 手动填写使用人姓名(学生/导师) => 工位标为占用中
+                // A manually entered occupant name (student or mentor) marks the workstation as occupied
                 if (ws.getStatus() == WorkstationStatus.IDLE || ws.getStatus() == WorkstationStatus.PRE_RESERVED) {
                     ws.setStatus(WorkstationStatus.OCCUPIED);
                     ws.setOccupiedAt(LocalDateTime.now());
                 }
             } else if (ws.getStatus() == WorkstationStatus.OCCUPIED || ws.getStatus() == WorkstationStatus.PRE_RESERVED) {
-                // 清空姓名 => 若仍绑定导师组则回到预占(位子仍归导师),否则回到空闲
+                // Clearing the name falls back to pre-reserved when a mentor group is still bound (the seat stays with the mentor), otherwise to idle
                 ws.setStatus(ws.getOccupantMentorGroupId() != null ? WorkstationStatus.PRE_RESERVED : WorkstationStatus.IDLE);
                 ws.setOccupiedAt(null);
             }

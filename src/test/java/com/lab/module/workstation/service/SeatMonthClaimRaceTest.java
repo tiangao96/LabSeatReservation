@@ -20,13 +20,13 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 /**
- * seat-month 唯一性护栏的并发回归测试。
+ * Concurrency regression test for the seat-month uniqueness guard.
  *
- * <p>复现稿件 3.3 的实验：同一工位、同一月份，两条 PENDING 申请被两个线程同时审批。
- * 期望：每次试验恰好一条成功、一条收到「已被占用」的业务异常，占位表恰好一行。
+ * <p>Reproduces the experiment in section 3.3 of the manuscript: the same workstation and the same month, two PENDING requests approved by two threads concurrently.
+ * Expected: in every trial exactly one succeeds and one receives the "already occupied" business exception, and the claim table holds exactly one row.
  *
- * <p>不依赖 Spring 上下文，直接用 H2 + 两条独立连接制造真实并发（DriverManagerDataSource
- * 每次 getConnection 新建连接，不存在连接复用导致的假并发）。
+ * <p>Does not depend on the Spring context; it uses H2 plus two independent connections to create real concurrency (DriverManagerDataSource
+ * creates a new connection on every getConnection, so there is no fake concurrency from connection reuse).
  */
 class SeatMonthClaimRaceTest {
 
@@ -52,7 +52,7 @@ class SeatMonthClaimRaceTest {
     }
 
     @Test
-    @DisplayName("2 线程同时审批同一工位同一月：20 次试验每次都只有 1 条成功")
+    @DisplayName("two threads approve the same workstation-month: exactly one winner in all 20 trials")
     void exactlyOneWinnerPerTrial() throws Exception {
         int leaked = 0;
 
@@ -87,17 +87,17 @@ class SeatMonthClaimRaceTest {
             if (approved.get() != 1 || rejected.get() != 1) {
                 leaked++;
             }
-            assertEquals(1, approved.get(), "trial " + trial + " 成功数异常");
-            assertEquals(1, rejected.get(), "trial " + trial + " 冲突数异常");
+            assertEquals(1, approved.get(), "trial " + trial + " unexpected success count");
+            assertEquals(1, rejected.get(), "trial " + trial + " unexpected conflict count");
             assertEquals(1, service.countClaims(workstationId, MONTH),
-                    "trial " + trial + " 占位行数应恰好为 1");
+                    "trial " + trial + " claim row count should be exactly 1");
         }
 
-        assertEquals(0, leaked, "存在双写泄漏的试验数");
+        assertEquals(0, leaked, "number of trials with a double-write leak");
     }
 
     @Test
-    @DisplayName("取消后释放占位，工位该月重新可租")
+    @DisplayName("cancelling releases the claim so the workstation-month becomes rentable again")
     void releaseFreesTheMonth() {
         long workstationId = 42L;
         long firstRequest = 1L;
@@ -117,7 +117,7 @@ class SeatMonthClaimRaceTest {
     }
 
     @Test
-    @DisplayName("跨月区间逐月占位，任一月冲突则抛异常")
+    @DisplayName("a multi-month range claims each month; a conflict in any month throws")
     void multiMonthRange() {
         long workstationId = 7L;
         service.claim(workstationId, "2026-11", "2027-01", 1L);
@@ -126,14 +126,14 @@ class SeatMonthClaimRaceTest {
         assertEquals(1, service.countClaims(workstationId, "2027-01"));
         assertEquals(3, service.release(1L));
 
-        // 只重叠最后一个月，也必须被拦住
+        // overlapping only the last month must still be blocked
         service.claim(workstationId, "2026-12", "2027-02", 2L);
         assertThrows(BizException.class,
                 () -> service.claim(workstationId, "2027-01", "2027-03", 3L));
     }
 
     @Test
-    @DisplayName("月份区间展开含首尾，且拒绝倒置区间")
+    @DisplayName("month interval expansion is inclusive of both ends and rejects an inverted interval")
     void expandMonths() {
         assertEquals(List.of("2026-11", "2026-12", "2027-01"),
                 SeatMonthClaimService.expandMonths("2026-11", "2027-01"));

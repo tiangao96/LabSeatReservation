@@ -1,19 +1,19 @@
 -- ============================================================================
--- area-month 快照迁移（v1.2.0 新增）
+-- area-month snapshot migration (added in v1.2.0)
 --
--- 背景：论文 Eq.(5) S_g(T) = Σ_{r:g_r=g} |M_r ∩ T| · a_{j_r,r} 声明"面积快照在
--- 创建占用记录时存储、统计时读取快照而非重算"。此前实现是统计时实时解析
+-- Background: paper Eq.(5) S_g(T) = Σ_{r:g_r=g} |M_r ∩ T| · a_{j_r,r} states that "the area snapshot is
+-- stored when the occupancy record is created and read (not recomputed) at statistics time". The previous
 -- lab.area/lab.capacity（WorkstationRentalRequestService#mentorGroupStudentUsage
--- 经 WorkstationRepository#findWithLabRaw），与论文不符。本迁移把该快照真正落地。
+-- implementation resolved it live at statistics time (via WorkstationRepository#findWithLabRaw), which does not match the paper. This migration materialises the snapshot.
 --
--- 写入点：WorkstationOccupancyHistoryService#startSegment / #transitionTo
---   （创建/转段时写 workstation_area_snapshot = RentalCalculator.workstationArea(lab.area, lab.capacity)）
--- 读取点：WorkstationRentalRequestService#mentorGroupStudentUsage
---   （读 h.workstationAreaSnapshot，替换原 resolveRawArea(r[6], r[7])）
+-- Written at: WorkstationOccupancyHistoryService#startSegment / #transitionTo
+--   (on create/transition, write workstation_area_snapshot = RentalCalculator.workstationArea(lab.area, lab.capacity))
+-- Read at: WorkstationRentalRequestService#mentorGroupStudentUsage
+--   (read h.workstationAreaSnapshot, replacing the old resolveRawArea(r[6], r[7]))
 --
--- 回填：生产库 4 个有效 lab 的面积从未发生值→值变更（仅 null→值 一次性初始化，
--- 08-28~08-31，见 audit_log module=lab），因此全部历史占用记录的快照值等于
--- 当前 lab.area/lab.capacity 的 CEILING 解析值，一条 UPDATE 即可回填。
+-- Backfill: the areas of the 4 active production labs never changed from one value to another (only a one-time
+-- null -> value initialisation on 08-28~08-31, see audit_log module=lab), so every historical occupancy record's
+-- snapshot equals the current CEILING-resolved lab.area/lab.capacity and a single UPDATE suffices.
 -- ============================================================================
 ALTER TABLE `workstation_occupancy_history`
-  ADD COLUMN `workstation_area_snapshot` decimal(10,2) DEFAULT NULL COMMENT '工位面积快照(m2)=lab.area/lab.capacity,创建记录时写入';
+  ADD COLUMN `workstation_area_snapshot` decimal(10,2) DEFAULT NULL COMMENT 'Workstation area snapshot (m2) = lab.area / lab.capacity, written when the record is created';

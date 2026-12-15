@@ -11,7 +11,7 @@
     "A": [
      400,
      20.4,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ]
    },
    "statuses": [
@@ -57,7 +57,7 @@
     "A": [
      400,
      12.4,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ]
    },
    "statuses": [
@@ -75,7 +75,7 @@
     "B": [
      400,
      10.6,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ],
     "A": [
      0,
@@ -172,7 +172,7 @@
     "B": [
      400,
      13.2,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ]
    },
    "statuses": [
@@ -282,7 +282,7 @@
     "A": [
      400,
      11.1,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ],
     "B": [
      0,
@@ -333,7 +333,7 @@
     "B": [
      400,
      14.9,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ]
    },
    "statuses": [
@@ -356,7 +356,7 @@
     "B": [
      400,
      20.5,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ]
    },
    "statuses": [
@@ -402,7 +402,7 @@
     "B": [
      400,
      17.6,
-     "所选工位在指定月份内已有其他审批通过的月租申请，存在冲突"
+     "The selected workstation already has another approved monthly rental request in the specified month; conflict"
     ]
    },
    "statuses": [

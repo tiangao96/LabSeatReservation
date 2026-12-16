@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Generate a synthetic (scalable) dataset for lab_bench and write it to the server.
 Scale: at scale=1 it produces 5 laboratories / 190 workstations / 34 mentor groups / 130 users / 195 occupancy records (approximately the production database).
+
+Manuscript mapping: the seed_s1.sql dataset backs Table 6 (latency) and Figure 9;
+seed_s10.sql and seed_s50.sql are the 10x / 50x datasets used in Figure 10.
 """
 import io, os, random, string, sys
 sys.path.insert(0, r'C:\Users\Administrator\.openclaw\workspace')

@@ -1,5 +1,10 @@
 -- Database-level concurrency guard: at most one approved monthly rental may hold a given workstation in a given calendar month
 -- Relies only on the behaviour of the released jar (approval = status change) and needs no backend rebuild.
+--
+-- Manuscript mapping: this guard backs Table 5 (race experiment, "guard" rows)
+-- and Table 9 (duplicate-allocation behaviour under concurrency). It is the
+-- bench-standalone equivalent of the production guard (sql/seat_month_guard.sql
+-- table workstation_month_claim + SeatMonthClaimService#claim).
 
 DROP TABLE IF EXISTS seat_month_lock;
 CREATE TABLE seat_month_lock (

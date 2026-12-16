@@ -62,6 +62,25 @@ SELECT id, IF(id = 1, 1, 2), 0, 0, NOW(), NOW() FROM core_user;
 | Figure 10 (scale) | reload each seed, then `python3 bench/bench5.py scale --rounds 5 --out eval/scale5_s1.json` (and `scale5_s10.json`, `scale5_s50.json` after loading the 10×/50× seeds) |
 | Table 7 (deployment) | `mysql ... < eval/prod_stats.sql` |
 
+The remaining tables and figures are either literature/symbol definitions or
+static diagrams. Their sources:
+
+| Output | Source |
+|---|---|
+| Table 1 (related systems) | literature review; citations only |
+| Table 2 (GitHub snapshot) | `eval/table2_github_snapshot.md` (stars via GitHub REST API, 26 Oct 2026) |
+| Table 3 (symbols) | symbol definitions, no data |
+| Table 8 (three-system latency) | `pk/bench_pk.py` → `pk/out_pk.json`; commit row via `pk/bench_pk_commit.py` → `pk/out_commit.json` |
+| Table 9 (duplicate allocation) | `pk/seatsurfing_experiment.md`, `pk/librebooking_setup.md` |
+| Figure 1 (architecture) | `docs/images/architecture.svg` / `.png` |
+| Figure 2 (allocation path) | `docs/images/workflow.svg` / `.png` |
+| Figure 3 (state machine) | `docs/images/status-machine.svg` / `.png` |
+| Figure 4 (database schema) | `bench/plot_schema.py` → `docs/images/figure4-schema.png` (from `sql/schema.sql`) |
+| Figure 5 (accounting example) | `eval/fig5_mentor_group_a_example.sql` + `bench/plot_fig5.py` → `docs/images/figure5-accounting-example.png` |
+| Figure 6 (usage statistics) | `docs/images/fig5-usage-statistics.png` (UI screenshot) |
+| Figure 7 (floor plan) | `docs/images/fig6-floorplan.png` (UI screenshot) |
+| Figure 8 / 9 / 10 (data figures) | `bench/plot_figures.py` reads the eval JSON above |
+
 `bench/bench5.py` is the five-round harness used for the reproducibility revision; `bench/bench.py`
 remains the single-round harness for the race and conformance experiments (which count discrete
 violations, not latencies). `bench/scale_probe.py` is the original single-shot scale probe and is

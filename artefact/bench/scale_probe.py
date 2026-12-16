@@ -1,3 +1,12 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Original single-shot scale probe (kept for reference).
+
+Manuscript mapping: Figure 10 in the article uses the five-round harness
+(bench5.py scale -> eval/scale5_*.json). This probe produced the earlier
+single-shot eval/scale_s1.json / scale_s10.json / scale_s50.json kept for
+reference only.
+"""
 import json, statistics, threading, time, urllib.request, subprocess
 from concurrent.futures import ThreadPoolExecutor
 B = 'http://127.0.0.1:8091'

@@ -1,5 +1,10 @@
 # Attempted fix: batch the per-row occupant resolution (negative result)
 
+Manuscript mapping: supports the "GET /api/workstations (one room, 38 rows)"
+tail rows of **Table 6** and the Section 3.6 claim that the read tail is
+request-bound rather than lookup-bound. Raw outputs: pk/list_batched.json vs
+pk/list_old.json (identical payloads, latencies inside run-to-run noise).
+
 Section 3.6 of the manuscript reports that the read tail of `/api/workstations` is
 **request-bound, not lookup-bound**. This note records the experiment behind that claim.
 

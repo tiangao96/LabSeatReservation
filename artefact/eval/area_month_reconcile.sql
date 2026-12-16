@@ -1,3 +1,11 @@
+-- =============================================================================
+-- Area-month reconciliation query (Eq. 4-5 of the manuscript).
+--
+-- Manuscript mapping: this query implements the seat-month / area-month
+-- accounting of Section 2.4 -- Eq. (4) seat-months S_g(T) and Eq. (5)
+-- area-months. It is the per-group equivalent of eval/prod_stats.sql, whose
+-- aggregates feed Table 7.
+-- =============================================================================
 WITH RECURSIVE ms AS (
   SELECT 0 AS n UNION ALL SELECT n + 1 FROM ms WHERE n < 60
 ),

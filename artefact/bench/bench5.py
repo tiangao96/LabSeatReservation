@@ -12,6 +12,13 @@ Relative to bench.py this adds:
 Usage:
   python3 bench5.py latency --base http://127.0.0.1:8091 --rounds 5 --out /root/lab-bench/out_latency5.json
   python3 bench5.py scale   --base http://127.0.0.1:8091 --rounds 5 --out /root/lab-bench/out_scale5.json
+
+Manuscript mapping:
+  latency -> Table 6 (read-path latency and throughput) and Figure 9 (P95
+             latency). Raw output: eval/out_latency5.json.
+  scale   -> Figure 10 (median latency of the workstation room query at three
+             database sizes). Raw output: eval/scale5_s1.json, scale5_s10.json,
+             scale5_s50.json.
 """
 import argparse, json, statistics, sys, threading, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor

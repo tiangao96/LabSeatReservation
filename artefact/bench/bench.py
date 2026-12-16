@@ -6,6 +6,13 @@ Usage:
   python3 bench.py latency --base http://127.0.0.1:8091 --out /root/lab-bench/out_latency.json
   python3 bench.py race    --base http://127.0.0.1:8091 --rounds 30
   python3 bench.py accounting --base http://127.0.0.1:8091
+
+Manuscript mapping:
+  race       -> Table 5 (race experiment) and Figure 8 (duplicate assignment
+                rate). Raw output: eval/out_race_base.json (guard off) and
+                eval/out_race_guard.json (guard on).
+  latency    -> legacy single-round harness; the article uses bench5.py for
+                Table 6 / Figure 9 instead.
 """
 import argparse, json, statistics, sys, threading, time, urllib.request, urllib.error
 import subprocess

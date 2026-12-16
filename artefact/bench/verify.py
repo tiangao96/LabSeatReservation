@@ -1,3 +1,11 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""LabSeatReservation conformance harness.
+
+Manuscript mapping: this harness produces the raw data for Table 4 (rule
+validation and test results for the key allocation scenarios, 8/8 passed).
+Raw output: eval/out_verify.json (cases C1-C8).
+"""
 import json, subprocess, time, urllib.request
 B = 'http://127.0.0.1:8091'
 MY = ['mysql', '-uroot', '-pGaotian8!', '-N', '-B', '-e']

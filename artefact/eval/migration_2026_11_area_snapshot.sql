@@ -1,6 +1,9 @@
 -- ============================================================================
 -- area-month snapshot migration (added in v1.2.0)
 --
+-- Manuscript mapping: materialises the workstation_area_snapshot column that
+-- Eq. (5) (area-months) and Figure 4 (occupancy accounting) rely on. Section 2.4.
+--
 -- Background: paper Eq.(5) S_g(T) = Σ_{r:g_r=g} |M_r ∩ T| · a_{j_r,r} states that "the area snapshot is
 -- stored when the occupancy record is created and read (not recomputed) at statistics time". The previous
 -- lab.area/lab.capacity（WorkstationRentalRequestService#mentorGroupStudentUsage

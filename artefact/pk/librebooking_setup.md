@@ -1,5 +1,9 @@
 # Head-to-head artefact (artefact/pk)
 
+Manuscript mapping: this folder backs **Table 8** (response latency comparison
+across the three systems) and **Table 9** (duplicate-allocation behaviour under
+concurrency), via bench_pk.py / bench_pk_commit.py and their raw outputs.
+
 Compares LabWorkstation with LibreBooking 7.1.0 on the two paths the two systems share.
 Only those two paths are measured; the unit of allocation differs (calendar month vs one-hour slot),
 so what is comparable is the cost of listing the allocatable units and of committing one allocation

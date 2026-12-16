@@ -9,6 +9,10 @@ Compares only the two overlapping paths:
 On the server:
   python3 bench_pk.py --dry
   python3 bench_pk.py --out /root/pk/out_pk.json
+
+Manuscript mapping: this harness produces the raw data for Table 8 (response
+latency comparison across the three systems). Raw output: pk/out_pk.json
+(list + commit latency cells and the conflict counts).
 """
 import argparse, json, statistics, threading, time, urllib.request, urllib.error
 

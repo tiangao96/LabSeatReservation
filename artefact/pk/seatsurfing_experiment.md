@@ -1,5 +1,10 @@
 # Head-to-head artefact: SeatSurfing (second reference system)
 
+Manuscript mapping: backs **Table 8** (response latency comparison) and
+**Table 9** (duplicate-allocation behaviour under concurrency). The 20/20
+rejection result in the "duplicate booking" experiment below is the SeatSurfing
+cell of Table 9.
+
 Compares LabWorkstation with **SeatSurfing 1.138.1** on the "duplicate booking is
 rejected" path that the two systems share. SeatSurfing allocates *seats/rooms by
 time slot* (person × day); LabWorkstation allocates *seats by calendar month*

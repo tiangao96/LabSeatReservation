@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""LabWorkstation: end-to-end commit latency = create request + approve it."""
+"""LabWorkstation: end-to-end commit latency = create request + approve it.
+
+Manuscript mapping: produces the raw data for the "commit one allocation" row
+of Table 8. Raw output: pk/out_commit.json.
+"""
 import json, statistics, threading, time, urllib.request, urllib.error
 
 B = 'http://127.0.0.1:8091'

@@ -72,14 +72,14 @@ static diagrams. Their sources:
 | Table 3 (symbols) | symbol definitions, no data |
 | Table 8 (three-system latency) | `pk/bench_pk.py` → `pk/out_pk.json`; commit row via `pk/bench_pk_commit.py` → `pk/out_commit.json` |
 | Table 9 (duplicate allocation) | `pk/seatsurfing_experiment.md`, `pk/librebooking_setup.md` |
-| Figure 1 (architecture) | `docs/images/architecture.svg` / `.png` |
-| Figure 2 (allocation path) | `docs/images/workflow.svg` / `.png` |
-| Figure 3 (state machine) | `docs/images/status-machine.svg` / `.png` |
-| Figure 4 (database schema) | `bench/plot_schema.py` → `docs/images/figure4-schema.png` (from `sql/schema.sql`) |
-| Figure 5 (accounting example) | `eval/fig5_mentor_group_a_example.sql` + `bench/plot_fig5.py` → `docs/images/figure5-accounting-example.png` |
-| Figure 6 (usage statistics) | `docs/images/fig5-usage-statistics.png` (UI screenshot) |
-| Figure 7 (floor plan) | `docs/images/fig6-floorplan.png` (UI screenshot) |
-| Figure 8 / 9 / 10 (data figures) | `bench/plot_figures.py` reads the eval JSON above |
+| Figure 1 (architecture) | `docs/images/figure1-architecture.png` (manuscript original) |
+| Figure 2 (allocation path) | `docs/images/figure2-allocation-path.png` (manuscript original) |
+| Figure 3 (state machine) | `docs/images/figure3-state-machine.png` (manuscript original) |
+| Figure 4 (database schema) | `docs/images/figure4-schema.png` (manuscript original; `bench/plot_schema.py` regenerates a schema diagram from `sql/schema.sql`) |
+| Figure 5 (accounting example) | `docs/images/figure5-accounting-example.png` (manuscript original; `eval/fig5_mentor_group_a_example.sql` + `bench/plot_fig5.py` reproduce the numbers) |
+| Figure 6 (usage statistics) | `docs/images/figure6-usage-statistics.png` (UI screenshot) |
+| Figure 7 (floor plan) | `docs/images/figure7-floorplan.png` (UI screenshot) |
+| Figure 8 / 9 / 10 (data figures) | `docs/images/figure8-duplicate-rate.png`, `figure9-p95-latency.png`, `figure10-scale-latency.png` (manuscript originals; `bench/plot_figures.py` regenerates them from the eval JSON) |
 
 `bench/bench5.py` is the five-round harness used for the reproducibility revision; `bench/bench.py`
 remains the single-round harness for the race and conformance experiments (which count discrete

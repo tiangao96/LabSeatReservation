@@ -15,7 +15,7 @@ occupancy-based space charges automatically** from the same occupancy records.
 > Companion paper: *Concurrency-safe seat-month accounting for shared university
 > laboratories: the LabSeatReservation platform* (submitted to **PeerJ Computer Science**).
 
-![Laboratory floor plan showing the current state of every seat](docs/images/fig6-floorplan.png)
+![Laboratory floor plan showing the current state of every seat](docs/images/figure7-floorplan.png)
 
 ---
 
@@ -43,12 +43,12 @@ laboratories (182 workstation records, 155 nominal seats, 30 mentor groups, 132 
 **Usage statistics** — seat-months and the corresponding floor area for each mentor group over a
 selected period.
 
-![Usage statistics page](docs/images/fig5-usage-statistics.png)
+![Usage statistics page](docs/images/figure6-usage-statistics.png)
 
 **Floor plan** — the seats of a laboratory shown in their current states (figure taken from the
 companion paper; laboratory and group names anonymized).
 
-![Laboratory floor plan](docs/images/fig6-floorplan.png)
+![Laboratory floor plan](docs/images/figure7-floorplan.png)
 
 ---
 
@@ -86,7 +86,7 @@ re-entered.
 
 ## Architecture
 
-![System architecture](docs/images/architecture.png)
+![System architecture](docs/images/figure1-architecture.png)
 
 | Tier | Technology | Responsibility |
 |------|------------|----------------|
@@ -98,9 +98,9 @@ re-entered.
 
 ## Seat allocation workflow
 
-![Seat allocation workflow](docs/images/workflow.png)
+![Seat allocation workflow](docs/images/figure2-allocation-path.png)
 
-![Workstation status state machine](docs/images/status-machine.png)
+![Workstation status state machine](docs/images/figure3-state-machine.png)
 
 ## Tech stack
 

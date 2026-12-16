@@ -11,6 +11,7 @@ abstract: >-
 version: "1.0.0"
 date-released: "2026-10-09"
 license: MIT
+doi: "10.5281/zenodo.25195350"
 repository-code: "https://github.com/tiangao96/LabSeatReservation"
 authors:
   - family-names: "Gao"
@@ -32,5 +33,4 @@ preferred-citation:
   # volume: ""
   # issue: ""
   # year: 2026
-  # doi: "10.1016/j.softx.XXXX.XXXXXX"
   # issn: "2352-7110"

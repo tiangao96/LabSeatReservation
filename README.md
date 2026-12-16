@@ -5,7 +5,7 @@
 [![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Vue](https://img.shields.io/badge/Vue-3-42b883.svg)](https://vuejs.org/)
-[![DOI](https://img.shields.io/badge/DOI-pending-lightgrey.svg)](#citation)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25195350.svg)](https://doi.org/10.5281/zenodo.25195350)
 
 **LabSeatReservation** is an open-source, browser-based platform that turns the management of shared
 university laboratories into a single accountable workflow. It **visualizes seat allocation on
@@ -186,15 +186,16 @@ concurrent editing of the same floor plan) is not yet characterized.
 ## Citation
 
 If you use LabSeatReservation in academic work, please cite it. Machine-readable metadata is provided in
-[`CITATION.cff`](CITATION.cff); a DOI will be minted via Zenodo on the first archived release.
+[`CITATION.cff`](CITATION.cff). The software is archived on Zenodo under DOI [10.5281/zenodo.25195350](https://doi.org/10.5281/zenodo.25195350).
 
 ```bibtex
 @software{labseatreservation,
   title        = {Concurrency-safe seat-month accounting for shared university laboratories: the LabSeatReservation platform},
-      author       = {Gao, Tian and Ye, AiPeng and Huang, GuiJian and Gao, ZhiJian and Ouyang, Yang},
+  author       = {Gao, Tian and Ye, AiPeng and Huang, GuiJian and Gao, ZhiJian and Ouyang, Yang},
   year         = {2026},
   version      = {1.0.0},
   license      = {MIT},
+  doi          = {10.5281/zenodo.25195350},
   url          = {https://github.com/tiangao96/LabSeatReservation}
 }
 ```

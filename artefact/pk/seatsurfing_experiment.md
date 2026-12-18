@@ -1,5 +1,18 @@
 # Head-to-head artefact: SeatSurfing (second reference system)
 
+Repository artefacts in this directory:
+
+* `seatsurfing_race.py` — the exact duplicate-booking harness that produced the
+  20/20 rejection result (Table 9, SeatSurfing cell).
+* `seatsurfing_perf.py` — the exact list/commit latency harness that produced the
+  Table 8 SeatSurfing rows.
+* `out_pk_seatsurfing.json` — the experiment results structured from the stdout of
+  the two scripts above (the original runs printed to stdout; the numbers were
+  recorded here as the manuscript was being written).
+* `out_seatsurfing_bookings.json` — raw `bookings` rows left in the reference
+  instance's PostgreSQL by the commit-latency run, corroborating that the
+  experiment ran against 190 distinct spaces.
+
 Manuscript mapping: backs **Table 8** (response latency comparison) and
 **Table 9** (duplicate-allocation behaviour under concurrency). The 20/20
 rejection result in the "duplicate booking" experiment below is the SeatSurfing

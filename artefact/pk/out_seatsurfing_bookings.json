@@ -1,0 +1,3618 @@
+{
+ "meta": {
+  "system": "SeatSurfing 1.138.1",
+  "source": "postgres:seatsurfing (docker container seatsurfing-db-1), table bookings",
+  "description": "Raw booking rows left in the reference instance by the commit-latency run of seatsurfing_perf.py. They corroborate that the experiment ran against 190 distinct spaces; the per-cell clearing in the harness means these are the residual rows of the final (16-client) commit cell.",
+  "rows": 400,
+  "distinct_spaces": 190,
+  "distinct_users": 1,
+  "enter_time_min": "2026-11-08T08:00:00",
+  "enter_time_max": "2026-11-08T10:00:00",
+  "user_id": {
+   "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978": 400
+  },
+  "user_email_hint": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978 = admin@seatsurfing.local"
+ },
+ "bookings": [
+  {
+   "id": "02a2f668-4025-46a6-adae-93ff0276165d",
+   "space_id": "ef4f7980-10c5-4f35-b728-997bbd3551da",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.403926"
+  },
+  {
+   "id": "03419c56-5487-4ce3-ad0c-b8006710290d",
+   "space_id": "4e3019b3-4f13-4e2d-b323-ed0cce984139",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.811899"
+  },
+  {
+   "id": "0451a156-3ce1-4673-a7b0-67c99602d597",
+   "space_id": "671ffc75-8a37-45d6-b340-acc6f21963f1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.843603"
+  },
+  {
+   "id": "04b32a36-85a2-4ae6-b9d1-01f0234c54f9",
+   "space_id": "56e487a3-75c7-4a60-95c4-9da94be22ea3",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.557379"
+  },
+  {
+   "id": "04bfea75-befe-452f-bb6e-a5f49f0c02fe",
+   "space_id": "544daa46-3982-4155-a9ee-ac645e5bd31a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.233753"
+  },
+  {
+   "id": "057df9ea-8b19-410e-884c-a62f631c24b0",
+   "space_id": "e8ca16b7-3a08-44e8-bda7-b62d56f93476",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.007575"
+  },
+  {
+   "id": "059fd221-7f2a-4d87-9259-ed0537c47ef3",
+   "space_id": "c6374d3f-a34c-4868-b637-23d922eaa4ec",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.951932"
+  },
+  {
+   "id": "0783006e-2172-41a3-bafe-5758a7c4747a",
+   "space_id": "a805846b-c61d-4658-9a00-e3e044b18063",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.266153"
+  },
+  {
+   "id": "08bb5322-861f-4be1-833f-8be1624daaf4",
+   "space_id": "bf59985a-4b91-43ee-92e7-1b3aaa7e055c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.025489"
+  },
+  {
+   "id": "0aef46f4-d4ff-4160-b1f0-9a75179bdc70",
+   "space_id": "8e641507-592c-4cf1-a0b0-1b1c44e22887",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.150516"
+  },
+  {
+   "id": "0bab50da-cdff-45e9-8d22-dd1f72f7e078",
+   "space_id": "d77abd5b-6478-46ab-a187-1c010335e51f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.421253"
+  },
+  {
+   "id": "0bd729e0-9daf-46c8-99d5-461825301e39",
+   "space_id": "50f918e8-74d5-4eab-b091-92bfb7ea1f83",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.518131"
+  },
+  {
+   "id": "0d2957eb-47fe-4377-8726-31fe2e5e7e86",
+   "space_id": "fd74162c-0b9b-4821-9c33-9cf0a5cfe5d2",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.34011"
+  },
+  {
+   "id": "0df236b5-fe16-495d-8ade-81eb50e50f96",
+   "space_id": "4eefa639-c2fe-4246-915a-7ddf2ec9ec01",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.475473"
+  },
+  {
+   "id": "0e04946f-4ad1-4c96-9350-8a00716ce4b0",
+   "space_id": "64fa97ed-cf3e-4f41-83c0-1f4ad899d3eb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.18789"
+  },
+  {
+   "id": "0e054e4e-dc44-4d1f-9f3e-93562b2225f6",
+   "space_id": "0415a4ca-9705-46bc-b069-ef21edfb04cd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.334874"
+  },
+  {
+   "id": "0e969264-050e-447d-a76f-c7027983be40",
+   "space_id": "f47bfb8f-cfbd-42a5-b3ff-6261b0c22100",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.957579"
+  },
+  {
+   "id": "11536147-969b-4482-8fd8-75e257d5dc6d",
+   "space_id": "71c2c257-58df-4e44-8858-7908ebb0195f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.961427"
+  },
+  {
+   "id": "14db1af7-50f3-4e76-90f9-aab2eda2a2b2",
+   "space_id": "cb869572-3df9-42a0-888e-8b9debdfa865",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.268158"
+  },
+  {
+   "id": "17ae5343-c9b2-41b8-ac0b-82fb94c62a7a",
+   "space_id": "77d0daff-4490-46aa-9220-699518c99e2e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.597541"
+  },
+  {
+   "id": "195060dd-8c51-4632-8a8e-767315e65ed5",
+   "space_id": "ad510099-87c4-47bf-9922-31c014f82976",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.112132"
+  },
+  {
+   "id": "19dbb46f-dbab-4965-9224-ef96b0f3eae0",
+   "space_id": "b38d7f6a-13fa-4067-a2d1-829096b30a67",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.818921"
+  },
+  {
+   "id": "1bfd4262-9b53-4630-804e-d733ab75cf18",
+   "space_id": "0096f2ac-3b28-42e7-8ac1-0a8d57cb35a2",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.925941"
+  },
+  {
+   "id": "1c815258-6943-4a60-add9-1db645ecce63",
+   "space_id": "96b452fd-5a58-468f-94fa-d9ccadb36f84",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.488158"
+  },
+  {
+   "id": "1dcfa042-7388-4e23-9ced-625f281061a7",
+   "space_id": "34ed73c4-314f-4a21-9ed8-696dac9e57b5",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.079715"
+  },
+  {
+   "id": "1e216c3d-6baa-4d65-8d50-d892541f76ee",
+   "space_id": "7acafc00-b771-4070-9eca-a42e9b7edd25",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.635456"
+  },
+  {
+   "id": "1e23eba4-bc00-4c96-a2eb-479357cea9c9",
+   "space_id": "f225ab04-7edf-4021-8ebf-240d7b4368c1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.560884"
+  },
+  {
+   "id": "1eb3c11b-be30-45bb-a3ed-461fd81fcb1e",
+   "space_id": "bb8d8518-705b-44d4-ac5b-ea1fae5bd43b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.048594"
+  },
+  {
+   "id": "22e9b301-af46-42f4-93f2-da911abb57d8",
+   "space_id": "817f5129-f85f-4907-ad1a-a6fcbad121fc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.015003"
+  },
+  {
+   "id": "23576fa8-bac4-4176-980e-0e7e5ee80085",
+   "space_id": "2b6ff89f-4e15-446b-9bd8-5580ed95e80f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.985268"
+  },
+  {
+   "id": "26200362-8900-47c5-a0bb-96a5b09820ab",
+   "space_id": "abbed7fe-7e24-4903-b48f-2ae50f8a55a1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.169383"
+  },
+  {
+   "id": "2707778e-07a0-4574-95e7-32666394ba86",
+   "space_id": "3c2c4d31-d739-4eb2-a4af-24725a97eb4d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.414513"
+  },
+  {
+   "id": "27a74b37-a9eb-48ce-8cfd-0460d41c0dc0",
+   "space_id": "d41a2d24-00bf-4ce6-8fbe-38379de3ce54",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.717282"
+  },
+  {
+   "id": "2818202b-9801-4f25-ab35-94c4ac614add",
+   "space_id": "ea5d9471-a42c-4910-8ae9-77a91027d6bd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.738898"
+  },
+  {
+   "id": "282a1b14-5f4d-4e77-850c-599e82cec988",
+   "space_id": "b428226a-2a96-45bc-91c1-423ba9628248",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.350718"
+  },
+  {
+   "id": "2b217290-95ff-4e1d-ab7e-032eb9f1ce3d",
+   "space_id": "773299fd-f838-4f3c-8244-5ed1566e05a4",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.237864"
+  },
+  {
+   "id": "2c477c46-aff6-4695-8162-04474ce394ee",
+   "space_id": "5bd06b55-3237-490e-a843-d6790bfeb064",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.742892"
+  },
+  {
+   "id": "2d3c59e2-f79e-4495-98df-b3c4bb4c7bdf",
+   "space_id": "0f3c1249-385f-4447-ab17-6ce096599753",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.947492"
+  },
+  {
+   "id": "2d8bc672-f787-4ef7-9370-0d6d6383b93a",
+   "space_id": "654c0f3d-0d07-484a-a0fe-e2f2aa6afbde",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.375989"
+  },
+  {
+   "id": "2e147b99-5b3d-4bd0-ba08-5a1654276433",
+   "space_id": "305e8ced-eda5-433e-99e1-bca52ac82f4a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.731865"
+  },
+  {
+   "id": "2fe0b228-58c2-4435-ab85-62d5ae170c24",
+   "space_id": "b71f53bf-5be8-4a2d-b8e8-826366548d1f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.336376"
+  },
+  {
+   "id": "300738a4-5d04-471c-a7ff-468643d6c0fe",
+   "space_id": "e59e2982-3396-44c7-b638-77b999dfb7d7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.490985"
+  },
+  {
+   "id": "30ebc29d-ff41-4b56-a8c9-6c4f5c30eae7",
+   "space_id": "c1873998-73cb-4779-9976-16d8bffe29ca",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.827583"
+  },
+  {
+   "id": "3200d68d-8721-41ca-a200-ef16c0d7fdbd",
+   "space_id": "970a3a2a-d17a-4d49-b0da-541c732e92df",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.105353"
+  },
+  {
+   "id": "3328ca41-7c18-47b0-8d9c-d73e49a44e10",
+   "space_id": "8accbdaf-1998-420b-992a-b85556431b87",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.917422"
+  },
+  {
+   "id": "3380e40a-ca41-4ddb-a30c-d031c5e83aef",
+   "space_id": "36860c3a-6744-4745-a6c9-1350e2bcb705",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.891215"
+  },
+  {
+   "id": "3942e86a-d8c3-478c-b01b-c50fc44e6909",
+   "space_id": "7f09e408-b86f-47ed-a3c1-e17af71fda47",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.651348"
+  },
+  {
+   "id": "3fea3e04-54cc-4631-9ef3-14b1a4145561",
+   "space_id": "cea1798d-8a47-45c1-ab04-c1a8d6ca791c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.883635"
+  },
+  {
+   "id": "432a8cb7-6237-4e90-b169-8d59019d0b30",
+   "space_id": "16c48b32-b22e-4ed1-8067-5bae12879555",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.243155"
+  },
+  {
+   "id": "4335176f-c935-42c9-b03d-e85dd63b8af7",
+   "space_id": "e47c0dd3-fc78-4cf5-b4d4-d24726bed258",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.179304"
+  },
+  {
+   "id": "444a5a07-4178-41f3-88c0-a9582f568a17",
+   "space_id": "25ad13cc-6d26-4f0d-842a-1484bcaa9588",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.698683"
+  },
+  {
+   "id": "45b42e8a-db79-4056-939f-2ff69991fa8a",
+   "space_id": "2a436f73-7e89-4963-98a8-58732ff148a6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.571682"
+  },
+  {
+   "id": "46744725-57f3-4721-b532-6fd1d8917476",
+   "space_id": "f95b5962-4df6-4867-8649-59183f9242dc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.54409"
+  },
+  {
+   "id": "4708a771-c712-40d5-8e0a-5776e1a8212e",
+   "space_id": "39ef9fb5-3fa5-41ff-a61f-16937631e970",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.38784"
+  },
+  {
+   "id": "47e1b508-a8c4-487a-acff-e9247b40b94d",
+   "space_id": "d39ad485-9d30-436d-81d0-d193ab211d29",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.855125"
+  },
+  {
+   "id": "49587efb-0626-4791-90e8-3b1554a7eeff",
+   "space_id": "3dde66ba-ef7c-4e80-9740-24ab14982e5d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.622036"
+  },
+  {
+   "id": "4a94d4bc-70b2-4f74-a02b-7981605e78ca",
+   "space_id": "f7b87d04-258e-4a26-ad26-5b38b96e744d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.634474"
+  },
+  {
+   "id": "4bf18319-7816-4ff7-8ab5-f8baec468d1f",
+   "space_id": "c8c45894-7b55-4352-bc13-acc28ae1a64f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.799495"
+  },
+  {
+   "id": "50e08873-7e2d-4c2d-9616-2f2c3ffa9e5a",
+   "space_id": "0807c646-4fe3-4f65-b690-9ff92c078c16",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.3198"
+  },
+  {
+   "id": "5107ce17-ec07-4ad7-813a-bad68a4d0f27",
+   "space_id": "dd057762-ade6-440d-9508-2511ce770fdf",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.122396"
+  },
+  {
+   "id": "52c199e1-7211-4798-ad03-1a86108aaf20",
+   "space_id": "1c97808f-784c-4daa-82e5-eeccca9748f4",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.639635"
+  },
+  {
+   "id": "53a66eb8-9b33-4aee-99ef-acc988da5743",
+   "space_id": "e335cbe4-18d6-4f71-9abf-0cadbc4f6ca3",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.004468"
+  },
+  {
+   "id": "547e43e5-a4c5-4a6b-9d65-e476ec9aa3ac",
+   "space_id": "206f03af-cf2d-4f53-86d3-49b640a92b0b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.687593"
+  },
+  {
+   "id": "54f7692e-bf3d-428f-94fe-810f17dfd0d8",
+   "space_id": "a7dc74ce-d081-483d-a585-ee53cf4284eb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.362829"
+  },
+  {
+   "id": "55fadb66-85e8-4efb-af84-d4092ddfd462",
+   "space_id": "ad43e4d4-f1af-4b93-a154-287ae715d97d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.024797"
+  },
+  {
+   "id": "583ca949-3f93-40f7-9a4a-b0fc51b5f67d",
+   "space_id": "e8ceb282-eaed-46e1-8697-004201509846",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.649933"
+  },
+  {
+   "id": "5b9040f8-020e-491b-a5d2-7e711f347b53",
+   "space_id": "7e418dc8-bd71-4bcd-9c07-371c29d476a0",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.018048"
+  },
+  {
+   "id": "5f68a4c6-3213-46be-8521-7d34ba5a778c",
+   "space_id": "0605bc9a-38a8-4688-8dcf-f5cb3c8e94ef",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.056327"
+  },
+  {
+   "id": "5ff3aa8f-38a7-4b99-813a-569efee472b3",
+   "space_id": "eb582a72-694c-4c48-ae90-69befdd01d19",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.146869"
+  },
+  {
+   "id": "61a4d871-2858-4980-8730-50c9e314eecd",
+   "space_id": "275ab01e-d519-4082-8a4d-47bb636a35d9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.85597"
+  },
+  {
+   "id": "61e6b13d-2744-40a0-abe2-d72aa7286ee2",
+   "space_id": "01272333-a4be-4dfb-ac31-e1d3a2a5ff0e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.047999"
+  },
+  {
+   "id": "61f2ee72-b200-4df6-8872-903085b83d0b",
+   "space_id": "0701739f-e975-4ac1-85d1-a44570f3408b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.336694"
+  },
+  {
+   "id": "623bc120-bdc6-4772-bf79-9519a448c4cc",
+   "space_id": "13dc75ff-2045-4366-a6d3-56d6a84604b6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.2984"
+  },
+  {
+   "id": "6352eaca-07ad-4698-be71-0894ba942e1d",
+   "space_id": "6ee24a22-97be-4606-95df-756d87a7f864",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.869381"
+  },
+  {
+   "id": "650924e3-69cc-45bb-84c7-255cd9da2675",
+   "space_id": "1b5f108e-cfe5-48c2-be41-c45215a7126b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.451995"
+  },
+  {
+   "id": "668696e7-7130-4953-ab3e-0ec90a03cae4",
+   "space_id": "e437dc65-e6e7-40fd-8669-8b664a4f68d9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.257173"
+  },
+  {
+   "id": "67e67c51-fa6c-4699-877a-2b487c6f1a71",
+   "space_id": "227e4ffc-f6cc-4b5b-8072-dbbaaa905a64",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.782756"
+  },
+  {
+   "id": "690fbda3-60d0-4982-a2e4-30555b083888",
+   "space_id": "12db142a-b287-4e7c-ac49-c43076850ba5",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.286785"
+  },
+  {
+   "id": "698ad0ab-429c-4a74-9e6f-5d492293cff9",
+   "space_id": "6dcfc540-0fbc-4b18-bf63-95adb3396669",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.064497"
+  },
+  {
+   "id": "699e89ed-a580-4e6f-bf83-35d6627380a6",
+   "space_id": "e798801c-a978-4815-aa2b-f7476111c841",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.346614"
+  },
+  {
+   "id": "6b34fb99-07df-4740-9965-32d711bb7d3c",
+   "space_id": "1e7ce77d-a114-4920-8c22-a203e7b60001",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.358026"
+  },
+  {
+   "id": "71e0ea1c-1c6a-4f6b-83c5-c1758e7d2188",
+   "space_id": "e9488ce2-7e26-461e-a2d3-27d593a33ae7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.90719"
+  },
+  {
+   "id": "7295fc16-c6d2-4ab1-ab94-5daaa5bcf43b",
+   "space_id": "f28b4220-0fb3-431f-aded-2ccb780257a9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.504544"
+  },
+  {
+   "id": "729caa9f-49a7-4897-a1bc-e14adea7fb62",
+   "space_id": "1ae049aa-e14f-49e7-9043-835f2eb1c18b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.178812"
+  },
+  {
+   "id": "72ab5a36-ba12-45ed-b5ec-b994b6c818fd",
+   "space_id": "d31f2d68-8481-4d45-89d1-12980f3819bb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.352882"
+  },
+  {
+   "id": "731366ae-6c9c-4fe6-b591-8e938f7e491f",
+   "space_id": "bb7f3b01-386a-44e1-bfce-a1054a7e8293",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.581385"
+  },
+  {
+   "id": "73975058-7ae0-4056-a5f4-a563e071f5ba",
+   "space_id": "84f09292-b0a9-4ed4-ae3c-2233dea309d9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.57115"
+  },
+  {
+   "id": "73ab1574-61ee-4e0b-8284-e4c6ebe00b60",
+   "space_id": "5f97836d-5f86-45dd-9545-5fad1990e512",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.343804"
+  },
+  {
+   "id": "73ea7a12-f809-45df-90c8-f55b7aa5d884",
+   "space_id": "844d234c-dde5-41f4-9c12-4b18de8238c6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.867177"
+  },
+  {
+   "id": "78651ed4-fd50-4b26-abd9-168543b786c6",
+   "space_id": "6851b0b5-a0e4-431e-a5cb-5e968b8e81c8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.486376"
+  },
+  {
+   "id": "7a58baf9-10a4-4266-aac9-306418a31a10",
+   "space_id": "c34053b4-d222-4dcf-9ed9-4852e2cb9ec1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.791872"
+  },
+  {
+   "id": "7c43c766-32c0-46de-a000-af167aaece90",
+   "space_id": "ef4588fc-f491-4328-8228-097b90d9ed8a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.275738"
+  },
+  {
+   "id": "7daed154-065a-4c80-a301-93f98fc220eb",
+   "space_id": "22b14e62-cd0d-4a5a-a640-9d422c1913d8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.946179"
+  },
+  {
+   "id": "7fb0e6de-f63d-45cc-8cab-e0ac0f4683ff",
+   "space_id": "3ab4f176-66d5-43e1-9b68-a901f1ac4436",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.127275"
+  },
+  {
+   "id": "7fea9cd5-3204-444d-ba48-5d475292712b",
+   "space_id": "87761939-332a-4c99-8519-3ea1d64b13ff",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.202245"
+  },
+  {
+   "id": "8053901d-76f6-4430-a952-a4ce3cd97af7",
+   "space_id": "dc395069-72a1-4f0d-a2da-3de38a7bb6fb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.622556"
+  },
+  {
+   "id": "808a73e7-a9b2-4a78-8f18-aaf3780aa9a1",
+   "space_id": "85f7e3b0-a824-4c10-8a7c-0697735f23ba",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.878597"
+  },
+  {
+   "id": "80ba3bf9-776b-451e-87c6-abda72909a5e",
+   "space_id": "81317f82-7422-448f-9b5c-d47a0a1e644e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.709997"
+  },
+  {
+   "id": "81746282-15f8-4d8c-96ff-37274c98c4c5",
+   "space_id": "5dff9609-bcc4-436e-833a-d13a6f1218e9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.301626"
+  },
+  {
+   "id": "81c1264c-1148-412d-a88d-0a5cef7429d4",
+   "space_id": "7a174129-076d-48da-af73-375df4634b15",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.393506"
+  },
+  {
+   "id": "825e40dc-f7d3-4876-b045-6ceabace0536",
+   "space_id": "2a7bb3b7-dc45-4127-8444-19b49b9bf58b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.095125"
+  },
+  {
+   "id": "829eebc3-56d1-4477-9f5b-73f712372714",
+   "space_id": "ee9e1f34-0674-4d89-9ca7-59d6d80590cd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.49717"
+  },
+  {
+   "id": "82fa64dc-2145-475a-8d63-7e00cae20f4b",
+   "space_id": "c0eac29c-1e27-4b2e-8745-5ca3cb1e3c2b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.458424"
+  },
+  {
+   "id": "8350d708-35dd-4044-8ef0-4b10550d5244",
+   "space_id": "7e8f43b0-4bd8-463b-b347-5b1f83f6f00d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.932535"
+  },
+  {
+   "id": "83a298f5-f7ae-41df-ad05-f0f81fccede8",
+   "space_id": "6fc8c7ea-0de3-47fc-8e44-5f27700e6dca",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.341192"
+  },
+  {
+   "id": "84e34723-f09f-4795-af79-fdc85ed0eb9d",
+   "space_id": "320a440b-72c4-4c86-9ea3-2f66f786ac28",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.028887"
+  },
+  {
+   "id": "8558176d-2982-4aa4-9f65-f490825b2318",
+   "space_id": "d4319998-6266-4434-9014-08ed72b7dfca",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.883806"
+  },
+  {
+   "id": "865cb4a2-d58c-4f08-8774-d7991e06e745",
+   "space_id": "51f4db67-d76d-47e6-8f24-8813e9604ce8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.037855"
+  },
+  {
+   "id": "89d0d69d-e484-48eb-8a55-2e26be9b2dcc",
+   "space_id": "e01efc16-8299-4a24-8372-f0916ff7e66c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.928398"
+  },
+  {
+   "id": "904588b6-c7f2-400d-a230-16c201f7073c",
+   "space_id": "74b93ad0-cae7-49f9-8885-155f014ba574",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.088182"
+  },
+  {
+   "id": "90d59561-6dd1-453b-9dcf-564477b563c6",
+   "space_id": "99c4b859-00bb-4ce5-add5-7aa4a564693b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.586455"
+  },
+  {
+   "id": "91dfe037-d66a-45c0-ab07-82beca70ca1f",
+   "space_id": "d452ec1c-586a-4ad9-b295-59687b90d06d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.584457"
+  },
+  {
+   "id": "94b9fe3b-344b-4a93-b002-ddb97648e050",
+   "space_id": "ee5607c1-deeb-4402-b945-348a74697a4d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.496299"
+  },
+  {
+   "id": "94f11235-d760-46a6-9879-51b85a37190c",
+   "space_id": "738ade60-22fc-4ad7-9cf3-aef740286771",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.078096"
+  },
+  {
+   "id": "95c5163d-698b-4599-b344-926a6b13ef8d",
+   "space_id": "1e8258ed-f1cf-41c9-8111-afd69759bb89",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.161188"
+  },
+  {
+   "id": "969aecf4-ccc6-4bd4-9154-269c10e271ea",
+   "space_id": "e6b46ee1-6374-4ef2-8ed8-69444e6d3f92",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.137703"
+  },
+  {
+   "id": "984d742c-4dfb-40a8-a3c4-57f7e1be56ef",
+   "space_id": "76dbee63-32be-449e-a936-e8154af4e2ff",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.572198"
+  },
+  {
+   "id": "9afe0ef7-38f4-4d93-a828-30b6070a8b73",
+   "space_id": "3196f1ca-524d-4335-8dbd-8c5e77ea8f3e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.25555"
+  },
+  {
+   "id": "9b0cef29-dbc1-4353-a594-b1de2248688b",
+   "space_id": "ebd7f29e-b5ed-41f7-980b-6f9898f62512",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.246704"
+  },
+  {
+   "id": "9ba10f3b-6520-4e94-ade8-1fbf2bd1b5ad",
+   "space_id": "6f626564-75d0-4be1-ad99-2853e1940cd7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.312061"
+  },
+  {
+   "id": "9bc8073b-2e96-41eb-9e1c-9df34a4da4d1",
+   "space_id": "4d8ada77-0deb-4ab7-a0c7-55b1456b4249",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.255808"
+  },
+  {
+   "id": "9c46640b-9975-4e65-82b3-5048be8f0886",
+   "space_id": "7df68295-47fd-498e-8779-128e8427b841",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.204498"
+  },
+  {
+   "id": "9c893912-6493-46f5-97b6-084695f8db7b",
+   "space_id": "eaa0dfe1-9e78-40fd-b2a9-80fb9b6f6d47",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.665354"
+  },
+  {
+   "id": "9e402d52-d4a6-4a55-ab70-349256d7dbff",
+   "space_id": "ab7f3ded-7d48-4d4d-bf50-7721961c52bd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.110102"
+  },
+  {
+   "id": "a0681f78-6e02-40dc-ba92-9ec11eb2ad6a",
+   "space_id": "f6c421ea-da16-4642-86b4-6effe653b988",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.807496"
+  },
+  {
+   "id": "a2fe5ea6-c48f-4197-8b56-238e5db37445",
+   "space_id": "8c83f77c-1b65-4252-9f6d-01318f2d60e4",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.446851"
+  },
+  {
+   "id": "a5fa58a9-b5a8-44ec-ad5d-5de046933747",
+   "space_id": "1db1ae04-7112-43c5-8b48-40f0d6433d00",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.246304"
+  },
+  {
+   "id": "a677e76e-5a2f-444d-ad78-beb2bb827927",
+   "space_id": "6f5bdfb6-086d-4cc2-9990-b41f35122ff8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.556623"
+  },
+  {
+   "id": "a67fb8b3-71ff-47d9-a187-001530eb5b2d",
+   "space_id": "648f316e-5a92-4907-9a34-89f16f4c01b3",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.73957"
+  },
+  {
+   "id": "a8239b29-f739-41a8-bc70-0b128c374101",
+   "space_id": "8f9e6e2c-dde6-40da-943e-6237f7dad00b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.055569"
+  },
+  {
+   "id": "ab2fa28e-a8d8-437b-9452-f03db70a3cf2",
+   "space_id": "6e65fdf6-fe6e-4081-9126-8af536a7a7dc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.325275"
+  },
+  {
+   "id": "afd75c73-953c-4e90-a379-7414b13cfde5",
+   "space_id": "f351f2c2-5ad1-42ec-9b19-4952f3990017",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.824657"
+  },
+  {
+   "id": "b01390fa-9d07-4964-8c5f-18fb971e4014",
+   "space_id": "88ed82f2-8eba-4054-9782-731a95823087",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.980788"
+  },
+  {
+   "id": "b05b1a3d-4d3a-4cf4-8305-674e82be39b4",
+   "space_id": "e1b47c40-5e75-46b6-8a97-a6ad14fff80b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.023149"
+  },
+  {
+   "id": "b0f057b4-b85c-484c-ab2a-21759ce33997",
+   "space_id": "526bcf65-c9ff-44db-9f6c-5a8d9e0427cc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.195245"
+  },
+  {
+   "id": "b10b096c-9d6a-48a8-970a-90bae6f60fac",
+   "space_id": "a7607a3a-8456-4830-9554-9100c7066ca5",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.847416"
+  },
+  {
+   "id": "b2ec1d60-ef30-4544-a02b-605b82a04236",
+   "space_id": "99c543de-387e-4055-ab95-ee9d5a4f2b98",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.768227"
+  },
+  {
+   "id": "b45da563-dd99-443d-af16-2437ed003d12",
+   "space_id": "cb8c655f-041b-4cac-8880-c97feaee1f6e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.765576"
+  },
+  {
+   "id": "b608c07c-0ee2-401a-803a-922deba579fe",
+   "space_id": "1f844a95-45c5-4f77-8981-8c479f1af270",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.321325"
+  },
+  {
+   "id": "b689e505-b883-48f4-b2d1-e55e1ad0d7dd",
+   "space_id": "9e8951e8-948e-4f61-ab2e-a1527589a8b7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.529769"
+  },
+  {
+   "id": "b855af5d-e807-402b-8c08-b86349ffd02c",
+   "space_id": "89738a9a-58ca-4af6-9767-b1ec194f921a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.803247"
+  },
+  {
+   "id": "bbcb869f-f464-4a0d-bb3e-9cdf6f422004",
+   "space_id": "3afdde88-1c56-4000-b25c-58a944adef51",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.101061"
+  },
+  {
+   "id": "bc43e18a-e51b-4821-9794-a69729995663",
+   "space_id": "2387f727-8b5e-431a-9c0e-9ffed2e28c9f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.104405"
+  },
+  {
+   "id": "bc733f70-16a5-4f41-9c8f-7e4991ede390",
+   "space_id": "2ea00f6a-be58-4ae4-8f9c-3822794fa5cc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.869185"
+  },
+  {
+   "id": "bd8f62ec-28c0-403f-9e40-2361660669a3",
+   "space_id": "50a1bbd6-d95c-4aa0-a6bb-53dd59fba7bc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.073695"
+  },
+  {
+   "id": "bd95a64d-67c3-49eb-8839-abeba2be56f2",
+   "space_id": "b3a4bff3-9813-4009-8307-d15c5e9f59c7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.060612"
+  },
+  {
+   "id": "bde7441d-fbad-4c3e-937d-9ace767d4f70",
+   "space_id": "dfb4019a-9bad-4477-b24c-b25b577723ee",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.271724"
+  },
+  {
+   "id": "bde9adf0-bc2c-49b3-8d6d-99961b762f1e",
+   "space_id": "c308841c-ad64-47c5-8a71-2c5bcdbc696b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.905191"
+  },
+  {
+   "id": "c4758442-e38e-4880-9da2-b6883623fd7c",
+   "space_id": "5e3c01b6-945e-4ec5-a4b0-283f390eef10",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.801993"
+  },
+  {
+   "id": "c55ce426-c716-4dad-9ab7-ab789ff0fd8f",
+   "space_id": "10151d4f-c67c-4426-811c-0435bcdc33e8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.521322"
+  },
+  {
+   "id": "c7d66904-2787-4769-97e4-99ebc474dc46",
+   "space_id": "10aeb8a9-3809-49ec-aaa3-5ecbf50dabcd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.543103"
+  },
+  {
+   "id": "ca8c509a-62ed-481d-ad9f-0ac22e9204ef",
+   "space_id": "a9360842-d2b7-4d9b-9917-8775d1a36770",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.019699"
+  },
+  {
+   "id": "caa66f13-d571-4c9b-b7b5-dd5ac7ae9b8a",
+   "space_id": "f69eabc1-e282-4210-a0fa-727864da8c4a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.727477"
+  },
+  {
+   "id": "cb3c5abe-8188-4cd1-b9b9-a8cb6eb648c0",
+   "space_id": "c8399a31-ab80-4781-a794-e3b86fbde498",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.034834"
+  },
+  {
+   "id": "cb67a1bd-01d1-478f-a9fb-763d465c3cf3",
+   "space_id": "05ced71d-cca7-4b9c-a2cf-5a9b021d9e87",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.211687"
+  },
+  {
+   "id": "cc6a3680-c2a4-4a58-b198-c7e7ab27967a",
+   "space_id": "58734f9e-2d20-45ff-9740-8e1983fecc4a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.713641"
+  },
+  {
+   "id": "cdfb6f74-508c-4e2e-a6a1-59b4f23128c7",
+   "space_id": "c3284010-81f6-4749-afce-73ff30b00aae",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.645878"
+  },
+  {
+   "id": "cf809fb1-6995-4682-85b5-25de9b3f136e",
+   "space_id": "9d08a85c-c051-45a4-9f9f-7b22b886597f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.425396"
+  },
+  {
+   "id": "d1809b20-cde4-4d19-ac6d-ddad9c54945f",
+   "space_id": "74a783b0-4965-4956-897a-c597a1f5659e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.974347"
+  },
+  {
+   "id": "d21961a9-2a64-4554-b3a4-672076b23a6a",
+   "space_id": "05fd4597-0a15-457a-a8ae-ccc826f11fa0",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.16763"
+  },
+  {
+   "id": "d335e6a0-b04f-443a-b573-0395e65b02a3",
+   "space_id": "15158b23-20e2-417f-881c-9c6831fe3c07",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.584718"
+  },
+  {
+   "id": "d338a596-a79d-48d8-89d8-83170bf53283",
+   "space_id": "610c8ab1-3c13-4cbc-a167-a7b7974a6427",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.095922"
+  },
+  {
+   "id": "d74df2df-394d-4e78-a354-c1041ebb2e35",
+   "space_id": "dfea723f-18b7-49b3-b12a-f8eb3b603646",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.469825"
+  },
+  {
+   "id": "d902a53e-f9aa-4f05-9f70-19b5a3afc783",
+   "space_id": "e92c0230-6858-4405-a2bf-2f8d1a968d76",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.779365"
+  },
+  {
+   "id": "d9aab09b-0835-45e2-9659-1a98f267432d",
+   "space_id": "dc2e8720-232c-490d-b839-a3f254304e1d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.861371"
+  },
+  {
+   "id": "daadf055-c2d0-4fde-a309-2ecef430dd1a",
+   "space_id": "1ca503f0-b318-480a-94a6-936a34de52ad",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.506721"
+  },
+  {
+   "id": "db191602-97e8-41f2-86b0-4b2031e3ec3e",
+   "space_id": "9f81b69b-fbb3-46fe-8335-651cef4cd660",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.674289"
+  },
+  {
+   "id": "de670b66-af28-42fb-bd3c-a9b09ee8afb6",
+   "space_id": "c341d0a6-9503-45f2-ac13-b52a995a6e8f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.440973"
+  },
+  {
+   "id": "df24b024-141f-4516-80b5-913b15f1c17c",
+   "space_id": "e04c897d-ae02-4e26-9179-cd7cd3a4d2b7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.753306"
+  },
+  {
+   "id": "df7d609b-434f-4109-a201-97ae640512dd",
+   "space_id": "2e6ade66-6c71-4be3-b93a-1292d16dff82",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.973559"
+  },
+  {
+   "id": "e0588956-fd09-4e28-8e30-d66ee2b3f1b1",
+   "space_id": "d423d85b-752a-42cb-8294-6ae825dcec88",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.316456"
+  },
+  {
+   "id": "e09da2f7-6813-4ff6-b85d-93894b61ffa0",
+   "space_id": "32b3fce1-2c8b-4131-97dc-7130fbe0e34d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.310855"
+  },
+  {
+   "id": "e1658c9a-9b95-4431-8039-3f9c7970724c",
+   "space_id": "3a8bf9ad-543f-46bb-8381-05ecb5482def",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.108292"
+  },
+  {
+   "id": "e2464c85-512b-424d-b401-40b5d1b664c4",
+   "space_id": "d1e7f117-8ad7-46f1-8e8a-58875d1a5461",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.787"
+  },
+  {
+   "id": "e3815d16-bc47-4957-a34f-3da5536b02f7",
+   "space_id": "0ed66a54-9516-4604-a2cf-6b4630f5529b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.202311"
+  },
+  {
+   "id": "e5bc486f-bdc0-45a4-b559-612222bee733",
+   "space_id": "75a3b2d4-f0b5-4d3a-90dd-1f8355e429e7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.532176"
+  },
+  {
+   "id": "e77cfd74-3daa-4707-82fb-8a04a0cfd4ca",
+   "space_id": "77ea761b-755a-4e11-893c-74b8769c777f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.09656"
+  },
+  {
+   "id": "e7d52c21-6ed3-427b-84b1-70f40d1c0c32",
+   "space_id": "8be0ee68-256e-4b16-bcac-515bf4125c85",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.52614"
+  },
+  {
+   "id": "eaece135-5fdd-4901-9a6c-26af90f9cf67",
+   "space_id": "eb3f566e-bcc0-4326-a99a-23ac97f0e682",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.278101"
+  },
+  {
+   "id": "edf788b0-8636-476e-8896-0760d744cc64",
+   "space_id": "d118b08f-5d39-4f1a-8165-6f93b8211129",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.555466"
+  },
+  {
+   "id": "f114a572-7125-4759-8833-6523e328cba2",
+   "space_id": "6f2a5c0d-b17a-4526-a9f5-caf8ce63c1f8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.306981"
+  },
+  {
+   "id": "f148fb03-a5b2-4082-9ed4-db7a26d4f11e",
+   "space_id": "a582699f-d107-4377-b3dd-a43ab75ecd72",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.32434"
+  },
+  {
+   "id": "f1c00baf-6ee4-4865-8a51-f994bae094dc",
+   "space_id": "17d4fe7c-b7b3-4700-bc23-ee2071bcd726",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.98891"
+  },
+  {
+   "id": "f1dc61c1-0076-4aae-b574-462c09faf4a6",
+   "space_id": "8471ab77-7ede-4034-b260-f7c41c0b951a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.029653"
+  },
+  {
+   "id": "f38f8ec7-1698-47dc-8abb-15e0f4c25c79",
+   "space_id": "6fe758e1-1c49-4b31-9738-50f966a6dd6c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.587754"
+  },
+  {
+   "id": "f4c36a9c-d5b8-49cf-905e-d8c7c617569c",
+   "space_id": "a65d83bc-ab42-4e7d-8dd8-095e9e9d9961",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.38202"
+  },
+  {
+   "id": "f56fec0d-fea5-4133-966e-bc62f2ebf589",
+   "space_id": "6d3042b2-b101-4fb1-b7ae-fe6d65200bf6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.819876"
+  },
+  {
+   "id": "f577c758-af8d-4e4c-92b0-f86d5c8ed074",
+   "space_id": "fadfef7a-596e-4c96-9b77-f30ab69b9329",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.710801"
+  },
+  {
+   "id": "f5f8e3c9-8908-4d7d-b284-7c55094c2afe",
+   "space_id": "5f07cb4a-0f41-4449-a1b1-b12dbd16be15",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.798902"
+  },
+  {
+   "id": "fbf0f992-ce3b-4d77-ab89-2010adf15e36",
+   "space_id": "8db42996-79c2-4c79-a799-c453f7c4fa2a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T08:00:00",
+   "leave_time": "2026-11-08T09:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.115803"
+  },
+  {
+   "id": "00bd9144-b566-498f-a28f-ee6058e816f6",
+   "space_id": "0605bc9a-38a8-4688-8dcf-f5cb3c8e94ef",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.508269"
+  },
+  {
+   "id": "0159ebe9-edb5-43f3-9421-9b0308902fa2",
+   "space_id": "1db1ae04-7112-43c5-8b48-40f0d6433d00",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.973287"
+  },
+  {
+   "id": "02a6df4f-d57e-48a0-81bc-f448f14389db",
+   "space_id": "ad43e4d4-f1af-4b93-a154-287ae715d97d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.442025"
+  },
+  {
+   "id": "0647f49f-7162-41da-b818-6233179cafea",
+   "space_id": "e8ceb282-eaed-46e1-8697-004201509846",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.352245"
+  },
+  {
+   "id": "064f4ed2-da7a-4bad-ad3c-1b509ee0a4e6",
+   "space_id": "99c4b859-00bb-4ce5-add5-7aa4a564693b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.996592"
+  },
+  {
+   "id": "089eadda-a235-4d43-962c-10a4b2667d6d",
+   "space_id": "10151d4f-c67c-4426-811c-0435bcdc33e8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.218266"
+  },
+  {
+   "id": "0980f04d-0294-4159-a1d3-0f5edab24176",
+   "space_id": "6ee24a22-97be-4606-95df-756d87a7f864",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.329305"
+  },
+  {
+   "id": "09df0ef3-1547-4168-b9d8-8fed9e652dc6",
+   "space_id": "ef4f7980-10c5-4f35-b728-997bbd3551da",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.231784"
+  },
+  {
+   "id": "0ad2e7c2-03ec-4524-92c9-ccedf7bee615",
+   "space_id": "671ffc75-8a37-45d6-b340-acc6f21963f1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.748764"
+  },
+  {
+   "id": "0b0e0623-6457-458b-a58d-9e4dadea846c",
+   "space_id": "7a174129-076d-48da-af73-375df4634b15",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.185608"
+  },
+  {
+   "id": "0b9581b5-f96d-476f-9ad2-7ff8d93af572",
+   "space_id": "275ab01e-d519-4082-8a4d-47bb636a35d9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.686765"
+  },
+  {
+   "id": "0d748848-9c61-456d-adc5-179fe2e3ed15",
+   "space_id": "5bd06b55-3237-490e-a843-d6790bfeb064",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.235729"
+  },
+  {
+   "id": "0d931298-0f77-4780-becd-ceb497c46fe8",
+   "space_id": "74b93ad0-cae7-49f9-8885-155f014ba574",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.672818"
+  },
+  {
+   "id": "0e91eca8-03bd-4fb3-85e9-297a36fd908a",
+   "space_id": "e798801c-a978-4815-aa2b-f7476111c841",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.755671"
+  },
+  {
+   "id": "0fdcd4eb-6e0e-4957-a67c-26411dbfe28d",
+   "space_id": "0701739f-e975-4ac1-85d1-a44570f3408b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.067116"
+  },
+  {
+   "id": "11155978-24dc-4536-a95f-d8cdadb20557",
+   "space_id": "eaa0dfe1-9e78-40fd-b2a9-80fb9b6f6d47",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.968832"
+  },
+  {
+   "id": "14c9bd80-e88b-42e9-a3f5-01c7ec4ce20f",
+   "space_id": "844d234c-dde5-41f4-9c12-4b18de8238c6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.628208"
+  },
+  {
+   "id": "1859ba2a-d191-49f7-93b7-0c7de5d56d8e",
+   "space_id": "7e8f43b0-4bd8-463b-b347-5b1f83f6f00d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.676793"
+  },
+  {
+   "id": "18ac328e-b8f0-458b-a059-4c986a01eea4",
+   "space_id": "738ade60-22fc-4ad7-9cf3-aef740286771",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.479301"
+  },
+  {
+   "id": "19d84677-0cb8-4b4d-8a66-a5315a23865c",
+   "space_id": "4e3019b3-4f13-4e2d-b323-ed0cce984139",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.652218"
+  },
+  {
+   "id": "1d7dafd0-4f0a-453b-9d25-c29cc6cf942e",
+   "space_id": "77ea761b-755a-4e11-893c-74b8769c777f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.004446"
+  },
+  {
+   "id": "1f4c985c-6ca2-4856-aa9c-b6bfa6da49eb",
+   "space_id": "12db142a-b287-4e7c-ac49-c43076850ba5",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.912056"
+  },
+  {
+   "id": "20ff7cb4-867e-4219-87e4-08fe01573466",
+   "space_id": "10aeb8a9-3809-49ec-aaa3-5ecbf50dabcd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.135765"
+  },
+  {
+   "id": "215d6642-1d73-445e-a06d-244c9ad109c4",
+   "space_id": "1e8258ed-f1cf-41c9-8111-afd69759bb89",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.000444"
+  },
+  {
+   "id": "21b24116-e6b0-44e4-a027-7bb186d552f6",
+   "space_id": "1ae049aa-e14f-49e7-9043-835f2eb1c18b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.889227"
+  },
+  {
+   "id": "23defb6d-3fa7-47e0-acf1-ce1032de8f61",
+   "space_id": "a7dc74ce-d081-483d-a585-ee53cf4284eb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.149623"
+  },
+  {
+   "id": "243d86c4-5eef-4e48-89cc-e653ecc08b81",
+   "space_id": "0807c646-4fe3-4f65-b690-9ff92c078c16",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.088676"
+  },
+  {
+   "id": "288c3eab-17c1-4885-bf39-da81e2caaa6c",
+   "space_id": "cb869572-3df9-42a0-888e-8b9debdfa865",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.693362"
+  },
+  {
+   "id": "28976c6f-ad8c-4a70-a535-bffe25a72933",
+   "space_id": "d4319998-6266-4434-9014-08ed72b7dfca",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.435149"
+  },
+  {
+   "id": "295912ef-e3ea-42d3-84b4-e9e7644d5fd3",
+   "space_id": "0415a4ca-9705-46bc-b069-ef21edfb04cd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.068192"
+  },
+  {
+   "id": "295bf5ba-e3e0-4558-ab01-b10067ed735e",
+   "space_id": "e47c0dd3-fc78-4cf5-b4d4-d24726bed258",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.607618"
+  },
+  {
+   "id": "2c37f1d5-5b99-46eb-be46-4c8b07545b6e",
+   "space_id": "2a7bb3b7-dc45-4127-8444-19b49b9bf58b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.86916"
+  },
+  {
+   "id": "2c5b10d2-a929-4dd5-9e36-6271d2e15eba",
+   "space_id": "56e487a3-75c7-4a60-95c4-9da94be22ea3",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.229356"
+  },
+  {
+   "id": "2cd9dbb5-7072-4139-86a0-f3218cabbfc8",
+   "space_id": "51f4db67-d76d-47e6-8f24-8813e9604ce8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.547465"
+  },
+  {
+   "id": "3263ef8c-fe15-479c-8c93-11bb224f468a",
+   "space_id": "8e641507-592c-4cf1-a0b0-1b1c44e22887",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.925709"
+  },
+  {
+   "id": "33b61130-5d16-46e0-bffb-0b70a092daa2",
+   "space_id": "7df68295-47fd-498e-8779-128e8427b841",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.964921"
+  },
+  {
+   "id": "342c2e1a-8100-4d8e-a735-a6c46a363052",
+   "space_id": "f351f2c2-5ad1-42ec-9b19-4952f3990017",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.531395"
+  },
+  {
+   "id": "37120d54-85b1-4952-8671-6cea77b95c1d",
+   "space_id": "e335cbe4-18d6-4f71-9abf-0cadbc4f6ca3",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.73159"
+  },
+  {
+   "id": "38f8d685-e4fe-4119-9fcb-51255b4dee86",
+   "space_id": "f6c421ea-da16-4642-86b4-6effe653b988",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.24182"
+  },
+  {
+   "id": "3b5cf121-fe9c-4cf6-9004-638fe634e53c",
+   "space_id": "c8399a31-ab80-4781-a794-e3b86fbde498",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.84547"
+  },
+  {
+   "id": "3dadb982-62ce-43a3-ad12-c17b8983a915",
+   "space_id": "bb8d8518-705b-44d4-ac5b-ea1fae5bd43b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.463781"
+  },
+  {
+   "id": "3f98f81f-6ca2-4f34-9124-3f80d5cbaa81",
+   "space_id": "e92c0230-6858-4405-a2bf-2f8d1a968d76",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.36184"
+  },
+  {
+   "id": "406f51d2-ce5f-4401-9400-f9a193939daf",
+   "space_id": "0f3c1249-385f-4447-ab17-6ce096599753",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.388845"
+  },
+  {
+   "id": "40cea90a-2b97-423d-a760-f81aa7686c0f",
+   "space_id": "4eefa639-c2fe-4246-915a-7ddf2ec9ec01",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.954441"
+  },
+  {
+   "id": "42b8319e-fd4d-4b89-b8bc-775aa266c49a",
+   "space_id": "c3284010-81f6-4749-afce-73ff30b00aae",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.89398"
+  },
+  {
+   "id": "42d9c0fc-e6a1-4715-9a49-2fd728b0220c",
+   "space_id": "d31f2d68-8481-4d45-89d1-12980f3819bb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.121539"
+  },
+  {
+   "id": "4776d404-847d-4cab-8683-0520f94a4068",
+   "space_id": "ebd7f29e-b5ed-41f7-980b-6f9898f62512",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.612115"
+  },
+  {
+   "id": "4969713b-46d2-494d-9a04-9948875b4bfd",
+   "space_id": "d39ad485-9d30-436d-81d0-d193ab211d29",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.415967"
+  },
+  {
+   "id": "49721bd4-be1d-48a5-9d5a-01bd51c09f2d",
+   "space_id": "50a1bbd6-d95c-4aa0-a6bb-53dd59fba7bc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.621284"
+  },
+  {
+   "id": "4a1f8037-5e89-4f1b-add5-cd8e079732b3",
+   "space_id": "ad510099-87c4-47bf-9922-31c014f82976",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.516217"
+  },
+  {
+   "id": "4b00f833-a069-4319-a68f-9b33fdb33094",
+   "space_id": "227e4ffc-f6cc-4b5b-8072-dbbaaa905a64",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.528569"
+  },
+  {
+   "id": "4b9eb0cb-dba6-4295-8e5a-de510b309f1e",
+   "space_id": "89738a9a-58ca-4af6-9767-b1ec194f921a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.253589"
+  },
+  {
+   "id": "4c6ae9a2-54e7-4c0a-9755-7cea1a54c5d4",
+   "space_id": "f69eabc1-e282-4210-a0fa-727864da8c4a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.468765"
+  },
+  {
+   "id": "4c9a43d2-e0c0-4810-86a4-f87a1c1184b1",
+   "space_id": "b38d7f6a-13fa-4067-a2d1-829096b30a67",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.741166"
+  },
+  {
+   "id": "4e84c818-3e2d-4764-b8c5-76493390251a",
+   "space_id": "3196f1ca-524d-4335-8dbd-8c5e77ea8f3e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.751376"
+  },
+  {
+   "id": "4ed2760a-a1ad-4ef4-94c5-92042b98b17f",
+   "space_id": "e01efc16-8299-4a24-8372-f0916ff7e66c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.416954"
+  },
+  {
+   "id": "4f9e1788-5ba7-45d7-91c4-5a5ef4fcd8d3",
+   "space_id": "6dcfc540-0fbc-4b18-bf63-95adb3396669",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.962978"
+  },
+  {
+   "id": "505defef-668f-4e2a-9c31-d62b945ec66f",
+   "space_id": "5f07cb4a-0f41-4449-a1b1-b12dbd16be15",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.275932"
+  },
+  {
+   "id": "50883e27-493e-48b1-a24f-13f6f59b4811",
+   "space_id": "1ca503f0-b318-480a-94a6-936a34de52ad",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.929232"
+  },
+  {
+   "id": "51581e9a-9a0a-41f6-b71f-4e039cf852d5",
+   "space_id": "d41a2d24-00bf-4ce6-8fbe-38379de3ce54",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.389249"
+  },
+  {
+   "id": "521a95f3-c02e-49ee-b562-c3fa130ae84a",
+   "space_id": "6851b0b5-a0e4-431e-a5cb-5e968b8e81c8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.818676"
+  },
+  {
+   "id": "5269a82f-e947-405e-8fe7-b2f2c902b1a0",
+   "space_id": "8c83f77c-1b65-4252-9f6d-01318f2d60e4",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.726379"
+  },
+  {
+   "id": "5300e039-d124-4a00-bf81-e48f29c5e4a8",
+   "space_id": "9f81b69b-fbb3-46fe-8335-651cef4cd660",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.102011"
+  },
+  {
+   "id": "53b8dc95-c16f-42c7-a9f8-61a8d5757377",
+   "space_id": "6f5bdfb6-086d-4cc2-9990-b41f35122ff8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.367356"
+  },
+  {
+   "id": "54341d1e-60b7-4ebf-bcbe-7bbde197b328",
+   "space_id": "a582699f-d107-4377-b3dd-a43ab75ecd72",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.008116"
+  },
+  {
+   "id": "54b01c5f-fa74-4196-82ee-300febc03c17",
+   "space_id": "c341d0a6-9503-45f2-ac13-b52a995a6e8f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.904994"
+  },
+  {
+   "id": "56519dd5-f067-471b-b0fd-b3d9d571d2f8",
+   "space_id": "f28b4220-0fb3-431f-aded-2ccb780257a9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.148667"
+  },
+  {
+   "id": "5659a672-ee5e-4f08-8680-bd7eff134757",
+   "space_id": "abbed7fe-7e24-4903-b48f-2ae50f8a55a1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.42289"
+  },
+  {
+   "id": "57b9d2f9-598e-4f3b-959e-48fc178c875c",
+   "space_id": "2a436f73-7e89-4963-98a8-58732ff148a6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.288697"
+  },
+  {
+   "id": "58470a0f-bd41-47ff-a354-f3a0e3b6a602",
+   "space_id": "c0eac29c-1e27-4b2e-8745-5ca3cb1e3c2b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.131711"
+  },
+  {
+   "id": "5a7d5a3e-24d2-40c0-9ef2-1029ae8adb2f",
+   "space_id": "d452ec1c-586a-4ad9-b295-59687b90d06d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.084121"
+  },
+  {
+   "id": "5b0358de-9258-4564-9a2a-bf38de8e4ea6",
+   "space_id": "1e7ce77d-a114-4920-8c22-a203e7b60001",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.281105"
+  },
+  {
+   "id": "5dc429f7-4e9b-465b-b564-7025d467d1ae",
+   "space_id": "8be0ee68-256e-4b16-bcac-515bf4125c85",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.895615"
+  },
+  {
+   "id": "5ec8eb56-d8cf-4069-b1f3-efdabbab72a9",
+   "space_id": "2b6ff89f-4e15-446b-9bd8-5580ed95e80f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.823413"
+  },
+  {
+   "id": "60e922a3-100e-41fa-b1f0-d64b30dc87c9",
+   "space_id": "a65d83bc-ab42-4e7d-8dd8-095e9e9d9961",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.270897"
+  },
+  {
+   "id": "626c8bee-b4a6-4155-947f-35a8485248d5",
+   "space_id": "c1873998-73cb-4779-9976-16d8bffe29ca",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.300413"
+  },
+  {
+   "id": "64f2c656-7bce-4e63-ae1e-c34cc36fd35a",
+   "space_id": "a805846b-c61d-4658-9a00-e3e044b18063",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.005726"
+  },
+  {
+   "id": "6552bc0d-1ba4-4480-8d96-dd7794d35cfe",
+   "space_id": "f7b87d04-258e-4a26-ad26-5b38b96e744d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.080246"
+  },
+  {
+   "id": "67f8307b-baa4-4775-a503-8198fd67f105",
+   "space_id": "eb582a72-694c-4c48-ae90-69befdd01d19",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.916175"
+  },
+  {
+   "id": "68fdbfe5-9841-4aee-a525-9943631d0340",
+   "space_id": "87761939-332a-4c99-8519-3ea1d64b13ff",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.913297"
+  },
+  {
+   "id": "6a239dd0-1a9f-423c-8f69-818554e3b955",
+   "space_id": "6fe758e1-1c49-4b31-9738-50f966a6dd6c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.395266"
+  },
+  {
+   "id": "6a50cabd-180a-4772-bffc-45c9a734dd20",
+   "space_id": "d118b08f-5d39-4f1a-8165-6f93b8211129",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.041844"
+  },
+  {
+   "id": "6aa73c31-3e45-405a-9b4b-f608648dc6dc",
+   "space_id": "6e65fdf6-fe6e-4081-9126-8af536a7a7dc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.986529"
+  },
+  {
+   "id": "7117c1c5-cc7d-4d94-81d6-8c919520195b",
+   "space_id": "3ab4f176-66d5-43e1-9b68-a901f1ac4436",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.762027"
+  },
+  {
+   "id": "76bb057d-827a-4340-99cf-085f91963f88",
+   "space_id": "ee5607c1-deeb-4402-b945-348a74697a4d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.910529"
+  },
+  {
+   "id": "76cbca68-bca4-4458-ac38-05e11ee6cda7",
+   "space_id": "e04c897d-ae02-4e26-9179-cd7cd3a4d2b7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.09049"
+  },
+  {
+   "id": "77af6f95-ad8c-40af-986c-ba1e08b5f8d1",
+   "space_id": "3dde66ba-ef7c-4e80-9740-24ab14982e5d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.496818"
+  },
+  {
+   "id": "77b70f80-0d93-49ba-876e-cd1c6917ee4d",
+   "space_id": "654c0f3d-0d07-484a-a0fe-e2f2aa6afbde",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.212393"
+  },
+  {
+   "id": "7b08b9eb-abea-4dc8-bb80-a03b3b015bf0",
+   "space_id": "5e3c01b6-945e-4ec5-a4b0-283f390eef10",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.599202"
+  },
+  {
+   "id": "7b75344a-9ee2-4eba-aa91-22203797edd7",
+   "space_id": "c8c45894-7b55-4352-bc13-acc28ae1a64f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.471072"
+  },
+  {
+   "id": "7b8808e2-80e2-4d28-b7c8-fae07afc6e03",
+   "space_id": "1b5f108e-cfe5-48c2-be41-c45215a7126b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.212818"
+  },
+  {
+   "id": "7d3d2b6d-405c-461a-91d6-129624d498cf",
+   "space_id": "305e8ced-eda5-433e-99e1-bca52ac82f4a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.431578"
+  },
+  {
+   "id": "80278a78-3645-4781-9a0b-712180c98a56",
+   "space_id": "17d4fe7c-b7b3-4700-bc23-ee2071bcd726",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.284758"
+  },
+  {
+   "id": "82469be8-d376-40b7-8d6a-6188270be179",
+   "space_id": "dd057762-ade6-440d-9508-2511ce770fdf",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.928636"
+  },
+  {
+   "id": "83080592-b48d-4fcc-99d8-056a5aaa0e60",
+   "space_id": "ab7f3ded-7d48-4d4d-bf50-7721961c52bd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.683047"
+  },
+  {
+   "id": "88c7ea91-66c9-420b-8c90-78b7528933ce",
+   "space_id": "e8ca16b7-3a08-44e8-bda7-b62d56f93476",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.756478"
+  },
+  {
+   "id": "8dfdb786-1a02-4458-ab0c-9ec54a755389",
+   "space_id": "b3a4bff3-9813-4009-8307-d15c5e9f59c7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.450225"
+  },
+  {
+   "id": "8ec3180e-f61e-4e52-8d5b-97be0d347a98",
+   "space_id": "cb8c655f-041b-4cac-8880-c97feaee1f6e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.606897"
+  },
+  {
+   "id": "8f59de97-0711-47e2-9d8c-441029d47a1e",
+   "space_id": "05ced71d-cca7-4b9c-a2cf-5a9b021d9e87",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.001418"
+  },
+  {
+   "id": "90b4121f-de82-4e3a-ae74-7da77f05815a",
+   "space_id": "0096f2ac-3b28-42e7-8ac1-0a8d57cb35a2",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.616283"
+  },
+  {
+   "id": "90dbd430-71bd-4b24-aed3-2f447a8beca0",
+   "space_id": "e59e2982-3396-44c7-b638-77b999dfb7d7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.07914"
+  },
+  {
+   "id": "931a7e5a-b995-4bb5-a65e-f0eada366712",
+   "space_id": "32b3fce1-2c8b-4131-97dc-7130fbe0e34d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.935046"
+  },
+  {
+   "id": "937a0f91-a3a7-46d7-8ed5-9a8c11e4e1c6",
+   "space_id": "d1e7f117-8ad7-46f1-8e8a-58875d1a5461",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.529801"
+  },
+  {
+   "id": "944ffd88-932f-43d1-8895-931a5da86e84",
+   "space_id": "cea1798d-8a47-45c1-ab04-c1a8d6ca791c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.596383"
+  },
+  {
+   "id": "94b35451-6719-46ca-9bba-2ee38b5baeea",
+   "space_id": "fadfef7a-596e-4c96-9b77-f30ab69b9329",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.025774"
+  },
+  {
+   "id": "9544c3ef-1ddd-4460-9638-5680dcb798b2",
+   "space_id": "8db42996-79c2-4c79-a799-c453f7c4fa2a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:22.957055"
+  },
+  {
+   "id": "96af4e3e-a6c1-49ef-b4f4-bf82f5f9c9cc",
+   "space_id": "c6374d3f-a34c-4868-b637-23d922eaa4ec",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.661364"
+  },
+  {
+   "id": "992114d6-c4b0-42cb-af0f-d3bb9e18aa40",
+   "space_id": "320a440b-72c4-4c86-9ea3-2f66f786ac28",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.349977"
+  },
+  {
+   "id": "993890e6-9b25-4e96-b968-c060437d7301",
+   "space_id": "f47bfb8f-cfbd-42a5-b3ff-6261b0c22100",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.398271"
+  },
+  {
+   "id": "9a3a955b-917c-4461-aef4-f40d37be4f6b",
+   "space_id": "610c8ab1-3c13-4cbc-a167-a7b7974a6427",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.377562"
+  },
+  {
+   "id": "9b4b3fe7-142c-4059-bf6d-20db60fb0b6f",
+   "space_id": "dc2e8720-232c-490d-b839-a3f254304e1d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.66392"
+  },
+  {
+   "id": "9c145265-4e22-4b06-8f63-36d5719b60e8",
+   "space_id": "2ea00f6a-be58-4ae4-8f9c-3822794fa5cc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.375966"
+  },
+  {
+   "id": "9f727f6b-6213-4de1-8d7d-7fb7352b2411",
+   "space_id": "6f2a5c0d-b17a-4526-a9f5-caf8ce63c1f8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.87591"
+  },
+  {
+   "id": "9fd6048b-bfc6-4b41-b776-d031cba73bf3",
+   "space_id": "84f09292-b0a9-4ed4-ae3c-2233dea309d9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.366843"
+  },
+  {
+   "id": "a069d694-564c-40f3-942c-3f2f1ab94630",
+   "space_id": "77d0daff-4490-46aa-9220-699518c99e2e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.291999"
+  },
+  {
+   "id": "a5033992-53fe-49b1-8dc0-6e0be29f486c",
+   "space_id": "d423d85b-752a-42cb-8294-6ae825dcec88",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.197371"
+  },
+  {
+   "id": "a5199d65-8deb-48dd-8fca-3867c8822dd8",
+   "space_id": "817f5129-f85f-4907-ad1a-a6fcbad121fc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.48035"
+  },
+  {
+   "id": "a64e0143-68c0-4504-81bf-376d0d79be7e",
+   "space_id": "05fd4597-0a15-457a-a8ae-ccc826f11fa0",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.047947"
+  },
+  {
+   "id": "a6a917e3-f17e-437b-8ec6-ab22f1e40fab",
+   "space_id": "5f97836d-5f86-45dd-9545-5fad1990e512",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.138089"
+  },
+  {
+   "id": "a7a0e71a-70bc-4dff-a8bc-da0a772edb6c",
+   "space_id": "dfb4019a-9bad-4477-b24c-b25b577723ee",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.745102"
+  },
+  {
+   "id": "a7c6321d-e20c-41bc-9c7d-6cdd8f0a8d63",
+   "space_id": "dfea723f-18b7-49b3-b12a-f8eb3b603646",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.296772"
+  },
+  {
+   "id": "a86f2902-4b0b-4670-83b3-6504315b1d48",
+   "space_id": "2387f727-8b5e-431a-9c0e-9ffed2e28c9f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.903485"
+  },
+  {
+   "id": "a8be0335-6129-4d15-9f9e-87561a569b17",
+   "space_id": "d77abd5b-6478-46ab-a187-1c010335e51f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.663886"
+  },
+  {
+   "id": "a962b952-2eaa-41ba-903a-016adae33842",
+   "space_id": "96b452fd-5a58-468f-94fa-d9ccadb36f84",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.182448"
+  },
+  {
+   "id": "a9d88516-b299-481a-bc25-6fc0c451d97c",
+   "space_id": "544daa46-3982-4155-a9ee-ac645e5bd31a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.713915"
+  },
+  {
+   "id": "aabcac20-4e6b-4a76-9354-4d9526aeb730",
+   "space_id": "e1b47c40-5e75-46b6-8a97-a6ad14fff80b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.67952"
+  },
+  {
+   "id": "accf8f6a-edd1-419a-8ed1-d73fb052799c",
+   "space_id": "3afdde88-1c56-4000-b25c-58a944adef51",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.641966"
+  },
+  {
+   "id": "ad241acc-6d07-4ff8-b39a-1cef23e2e391",
+   "space_id": "15158b23-20e2-417f-881c-9c6831fe3c07",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.515619"
+  },
+  {
+   "id": "adafb484-7784-466e-99a4-ca44291ae101",
+   "space_id": "8f9e6e2c-dde6-40da-943e-6237f7dad00b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.769817"
+  },
+  {
+   "id": "adf0c0b7-c683-4b86-bfe3-63d84f34ec11",
+   "space_id": "7e418dc8-bd71-4bcd-9c07-371c29d476a0",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.77405"
+  },
+  {
+   "id": "b01aa3b3-4c97-4137-987d-cb73cd4e65f3",
+   "space_id": "6fc8c7ea-0de3-47fc-8e44-5f27700e6dca",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.052027"
+  },
+  {
+   "id": "b0d94ccd-f2fd-49e4-b033-c39128db24a8",
+   "space_id": "6f626564-75d0-4be1-ad99-2853e1940cd7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.132568"
+  },
+  {
+   "id": "b4440630-287e-48bc-98db-754f5a2bb70b",
+   "space_id": "22b14e62-cd0d-4a5a-a640-9d422c1913d8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.841416"
+  },
+  {
+   "id": "b5428045-98b1-4820-894f-74e03a001d63",
+   "space_id": "c34053b4-d222-4dcf-9ed9-4852e2cb9ec1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.558951"
+  },
+  {
+   "id": "b5cecff3-53c2-4e42-b952-117f2846ad99",
+   "space_id": "5dff9609-bcc4-436e-833a-d13a6f1218e9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.065808"
+  },
+  {
+   "id": "b5d1b12a-8d51-453b-bdf0-131f7c629620",
+   "space_id": "c308841c-ad64-47c5-8a71-2c5bcdbc696b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.223763"
+  },
+  {
+   "id": "ba0692ce-5be4-4e35-bae0-e37fe66c885b",
+   "space_id": "bf59985a-4b91-43ee-92e7-1b3aaa7e055c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.433726"
+  },
+  {
+   "id": "be2027e4-b0b0-4bd5-9bd7-d70ba05b2d94",
+   "space_id": "85f7e3b0-a824-4c10-8a7c-0697735f23ba",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.700459"
+  },
+  {
+   "id": "bf06f95f-6422-415c-a691-4590d9ab7293",
+   "space_id": "bb7f3b01-386a-44e1-bfce-a1054a7e8293",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.281869"
+  },
+  {
+   "id": "bf8e9792-e7bb-471f-9e2b-dd03d685b7ea",
+   "space_id": "fd74162c-0b9b-4821-9c33-9cf0a5cfe5d2",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.22911"
+  },
+  {
+   "id": "bfa2b9ad-b6ab-4677-b52d-2edc6849bf10",
+   "space_id": "f225ab04-7edf-4021-8ebf-240d7b4368c1",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.291977"
+  },
+  {
+   "id": "c13f0469-909c-4d7f-bb52-b4dc57374626",
+   "space_id": "13dc75ff-2045-4366-a6d3-56d6a84604b6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.832239"
+  },
+  {
+   "id": "c1e0bf87-778b-441c-babe-d6ae953fa0b6",
+   "space_id": "6d3042b2-b101-4fb1-b7ae-fe6d65200bf6",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.252356"
+  },
+  {
+   "id": "c1ff4d6f-4fc6-4b1d-9159-f8748927d725",
+   "space_id": "773299fd-f838-4f3c-8244-5ed1566e05a4",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.850246"
+  },
+  {
+   "id": "c2dec52d-39e1-4b3c-ad59-cac602700f87",
+   "space_id": "a7607a3a-8456-4830-9554-9100c7066ca5",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.362609"
+  },
+  {
+   "id": "c2ff5ac3-8596-4c15-bd40-c39f25c5b7b1",
+   "space_id": "58734f9e-2d20-45ff-9740-8e1983fecc4a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.169531"
+  },
+  {
+   "id": "c5425417-cba6-449c-a976-41cd96445163",
+   "space_id": "e6b46ee1-6374-4ef2-8ed8-69444e6d3f92",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.856074"
+  },
+  {
+   "id": "c59e9741-dfd8-471c-9d27-844c1d2de83e",
+   "space_id": "ee9e1f34-0674-4d89-9ca7-59d6d80590cd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.97003"
+  },
+  {
+   "id": "c6ddc553-73be-452f-85f6-1652e8eddc22",
+   "space_id": "7f09e408-b86f-47ed-a3c1-e17af71fda47",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.462424"
+  },
+  {
+   "id": "c7851972-8a65-43e1-9dc0-8b0c021e4e85",
+   "space_id": "b428226a-2a96-45bc-91c1-423ba9628248",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.173843"
+  },
+  {
+   "id": "c7bb90e1-548b-41fb-99bd-7f4821a43663",
+   "space_id": "e9488ce2-7e26-461e-a2d3-27d593a33ae7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.314163"
+  },
+  {
+   "id": "c960b20d-50b6-406b-b594-16e9952d52c2",
+   "space_id": "16c48b32-b22e-4ed1-8067-5bae12879555",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.677094"
+  },
+  {
+   "id": "c986ae00-023d-4188-bbec-e729f6717c1b",
+   "space_id": "25ad13cc-6d26-4f0d-842a-1484bcaa9588",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.154629"
+  },
+  {
+   "id": "ca4794b8-0673-49a5-8c82-a68a70dd2b2e",
+   "space_id": "4d8ada77-0deb-4ab7-a0c7-55b1456b4249",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.933806"
+  },
+  {
+   "id": "cbc11d0a-7337-47a5-bf48-9d56a37ca343",
+   "space_id": "648f316e-5a92-4907-9a34-89f16f4c01b3",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.178261"
+  },
+  {
+   "id": "cc3ad3ba-0111-42cb-9bdf-000113108c62",
+   "space_id": "9e8951e8-948e-4f61-ab2e-a1527589a8b7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.355218"
+  },
+  {
+   "id": "cca512df-b020-43cd-a751-3044e10660de",
+   "space_id": "ea5d9471-a42c-4910-8ae9-77a91027d6bd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.597596"
+  },
+  {
+   "id": "cfa5b5b6-33f6-4195-9bea-b577db2643ec",
+   "space_id": "39ef9fb5-3fa5-41ff-a61f-16937631e970",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.15342"
+  },
+  {
+   "id": "d00f1ca6-d018-40c5-b98c-c40f243dcd96",
+   "space_id": "74a783b0-4965-4956-897a-c597a1f5659e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.374147"
+  },
+  {
+   "id": "d08b41f5-ae56-4b85-9c47-249b8fc4e497",
+   "space_id": "8accbdaf-1998-420b-992a-b85556431b87",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.542133"
+  },
+  {
+   "id": "d52e00b9-c6ff-4838-aaec-7858a2c4f9db",
+   "space_id": "1f844a95-45c5-4f77-8981-8c479f1af270",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.840686"
+  },
+  {
+   "id": "d5686cbe-23e2-43c3-8e68-8704591bb55e",
+   "space_id": "3c2c4d31-d739-4eb2-a4af-24725a97eb4d",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.830128"
+  },
+  {
+   "id": "d7541ba4-bd5c-4416-a5f1-ad57f908378f",
+   "space_id": "01272333-a4be-4dfb-ac31-e1d3a2a5ff0e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.898458"
+  },
+  {
+   "id": "d973fc55-1b7e-4d2a-bdfb-32326c551e03",
+   "space_id": "7acafc00-b771-4070-9eca-a42e9b7edd25",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.415105"
+  },
+  {
+   "id": "dabb9af1-86ac-40e3-b066-9d0bd14cf3d6",
+   "space_id": "3a8bf9ad-543f-46bb-8381-05ecb5482def",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.425846"
+  },
+  {
+   "id": "e119c582-958b-42d7-b322-43453a3bab38",
+   "space_id": "eb3f566e-bcc0-4326-a99a-23ac97f0e682",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.122822"
+  },
+  {
+   "id": "e16e994b-c822-4c4a-ada9-eac0eafdca07",
+   "space_id": "34ed73c4-314f-4a21-9ed8-696dac9e57b5",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.925496"
+  },
+  {
+   "id": "e2ebca87-4a24-4168-b1b7-f2a61a95efed",
+   "space_id": "81317f82-7422-448f-9b5c-d47a0a1e644e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.308298"
+  },
+  {
+   "id": "e3a34d36-e79a-4a3f-9d20-ba8195f200c1",
+   "space_id": "970a3a2a-d17a-4d49-b0da-541c732e92df",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.835784"
+  },
+  {
+   "id": "e509ba60-db14-4b5a-b556-f6cf842e056b",
+   "space_id": "b71f53bf-5be8-4a2d-b8e8-826366548d1f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.886756"
+  },
+  {
+   "id": "e5e52c9c-0246-49c1-97e1-45dc09fa1c04",
+   "space_id": "9d08a85c-c051-45a4-9f9f-7b22b886597f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.121501"
+  },
+  {
+   "id": "e9886c59-767e-4677-abe5-a10349d33ed0",
+   "space_id": "75a3b2d4-f0b5-4d3a-90dd-1f8355e429e7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.215803"
+  },
+  {
+   "id": "ea26e59f-1987-4d49-8003-2b9d0d420213",
+   "space_id": "206f03af-cf2d-4f53-86d3-49b640a92b0b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.209328"
+  },
+  {
+   "id": "ebe1a882-7c6e-4c7e-a599-3c42c1efb6d8",
+   "space_id": "64fa97ed-cf3e-4f41-83c0-1f4ad899d3eb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.039287"
+  },
+  {
+   "id": "ec57ecf9-038f-4ae8-a422-d4a92ced7bef",
+   "space_id": "88ed82f2-8eba-4054-9782-731a95823087",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.46925"
+  },
+  {
+   "id": "ec764a64-502a-4d5d-bc9a-355cbe2aaf99",
+   "space_id": "ef4588fc-f491-4328-8228-097b90d9ed8a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.983744"
+  },
+  {
+   "id": "eccff2a1-45a6-4a3e-88aa-708811922dda",
+   "space_id": "526bcf65-c9ff-44db-9f6c-5a8d9e0427cc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.496404"
+  },
+  {
+   "id": "f01dbfb0-04dd-4a0b-9f31-2ee31cb7d93d",
+   "space_id": "e437dc65-e6e7-40fd-8669-8b664a4f68d9",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.703142"
+  },
+  {
+   "id": "f1bc8c0d-c078-4a71-b7ff-b2fa15a5bf40",
+   "space_id": "dc395069-72a1-4f0d-a2da-3de38a7bb6fb",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.457342"
+  },
+  {
+   "id": "f31fdae3-8907-4e5a-a4ea-449803b8c6d6",
+   "space_id": "50f918e8-74d5-4eab-b091-92bfb7ea1f83",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.981436"
+  },
+  {
+   "id": "f36a02d6-1c37-4552-b6ac-8dd71b6c8e98",
+   "space_id": "f95b5962-4df6-4867-8649-59183f9242dc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.07396"
+  },
+  {
+   "id": "f4cbcdc6-6b59-44a5-af65-b7391c0d5da7",
+   "space_id": "a9360842-d2b7-4d9b-9917-8775d1a36770",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.614138"
+  },
+  {
+   "id": "f791067b-0953-4e67-900c-12b4767a3915",
+   "space_id": "99c543de-387e-4055-ab95-ee9d5a4f2b98",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.446784"
+  },
+  {
+   "id": "f7a1984a-6379-4866-a916-874dce76df1c",
+   "space_id": "1c97808f-784c-4daa-82e5-eeccca9748f4",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.376646"
+  },
+  {
+   "id": "fa3233f8-4f43-4fc9-a4f9-58208de6da92",
+   "space_id": "76dbee63-32be-449e-a936-e8154af4e2ff",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.050139"
+  },
+  {
+   "id": "fbabbf27-7bdc-4cd3-a4ed-c4d1017fdf55",
+   "space_id": "2e6ade66-6c71-4be3-b93a-1292d16dff82",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.432531"
+  },
+  {
+   "id": "fde3b143-1548-4588-a383-303116b1571b",
+   "space_id": "8471ab77-7ede-4034-b260-f7c41c0b951a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:23.701258"
+  },
+  {
+   "id": "fe3fcfe6-2815-4f0f-9021-2011af65acec",
+   "space_id": "0ed66a54-9516-4604-a2cf-6b4630f5529b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.700285"
+  },
+  {
+   "id": "ff486b52-9559-4c12-9543-a29d3098c30f",
+   "space_id": "71c2c257-58df-4e44-8858-7908ebb0195f",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.232656"
+  },
+  {
+   "id": "ff82b450-f77e-4679-907f-729ebde59a0d",
+   "space_id": "36860c3a-6744-4745-a6c9-1350e2bcb705",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T09:00:00",
+   "leave_time": "2026-11-08T10:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.135402"
+  },
+  {
+   "id": "06330638-1a1f-4301-9cfe-c8b10255a0d1",
+   "space_id": "817f5129-f85f-4907-ad1a-a6fcbad121fc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.238717"
+  },
+  {
+   "id": "0bdb44ed-b0ee-4e0b-93ac-c91295debb6e",
+   "space_id": "5f07cb4a-0f41-4449-a1b1-b12dbd16be15",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.011398"
+  },
+  {
+   "id": "1e768773-d9dc-4d30-b0ca-d5ebefd34baa",
+   "space_id": "6f2a5c0d-b17a-4526-a9f5-caf8ce63c1f8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.570153"
+  },
+  {
+   "id": "237099bc-e390-4ce8-9daa-52d7665856a4",
+   "space_id": "9e8951e8-948e-4f61-ab2e-a1527589a8b7",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.691894"
+  },
+  {
+   "id": "304ee987-9962-4938-b8a7-4bfc158aeed5",
+   "space_id": "d39ad485-9d30-436d-81d0-d193ab211d29",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.1006"
+  },
+  {
+   "id": "351a9a23-a1cf-4511-9920-95ecd577e911",
+   "space_id": "f95b5962-4df6-4867-8649-59183f9242dc",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.784078"
+  },
+  {
+   "id": "37e3b647-e2fb-4bc0-af9b-039501d99c99",
+   "space_id": "6fe758e1-1c49-4b31-9738-50f966a6dd6c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.859186"
+  },
+  {
+   "id": "4ae797de-e6de-4f3f-8cbf-a5d801e6429f",
+   "space_id": "eb3f566e-bcc0-4326-a99a-23ac97f0e682",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.44305"
+  },
+  {
+   "id": "5b2c0a4e-98b9-4bfa-946d-7538b954827c",
+   "space_id": "4eefa639-c2fe-4246-915a-7ddf2ec9ec01",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.711245"
+  },
+  {
+   "id": "67627550-665d-4bdb-97f5-e8f2237324ec",
+   "space_id": "b428226a-2a96-45bc-91c1-423ba9628248",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.653435"
+  },
+  {
+   "id": "6b9440c5-dd2d-4dc1-998c-e2fd00032229",
+   "space_id": "74b93ad0-cae7-49f9-8885-155f014ba574",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:24.333337"
+  },
+  {
+   "id": "78cb4924-bb16-4a74-85eb-6db472b40965",
+   "space_id": "4e3019b3-4f13-4e2d-b323-ed0cce984139",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.062462"
+  },
+  {
+   "id": "93d30458-22d6-4d11-827b-404d9e7295d8",
+   "space_id": "05fd4597-0a15-457a-a8ae-ccc826f11fa0",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.407242"
+  },
+  {
+   "id": "9626e61d-da4d-4b94-8885-1c3d864cfec1",
+   "space_id": "8db42996-79c2-4c79-a799-c453f7c4fa2a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.396411"
+  },
+  {
+   "id": "97b4a8cd-8837-4ce9-9c42-a54d40f2c744",
+   "space_id": "22b14e62-cd0d-4a5a-a640-9d422c1913d8",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:28.198304"
+  },
+  {
+   "id": "9d2eab30-6186-43d6-acc9-cbf5a4e33e8f",
+   "space_id": "ea5d9471-a42c-4910-8ae9-77a91027d6bd",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.939315"
+  },
+  {
+   "id": "9f5e7608-aae5-498a-a6a9-243712404326",
+   "space_id": "544daa46-3982-4155-a9ee-ac645e5bd31a",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.478645"
+  },
+  {
+   "id": "bd83d0d8-0de8-418b-a365-584157eeecf3",
+   "space_id": "e01efc16-8299-4a24-8372-f0916ff7e66c",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:26.167033"
+  },
+  {
+   "id": "db0831fd-ca97-44d6-9dbd-59bf4649bdd5",
+   "space_id": "01272333-a4be-4dfb-ac31-e1d3a2a5ff0e",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:27.261388"
+  },
+  {
+   "id": "fc638e00-150a-4f2a-adbf-02b911da9bc9",
+   "space_id": "206f03af-cf2d-4f53-86d3-49b640a92b0b",
+   "user_id": "34adaa5f-1ea9-4cb7-aa45-5ec1f9b41978",
+   "enter_time": "2026-11-08T10:00:00",
+   "leave_time": "2026-11-08T11:00:00",
+   "approved": true,
+   "created_at_utc": "2026-10-28T07:00:25.940172"
+  }
+ ]
+}

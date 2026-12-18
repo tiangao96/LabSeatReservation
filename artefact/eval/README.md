@@ -6,7 +6,7 @@ aggregate tables; the `.md` file records the GitHub snapshot of Table 2.
 
 | File | Manuscript output | Produced by |
 |---|---|---|
-| `out_verify.json` | **Table 4** (rule validation, 8/8 passed, cases C1–C8) | `bench/verify.py` |
+| `out_verify.json` | **Table 4** (rule validation, 8/8 passed, cases C1–C8) | `bench/verify.py` (asserts the API result *and* the underlying DB state for C3 no-partial-approval, C5 group scope, C8 occupancy release) |
 | `out_race_base.json` | **Table 5** (race experiment, guard *disabled*) and **Figure 8** (duplicate rate) | `bench/bench.py race` with guard removed |
 | `out_race_guard.json` | **Table 5** (race experiment, guard *enabled*) and **Figure 8** | `bench/bench.py race` |
 | `out_latency5.json` | **Table 6** (read-path latency/throughput) and **Figure 9** (P95 latency) | `bench/bench5.py latency` |

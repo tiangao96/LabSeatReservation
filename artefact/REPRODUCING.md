@@ -70,8 +70,8 @@ static diagrams. Their sources:
 | Table 1 (related systems) | literature review; citations only |
 | Table 2 (GitHub snapshot) | `eval/table2_github_snapshot.md` (stars via GitHub REST API, 26 Oct 2026) |
 | Table 3 (symbols) | symbol definitions, no data |
-| Table 8 (three-system latency) | `pk/bench_pk.py` → `pk/out_pk.json`; commit row via `pk/bench_pk_commit.py` → `pk/out_commit.json` |
-| Table 9 (duplicate allocation) | `pk/seatsurfing_experiment.md`, `pk/librebooking_setup.md` |
+| Table 8 (three-system latency) | LibreBooking + LabWorkstation: `pk/bench_pk.py` → `pk/out_pk.json`; commit row via `pk/bench_pk_commit.py` → `pk/out_commit.json`. SeatSurfing: `pk/seatsurfing_perf.py` → `pk/out_pk_seatsurfing.json` (list/create cells) |
+| Table 9 (duplicate allocation) | SeatSurfing: `pk/seatsurfing_race.py` → `pk/out_pk_seatsurfing.json` (`conflict` section) + `pk/seatsurfing_experiment.md` + `pk/out_seatsurfing_bookings.json` (raw DB rows). LibreBooking: `pk/librebooking_setup.md` |
 | Figure 1 (architecture) | `docs/images/figure1-architecture.png` (manuscript original) |
 | Figure 2 (allocation path) | `docs/images/figure2-allocation-path.png` (manuscript original) |
 | Figure 3 (state machine) | `docs/images/figure3-state-machine.png` (manuscript original) |
@@ -92,4 +92,7 @@ Between race runs, reseed the database (the harness consumes one IDLE seat per t
 ## 4. What is deliberately not reproducible
 
 The operational figures of Section 3.5 come from the live instance and contain personal data.
-`eval/prod_stats.sql` reproduces the aggregates without selecting any individual record.
+`eval/prod_stats.sql` reproduces the aggregates without selecting any individual record. No
+raw query-output JSON is published for Table 7, because that output would expose personally
+identifiable rows; the SQL is the complete, runnable reproduction and is stated in the article's
+Data Availability section.

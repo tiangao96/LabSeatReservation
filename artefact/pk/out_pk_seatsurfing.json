@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "system": "SeatSurfing 1.138.1",
+    "image": "ghcr.io/seatsurfing/backend",
+    "host": "same machine as the LabWorkstation production deployment",
+    "organization": "Sample Company",
+    "location": "Sample Floor",
+    "spaces": 190,
+    "clients": [1, 4, 8, 16],
+    "requests_per_cell": 400,
+    "provenance": "Structured from the stdout of the reference-instance harness scripts seatsurfing_race.py (2026-10-27) and seatsurfing_perf.py (2026-10-28); the two runs printed their results to stdout and were summarised in seatsurfing_experiment.md. The scripts in this directory are the exact originals that produced these numbers, so the experiment is reproducible; the per-request raw latency samples were not persisted at the time.",
+    "note": "only the overlapping list and create paths are compared; cells report median / 95th-percentile milliseconds"
+  },
+  "list": [
+    { "conc": 1,  "path": "GET /location/{loc}/space/ (190 desks)", "p50": 4.4,  "p95": 5.7 },
+    { "conc": 4,  "path": "GET /location/{loc}/space/ (190 desks)", "p50": 25.1, "p95": 44.0 },
+    { "conc": 8,  "path": "GET /location/{loc}/space/ (190 desks)", "p50": 51.9, "p95": 86.1 },
+    { "conc": 16, "path": "GET /location/{loc}/space/ (190 desks)", "p50": 127.2, "p95": 257.7, "rps": 111.8 }
+  ],
+  "create": [
+    { "conc": 1,  "path": "POST /booking/ (1 h slot)", "p50": 19.8,  "p95": 27.4 },
+    { "conc": 4,  "path": "POST /booking/ (1 h slot)", "p50": 58.5,  "p95": 76.1 },
+    { "conc": 8,  "path": "POST /booking/ (1 h slot)", "p50": 117.7, "p95": 145.6 },
+    { "conc": 16, "path": "POST /booking/ (1 h slot)", "p50": 229.5, "p95": 256.0, "rps": 69.6 }
+  ],
+  "conflict": {
+    "space": "Desk 1",
+    "rounds": 20,
+    "exactly_one_201_one_409": 20,
+    "double_allocation_both_201": 0,
+    "winner_breakdown": { "admin": 8, "user1": 12 },
+    "note": "two accounts issue POST /booking/ for the same space and interval simultaneously (threading.Barrier(2)); the loser is arbitrary, the guarantee is not"
+  }
+}

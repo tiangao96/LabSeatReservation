@@ -53,7 +53,7 @@ cls_of() {
 # ---------- Subcommands ----------
 cmd_list() {
   local kw="${1:-}"
-  echo "== source files（$SRC）=="
+  echo "== source files ($SRC)=="
   if [ -n "$kw" ]; then
     find "$SRC" -name '*.java' | grep -i "$kw" | sed "s|$SRC/||"
   else

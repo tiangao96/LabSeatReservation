@@ -192,8 +192,8 @@
   };
   var ORDER = { OCCUPIED: 0, PRE_RESERVED: 1, IDLE: 2, MAINTENANCE: 3, DISABLED: 4 };
 
-  var LABS = [];      // 实验室
-  var SEATS = [];     // 全部工位(含所属实验室)
+  var LABS = [];      // labs
+  var SEATS = [];     // all workstations (with their labs)
   var MENTORS = [];   // {name, total, occupied}
   var loaded = false;
   var curName = '';
@@ -228,14 +228,14 @@
   function openFP(labNano, mentor, groups) {
     if (!labNano) return 'nano-missing';
     var u = fpHash(labNano, mentor, groups);
-    // 1) 本页内嵌在系统里(同源父窗口)→ 直接切父窗口路由,不新开标签
+    // 1) embedded in the system (same-origin parent window) -> switch the parent route directly, no new tab
     try {
       if (window.parent && window.parent !== window && window.parent.location) {
         window.parent.location.hash = u;
         return 'parent';
       }
     } catch (e) {}
-    // 2) 独立打开本页 → 新标签跳进系统的工位视图
+    // 2) opened standalone -> open the system's workstation view in a new tab
     try {
       var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
       window.open(base + u, '_blank');
@@ -415,7 +415,7 @@
       return;
     }
 
-    // 按实验室分组
+    // group by lab
     var byLab = {};
     mine.forEach(function (s) {
       var k = s.__labNano;
@@ -444,7 +444,7 @@
     $('mpStatus').textContent = '已找到「' + name + '」名下 ' + total + ' 个工位，分布于 ' + groups.length + ' 个实验室。' + (silent ? '' : '');
 
     var html = '';
-    // 摘要卡
+    // summary card
     html += '<div class="mp-hero">' +
       '<div class="who"><div class="mp-ava">' + esc(name.slice(0, 1)) + '</div>' +
       '<div><div class="nm">' + esc(name) + '</div><div class="rl">导师 · 名下工位分布</div></div></div>' +
@@ -455,7 +455,7 @@
       '<div><b>' + groups.length + '</b><span>实验室</span></div>' +
       '</div></div>';
 
-    // 实验室卡片
+    // lab cards
     html += '<div class="mp-sec"><h2>实验室</h2><span class="n">' + groups.length + '</span></div>';
     html += '<div class="mp-labs">' + groups.map(function (g) {
       var occ = g.seats.filter(function (s) { return s.status === 'OCCUPIED'; }).length;
@@ -476,7 +476,7 @@
         '</div>';
     }).join('') + '</div>';
 
-    // 工位卡片
+    // workstation cards
     html += '<div class="mp-sec"><h2>工位</h2><span class="n">' + total + '</span></div>';
     groups.forEach(function (g) {
       html += '<div class="mp-labgroup" id="mpg-' + esc(g.code) + '" data-nano="' + esc(g.nano) + '">' +
@@ -495,13 +495,13 @@
 
     $('mpRes').innerHTML = html;
 
-    // 房间卡片 → 该实验室工位视图(平面图)并高亮该导师工位
+    // room card -> that lab's workstation view (floor plan) with this mentor's workstations highlighted
     [].forEach.call($('mpRes').querySelectorAll('.mp-lab'), function (el) {
       el.addEventListener('click', function () {
         openFP(el.getAttribute('data-nano'), name, groups);
       });
     });
-    // 「本页工位 ↓」次级:页内滚动,不跳转
+    // "workstations on this page ↓" secondary action: in-page scroll, no navigation
     [].forEach.call($('mpRes').querySelectorAll('.mp-lab .jmp'), function (el) {
       el.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -509,7 +509,7 @@
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
-    // 工位分组标题右侧「平面图 →」
+    // "floor plan →" on the right of the workstation group header
     [].forEach.call($('mpRes').querySelectorAll('.mp-labgroup .fp'), function (el) {
       el.addEventListener('click', function () {
         openFP(el.getAttribute('data-nano'), name, groups);

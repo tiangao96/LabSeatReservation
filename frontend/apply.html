@@ -169,7 +169,7 @@
 
   function defaultEndMonth(gradeYear){
     if (gradeYear) {
-      return (parseInt(gradeYear, 10) + 4) + '-06'; // 默认按本科4年, 毕业年6月
+      return (parseInt(gradeYear, 10) + 4) + '-06'; // default: 4-year undergraduate, graduating in June
     }
     var d = new Date();
     var y = d.getFullYear() + 1;
@@ -191,8 +191,8 @@
     }).catch(function(e){ msg('msgStep1', e, false); });
   }
 
-  // 学号前4位=年份, 自动识别年级, 并联动「预计使用到」
-  var _applyManualEnd = false; // 用户手动改过「预计使用到」后不再自动覆盖
+  // first 4 digits of the student number = enrollment year; auto-detect the grade and sync the "expected use until" field
+  var _applyManualEnd = false; // once the user edits "expected use until" manually, stop auto-overwriting it
   function applyEndByGrade(gradeText){
     var m = String(gradeText || '').match(/(19\d{2}|20\d{2})/);
     if (!m) return null;
@@ -268,7 +268,7 @@
     var wrap = $('wsCanvasWrap');
     var canvas = $('wsCanvas');
     canvas.innerHTML = '';
-    // 计算画布尺寸
+    // compute canvas size
     var maxX = 0, maxY = 0;
     wsList.forEach(function(w){
       var x = (w.posX == null ? 0 : w.posX), y = (w.posY == null ? 0 : w.posY);
@@ -277,7 +277,7 @@
       if (y + ht > maxY) maxY = y + ht;
     });
     if (maxX < 100) maxX = 880; if (maxY < 100) maxY = 560;
-    // 缩放适配(最大宽 820)
+    // scale to fit (max width 820)
     var scale = Math.min(1, 820 / maxX);
     var cw = Math.ceil(maxX * scale), ch = Math.ceil(maxY * scale);
     canvas.style.width = cw + 'px';

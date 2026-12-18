@@ -6,7 +6,7 @@
 --
 -- Background: paper Eq.(5) S_g(T) = Σ_{r:g_r=g} |M_r ∩ T| · a_{j_r,r} states that "the area snapshot is
 -- stored when the occupancy record is created and read (not recomputed) at statistics time". The previous
--- lab.area/lab.capacity（WorkstationRentalRequestService#mentorGroupStudentUsage
+-- lab.area/lab.capacity (WorkstationRentalRequestService#mentorGroupStudentUsage
 -- implementation resolved it live at statistics time (via WorkstationRepository#findWithLabRaw), which does not match the paper. This migration materialises the snapshot.
 --
 -- Written at: WorkstationOccupancyHistoryService#startSegment / #transitionTo

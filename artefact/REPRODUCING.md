@@ -60,7 +60,7 @@ SELECT id, IF(id = 1, 1, 2), 0, 0, NOW(), NOW() FROM core_user;
 | Table 5 (races, unguarded baseline) | drop the two triggers and the `seat_month_lock` table first, then rerun the same command → `eval/out_race_base.json` |
 | Table 6, Figure 9 (latency) | `python3 bench/bench5.py latency --rounds 5 --out eval/out_latency5.json` |
 | Figure 10 (scale) | reload each seed, then `python3 bench/bench5.py scale --rounds 5 --out eval/scale5_s1.json` (and `scale5_s10.json`, `scale5_s50.json` after loading the 10×/50× seeds) |
-| Table 7 (deployment) | `mysql ... < eval/prod_stats.sql` |
+| Table 7 (deployment) | `mysql ... < eval/prod_stats.sql` → `eval/out_prod_stats.json` (anonymised aggregate output) |
 
 The remaining tables and figures are either literature/symbol definitions or
 static diagrams. Their sources:
@@ -92,7 +92,8 @@ Between race runs, reseed the database (the harness consumes one IDLE seat per t
 ## 4. What is deliberately not reproducible
 
 The operational figures of Section 3.5 come from the live instance and contain personal data.
-`eval/prod_stats.sql` reproduces the aggregates without selecting any individual record. No
-raw query-output JSON is published for Table 7, because that output would expose personally
-identifiable rows; the SQL is the complete, runnable reproduction and is stated in the article's
-Data Availability section.
+`eval/prod_stats.sql` reproduces the aggregates without selecting any individual record, and
+`eval/out_prod_stats.json` is the anonymised aggregate output of that SQL — every value is a
+COUNT/SUM, so no personal identifiers are exposed. What is deliberately *not* published is the
+row-level (per-person) data behind those aggregates; only the aggregates are released, as stated
+in the article's Data Availability section.

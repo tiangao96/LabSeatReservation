@@ -13,7 +13,7 @@ aggregate tables; the `.md` file records the GitHub snapshot of Table 2.
 | `out_latency_s1.json` | reference only (earlier single-round latency run) | `bench/bench.py latency` |
 | `scale5_s1.json` / `scale5_s10.json` / `scale5_s50.json` | **Figure 10** (median latency at 190 / 1,900 / 9,500 workstations) | `bench/bench5.py scale` |
 | `scale_s1.json` / `scale_s10.json` / `scale_s50.json` | reference only (earlier single-shot scale probe) | `bench/scale_probe.py` |
-| `prod_stats.sql` | **Table 7** (operational quantities, 26 Oct 2026) | run against the production schema |
+| `prod_stats.sql` → `out_prod_stats.json` | **Table 7** (operational quantities, 26 Oct 2026) | run against the production schema; `out_prod_stats.json` is the anonymised COUNT/SUM aggregate output |
 | `area_month_reconcile.sql` | Section 2.4 accounting, Eq. (4) seat-months and Eq. (5) area-months | run against `lab_reservation` |
 | `migration_2026_11_area_snapshot.sql` | Eq. (5) / **Figure 4** (workstation_area_snapshot column) | DDL migration |
 | `table2_github_snapshot.md` | **Table 2** (GitHub snapshot of adjacent systems, 26 Oct 2026) | GitHub REST API |

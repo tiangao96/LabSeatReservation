@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "description": "Aggregate output of eval/prod_stats.sql (manuscript Table 7). Every value is a COUNT/SUM over the production schema; no personal identifiers (name/student-id/email/phone) are selected or stored.",
+  "database": "lab_reservation",
+  "run_date": "2026-12-18",
+  "note": "This is the production snapshot as of 2026-12-18. The manuscript quotes the 2026-10-26 snapshot; counts that grow naturally over time (e.g. accounts, requests, occupancy/audit rows) may differ slightly. lab.name is a facility name, not a person."
+ },
+ "labs": [
+  {
+   "code": "S404B",
+   "name": "S404B实验室",
+   "capacity": 18,
+   "area": 41.46,
+   "seat_records": 25,
+   "occupied": 13,
+   "pre_reserved": 3
+  },
+  {
+   "code": "S724B",
+   "name": "S724B实验室",
+   "capacity": 33,
+   "area": 70.0,
+   "seat_records": 40,
+   "occupied": 19,
+   "pre_reserved": 8
+  },
+  {
+   "code": "S819B",
+   "name": "S819B实验室",
+   "capacity": 39,
+   "area": 75.62,
+   "seat_records": 46,
+   "occupied": 25,
+   "pre_reserved": 14
+  },
+  {
+   "code": "S726",
+   "name": "S726实验室",
+   "capacity": 65,
+   "area": 140.0,
+   "seat_records": 71,
+   "occupied": 56,
+   "pre_reserved": 6
+  }
+ ],
+ "totals": {
+  "labs": 4,
+  "workstations": 182,
+  "nominal_capacity": 155,
+  "mentor_groups": 30,
+  "accounts": 132,
+  "total_area_m2": 327.08,
+  "requests": 27,
+  "occupancy_rows": 211,
+  "audit_rows": 2593
+ },
+ "request_funnel": [
+  {
+   "status": "APPROVED",
+   "count": 17
+  },
+  {
+   "status": "CANCELLED",
+   "count": 3
+  },
+  {
+   "status": "REJECTED",
+   "count": 7
+  }
+ ],
+ "seat_months_per_month": [
+  {
+   "ym": "2026-07",
+   "seat_months": 25
+  },
+  {
+   "ym": "2026-08",
+   "seat_months": 104
+  },
+  {
+   "ym": "2026-09",
+   "seat_months": 3
+  }
+ ]
+}

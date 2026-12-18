@@ -64,6 +64,9 @@ public class WorkstationRentalRequestService {
     private final WorkstationOccupancyHistoryService historyService;
     private final SeatMonthClaimService seatMonthClaimService;
 
+    /**
+     * Creates a monthly rental request. Validates the mentor group, month range and workstation conflicts; when the creator holds approval rights the request is approved in place (claim + reserve) with no separate approval step.
+     */
     @Transactional
     public String create(String labNanoId, RentalRequestCreateRequest req) {
         Lab lab = this.requireLab(labNanoId != null ? labNanoId : req.getLabNanoId());
@@ -120,6 +123,9 @@ public class WorkstationRentalRequestService {
         return r.getNanoId();
     }
 
+    /**
+     * Approves a pending request: claims the (workstation, month) cells as a concurrency guard, then occupies the workstation for a student application or pre-reserves it for a mentor-group rental.
+     */
     @Transactional
     public void approve(String requestNanoId) {
         WorkstationRentalRequest r = this.requireRequest(requestNanoId);
@@ -166,6 +172,9 @@ public class WorkstationRentalRequestService {
         }
     }
 
+    /**
+     * Rejects a pending request, recording the reject reason and the approver.
+     */
     @Transactional
     public void reject(String requestNanoId, RentalRejectRequest req) {
         WorkstationRentalRequest r = this.requireRequest(requestNanoId);
@@ -179,6 +188,9 @@ public class WorkstationRentalRequestService {
         this.requestRepository.save(r);
     }
 
+    /**
+     * Cancels a request. Pending requests need the submitter or a same-mentor-group member; approved requests need approval rights. Releases the seat-month claims and frees/unchains the workstations.
+     */
     @Transactional
     public void cancel(String requestNanoId) {
         WorkstationRentalRequest r = this.requireRequest(requestNanoId);
@@ -249,6 +261,9 @@ public class WorkstationRentalRequestService {
         return this.toVo(this.requireRequest(nanoId));
     }
 
+    /**
+     * Computes per-student workstation usage (months and area-months) for a mentor group over a month range - the data behind the paper's area-month metric.
+     */
     public MentorGroupStudentUsageVo mentorGroupStudentUsage(String mentorGroupNanoId, String startMonth, String endMonth) {
         Long mentorGroupId = this.mentorGroupResolver.resolveMentorGroupId(mentorGroupNanoId);
         if (mentorGroupId == null) {
@@ -461,6 +476,9 @@ public class WorkstationRentalRequestService {
         return vo;
     }
 
+    /**
+     * Creates a student self-service application: validates the workstation is applicable, then delegates to create() with a structured student reason.
+     */
     @Transactional
     public String createStudentApply(String labNanoId, String workstationNanoId, String studentName, String studentNo, String gradeName, String mentorName, Long mentorGroupId, String endMonth) {
         // Submission is allowed with an empty mentor group as well (an administrator confirms manually in the back office)

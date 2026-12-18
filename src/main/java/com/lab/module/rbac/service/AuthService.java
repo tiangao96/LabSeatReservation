@@ -32,6 +32,9 @@ public class AuthService {
     private final SessionStore sessionStore;
     private final FileStorageService fileStorageService;
 
+    /**
+     * Authenticates username/password, then issues an access/refresh token pair and registers the session.
+     */
     public LoginResponse login(LoginRequest req) {
         CoreUser user = this.userRepository.findByUsername(req.getUsername());
         if (user == null || user.getPassword() == null || !this.passwordEncoder.matches((CharSequence)req.getPassword(), user.getPassword())) {
@@ -49,6 +52,9 @@ public class AuthService {
         return LoginResponse.builder().nanoId(user.getNanoId()).username(user.getUsername()).accessToken(access).expiresIn(this.jwtUtil.accessTtlSeconds()).refreshToken(refresh).refreshExpiresIn(this.jwtUtil.refreshTtlSeconds()).tokenType("Bearer").permissions(perms).roles(roles).build();
     }
 
+    /**
+     * Rotates the access token from a valid, still-active refresh token.
+     */
     public LoginResponse refresh(String refreshToken) {
         Claims claims;
         try {
@@ -92,6 +98,9 @@ public class AuthService {
         return vo;
     }
 
+    /**
+     * Revokes the current session (jti) so its tokens can no longer be refreshed.
+     */
     public void logout() {
         UserPrincipal principal = SecurityContextUtil.current();
         if (principal == null || principal.getJti() == null) {

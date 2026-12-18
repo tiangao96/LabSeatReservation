@@ -168,6 +168,9 @@ public class WorkstationService {
         this.workstationRepository.save(ws);
     }
 
+    /**
+     * Pre-reserves a workstation for a rental: sets PRE_RESERVED and starts a PRE_RESERVED occupancy segment.
+     */
     void doReserve(Workstation ws, Long rentalRequestId, Long occupantMentorGroupId) {
         if (ws.getStatus() == WorkstationStatus.PRE_RESERVED || ws.getStatus() == WorkstationStatus.OCCUPIED) {
             return;
@@ -181,6 +184,9 @@ public class WorkstationService {
         this.historyService.startSegment(ws.getId(), OccupancyType.PRE_RESERVED, OccupancySourceType.RENTAL, rentalRequestId, occupantMentorGroupId, null);
     }
 
+    /**
+     * Occupies a workstation by a student: sets OCCUPIED and transitions the occupancy segment to OCCUPIED.
+     */
     void doSeatOccupy(Workstation ws, Long userId, LocalDateTime occupyAt, Long rentalId) {
         if (ws.getType() != WorkstationType.SEAT) {
             throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u5de5\u4f4d\u7c7b\u578b\u4e0d\u53ef\u5360\u9886: " + String.valueOf(ws.getType())); // non-workstation type cannot be occupied:
@@ -196,6 +202,9 @@ public class WorkstationService {
         this.historyService.transitionTo(ws.getId(), OccupancyType.OCCUPIED, OccupancySourceType.RENTAL, rentalId != null ? rentalId : this.currentRentalId(ws.getId()), ws.getOccupantMentorGroupId(), userId, occupyAt);
     }
 
+    /**
+     * Assigns a student to a seat: validates the student belongs to the occupying group, is not seated elsewhere, and the occupation date is not before the rental start month.
+     */
     @Transactional
     public void seat(String nanoId, String userNanoId, String startMonth) {
         LocalDateTime occupyAt;
@@ -266,6 +275,9 @@ public class WorkstationService {
         return true;
     }
 
+    /**
+     * Cancels a pre-reservation: closes the segment and chains to the next approved rental.
+     */
     void cancelReserve(Workstation ws, Long rentalRequestId) {
         WorkstationOccupancyHistoryService.OpenRentalInfo open = this.historyService.openRentalInfo(ws.getId());
         if (open == null || !rentalRequestId.equals(open.rentalId())) {
@@ -297,6 +309,9 @@ public class WorkstationService {
         this.historyService.startSegment(ws.getId(), OccupancyType.PRE_RESERVED, OccupancySourceType.RENTAL, rentalId, groupId, null);
     }
 
+    /**
+     * Releases a workstation (occupant or admin): closes the current occupancy segment, shortens the rental item if needed, then chains to the next approved rental or IDLE.
+     */
     @Transactional
     public void release(String nanoId, String endMonth) {
         LocalDateTime releasedAt;
@@ -323,6 +338,9 @@ public class WorkstationService {
         this.chainNextRental(ws, YearMonth.from(releasedAt).toString(), openRental != null ? openRental.rentalId() : null);
     }
 
+    /**
+     * Changes a workstation's status, enforcing the WorkstationStatus transition rules (OCCUPIED/PRE_RESERVED must go through the dedicated endpoints).
+     */
     @Transactional
     public void changeStatus(String nanoId, WorkstationStatusChangeRequest req) {
         Workstation ws = this.requireWorkstation(nanoId);

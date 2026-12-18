@@ -35,6 +35,9 @@ public class WorkstationOccupancyHistoryService {
     private final MentorGroupResolver mentorGroupResolver;
     private final WorkstationRepository workstationRepository;
 
+    /**
+     * Starts a new occupancy segment, snapshotting the per-workstation area at the moment it begins.
+     */
     @Transactional(propagation=Propagation.MANDATORY)
     public void startSegment(Long wsId, OccupancyType occType, OccupancySourceType src, Long sourceId, Long occupantMentorGroupId, Long occupantUserId) {
         WorkstationOccupancyHistory h = new WorkstationOccupancyHistory();
@@ -49,16 +52,25 @@ public class WorkstationOccupancyHistoryService {
         this.historyRepository.save(h);
     }
 
+    /**
+     * Closes the open occupancy segment as of now.
+     */
     @Transactional(propagation=Propagation.MANDATORY)
     public void closeCurrent(Long wsId) {
         this.closeCurrentAt(wsId, LocalDateTime.now());
     }
 
+    /**
+     * Closes the open occupancy segment at a specific timestamp.
+     */
     @Transactional(propagation=Propagation.MANDATORY)
     public void closeCurrentAt(Long wsId, LocalDateTime endAt) {
         this.historyRepository.findFirstByWorkstationIdAndReleasedAtIsNullOrderByOccupiedAtDesc(wsId).ifPresent(h -> this.closeSegmentAt(h, endAt));
     }
 
+    /**
+     * Closes the current segment and opens a new one of the given type (used on PRE_RESERVED -> OCCUPIED transitions).
+     */
     @Transactional(propagation=Propagation.MANDATORY)
     public void transitionTo(Long wsId, OccupancyType newType, OccupancySourceType src, Long sourceId, Long occupantMentorGroupId, Long occupantUserId, LocalDateTime occurredAt) {
         this.historyRepository.findFirstByWorkstationIdAndReleasedAtIsNullOrderByOccupiedAtDesc(wsId).ifPresent(h -> {

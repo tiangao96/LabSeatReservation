@@ -1,49 +1,49 @@
 [
  {
   "case": "C1 sequential duplicate seat-month",
-  "expected": "second rejected",
-  "observed": "second code=400 所选工位在指定月份内已有审批通过的工位申请，存在冲突",
+  "expected": "rejected: conflict with an approved request",
+  "observed": "code=400, conflict with an approved request",
   "pass": true
  },
  {
   "case": "C2 month-boundary hold (2 months)",
-  "expected": "month_count=2",
+  "expected": "2 workstation-months",
   "observed": "code=0 month_count=2",
   "pass": true
  },
  {
   "case": "C3 multi-seat with one seat taken in same month",
-  "expected": "whole request rejected, no partial approval",
+  "expected": "rejected, no partial approval",
   "observed": "code=400 s3_approved=0",
   "pass": true
  },
  {
   "case": "C4 MAINTENANCE seat not allocatable",
-  "expected": "rejected",
-  "observed": "code=400 工位维护中: BENCH-L001-S023",
+  "expected": "rejected: workstation under maintenance",
+  "observed": "code=400, workstation under maintenance",
   "pass": true
  },
  {
   "case": "C5 mentor scoped listing",
-  "expected": "only own group rows",
-  "observed": "code=0 n=3 groups=['7Y4jC1ZfcZqq7GhVtmm6D']",
+  "expected": "6 rows, all own group",
+  "observed": "code=0 n=6 groups=['7Y4jC1ZfcZqq7GhVtmm6D']",
   "pass": true
  },
  {
-  "case": "C6 workstation area = area/capacity",
-  "expected": "3.55",
-  "observed": "135.0 / 38.0 = 3.55",
+  "case": "C6 workstation area = ceil(area/capacity, 2)",
+  "expected": "3.56 m2",
+  "observed": "135.0 / 38.0 -> workstation_area=3.56",
   "pass": true
  },
  {
   "case": "C7 end month before start month",
-  "expected": "rejected",
-  "observed": "code=400 结束月不能早于起始月",
+  "expected": "rejected: end month before start month",
+  "observed": "code=400, end month before start month",
   "pass": true
  },
  {
   "case": "C8 cancel approved request",
-  "expected": "status=CANCELLED and occupancy released",
+  "expected": "CANCELLED, occupancy segment closed",
   "observed": "code=0 status=CANCELLED occ_before=1 occ_after=0",
   "pass": true
  }

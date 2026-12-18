@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u90e8\u95e8")
+@Tag(name="\u90e8\u95e8") // Department
 @RestController
 @RequestMapping(value={"/api/depts"})
 public class DeptController {
@@ -38,14 +38,14 @@ public class DeptController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('system:dept:create')")
-    @AuditLog(module="dept", action="create", description="\u65b0\u589e\u90e8\u95e8")
+    @AuditLog(module="dept", action="create", description="\u65b0\u589e\u90e8\u95e8") // create department
     public Result<String> create(@RequestBody @Valid DeptCreateRequest req) {
         return Result.ok(this.deptService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:dept:update')")
-    @AuditLog(module="dept", action="update", description="\u4fee\u6539\u90e8\u95e8")
+    @AuditLog(module="dept", action="update", description="\u4fee\u6539\u90e8\u95e8") // update department
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid DeptCreateRequest req) {
         this.deptService.update(nanoId, req);
         return Result.ok();
@@ -53,7 +53,7 @@ public class DeptController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:dept:delete')")
-    @AuditLog(module="dept", action="delete", description="\u5220\u9664\u90e8\u95e8")
+    @AuditLog(module="dept", action="delete", description="\u5220\u9664\u90e8\u95e8") // delete department
     public Result<Void> delete(@PathVariable String nanoId) {
         this.deptService.delete(nanoId);
         return Result.ok();

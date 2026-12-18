@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public class LabLayoutRequest {
-    @NotNull(message="\u5e03\u5c40\u9879\u5217\u8868\u4e0d\u80fd\u4e3a null\uff08\u7a7a\u5217\u8868\u8868\u793a\u6e05\u7a7a\u6240\u6709\u5750\u6807\uff09")
+    @NotNull(message="\u5e03\u5c40\u9879\u5217\u8868\u4e0d\u80fd\u4e3a null\uff08\u7a7a\u5217\u8868\u8868\u793a\u6e05\u7a7a\u6240\u6709\u5750\u6807\uff09") // layout item list must not be null (empty list clears all coordinates)
     @Valid
     private List<WorkstationLayoutItem> items;
 

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u5bfc\u5e08\u7ec4")
+@Tag(name="\u5bfc\u5e08\u7ec4") // Mentor group
 @RestController
 @RequestMapping(value={"/api/mentor-groups"})
 public class MentorGroupController {
@@ -38,14 +38,14 @@ public class MentorGroupController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('system:mentor-group:create')")
-    @AuditLog(module="mentor-group", action="create", description="\u65b0\u589e\u5bfc\u5e08\u7ec4")
+    @AuditLog(module="mentor-group", action="create", description="\u65b0\u589e\u5bfc\u5e08\u7ec4") // create mentor group
     public Result<String> create(@RequestBody @Valid MentorGroupCreateRequest req) {
         return Result.ok(this.mentorGroupService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:mentor-group:update')")
-    @AuditLog(module="mentor-group", action="update", description="\u4fee\u6539\u5bfc\u5e08\u7ec4")
+    @AuditLog(module="mentor-group", action="update", description="\u4fee\u6539\u5bfc\u5e08\u7ec4") // update mentor group
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid MentorGroupCreateRequest req) {
         this.mentorGroupService.update(nanoId, req);
         return Result.ok();
@@ -53,7 +53,7 @@ public class MentorGroupController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:mentor-group:delete')")
-    @AuditLog(module="mentor-group", action="delete", description="\u5220\u9664\u5bfc\u5e08\u7ec4")
+    @AuditLog(module="mentor-group", action="delete", description="\u5220\u9664\u5bfc\u5e08\u7ec4") // delete mentor group
     public Result<Void> delete(@PathVariable String nanoId) {
         this.mentorGroupService.delete(nanoId);
         return Result.ok();

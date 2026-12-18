@@ -66,7 +66,7 @@ public class UserService {
         if (mentorGroupNanoId != null && !mentorGroupNanoId.isBlank()) {
             CoreMentorGroup g = this.mentorGroupRepository.findByNanoId(mentorGroupNanoId);
             if (g == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId); // mentor group not found:
             }
             mentorGroupId = g.getId();
         }
@@ -74,7 +74,7 @@ public class UserService {
         if (deptNanoId != null && !deptNanoId.isBlank()) {
             CoreDept d = this.deptRepository.findByNanoId(deptNanoId);
             if (d == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptNanoId);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptNanoId); // department not found:
             }
             deptId = d.getId();
         }
@@ -152,7 +152,7 @@ public class UserService {
     public void delete(String nanoId) {
         CoreUser u = this.requireUser(nanoId);
         if (this.userRoleRepository.existsByUserId(u.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7528\u6237\u5df2\u5206\u914d\u89d2\u8272\uff0c\u8bf7\u5148\u89e3\u9664");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7528\u6237\u5df2\u5206\u914d\u89d2\u8272\uff0c\u8bf7\u5148\u89e3\u9664"); // user already has roles; unassign first
         }
         u.setIsDeleted(Integer.valueOf(1));
         this.userRepository.save(u);
@@ -243,7 +243,7 @@ public class UserService {
         }
         CoreDept d = this.deptRepository.findByNanoId(deptNanoId);
         if (d == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptNanoId); // department not found:
         }
         return d.getId();
     }
@@ -254,7 +254,7 @@ public class UserService {
         }
         CoreMentorGroup g = this.mentorGroupRepository.findByNanoId(mentorGroupNanoId);
         if (g == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId); // mentor group not found:
         }
         return g.getId();
     }
@@ -291,13 +291,13 @@ public class UserService {
             rows = ((ExcelReaderBuilder)FastExcel.read((InputStream)in).head(UserImportRow.class)).sheet().doReadSync();
         }
         catch (IOException e) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u89e3\u6790\u5931\u8d25: " + e.getMessage());
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u89e3\u6790\u5931\u8d25: " + e.getMessage()); // file parse failed:
         }
         if (rows.isEmpty()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u65e0\u6570\u636e\u884c");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u65e0\u6570\u636e\u884c"); // file has no data rows
         }
         if (rows.size() > 500) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5355\u6b21\u6700\u591a\u5bfc\u5165 500 \u884c\uff0c\u5f53\u524d " + rows.size() + " \u884c");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5355\u6b21\u6700\u591a\u5bfc\u5165 500 \u884c\uff0c\u5f53\u524d " + rows.size() + " \u884c"); // at most 500 rows per import; current | rows
         }
         Set<String> usernames = rows.stream().map(UserImportRow::getUsername).filter(s -> s != null && !s.isBlank()).collect(Collectors.toSet());
         Set<String> existing = usernames.isEmpty() ? Set.of() : this.userRepository.findByUsernameIn(usernames).stream().map(CoreUser::getUsername).collect(Collectors.toSet());
@@ -343,7 +343,7 @@ public class UserService {
             String username = UserService.trim((String)row.getUsername());
             if (username == null || username.isEmpty() || UserService.isBlank((String)row.getPassword())) {
                 ++failure;
-                this.addFailure(failures, rowNum, username, "\u7528\u6237\u540d\u548c\u5bc6\u7801\u5fc5\u586b");
+                this.addFailure(failures, rowNum, username, "\u7528\u6237\u540d\u548c\u5bc6\u7801\u5fc5\u586b"); // username and password required
                 continue;
             }
             if (existing.contains(username) || !seenInBatch.add(username)) {
@@ -356,12 +356,12 @@ public class UserService {
                 List<CoreDept> depts = deptByName.get(deptName);
                 if (depts == null || depts.isEmpty()) {
                     ++failure;
-                    this.addFailure(failures, rowNum, username, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptName);
+                    this.addFailure(failures, rowNum, username, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptName); // department not found:
                     continue;
                 }
                 if (depts.size() > 1) {
                     ++failure;
-                    this.addFailure(failures, rowNum, username, "\u90e8\u95e8\u540d\u79f0\u91cd\u590d: " + deptName + "\uff0c\u8bf7\u4f7f\u7528\u90e8\u95e8\u7f16\u7801");
+                    this.addFailure(failures, rowNum, username, "\u90e8\u95e8\u540d\u79f0\u91cd\u590d: " + deptName + "\uff0c\u8bf7\u4f7f\u7528\u90e8\u95e8\u7f16\u7801"); // duplicate department name: | , use the department code instead
                     continue;
                 }
                 deptId = depts.get(0).getId();
@@ -372,12 +372,12 @@ public class UserService {
                 List<CoreMentorGroup> groups = mentorGroupByName.get(mentorGroupName);
                 if (groups == null || groups.isEmpty()) {
                     ++failure;
-                    this.addFailure(failures, rowNum, username, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupName);
+                    this.addFailure(failures, rowNum, username, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupName); // mentor group not found:
                     continue;
                 }
                 if (groups.size() > 1) {
                     ++failure;
-                    this.addFailure(failures, rowNum, username, "\u5bfc\u5e08\u7ec4\u540d\u79f0\u91cd\u590d: " + mentorGroupName + "\uff0c\u8bf7\u4f7f\u7528\u5bfc\u5e08\u7ec4\u7f16\u7801");
+                    this.addFailure(failures, rowNum, username, "\u5bfc\u5e08\u7ec4\u540d\u79f0\u91cd\u590d: " + mentorGroupName + "\uff0c\u8bf7\u4f7f\u7528\u5bfc\u5e08\u7ec4\u7f16\u7801"); // duplicate mentor group name: | , use the mentor group code instead
                     continue;
                 }
                 mentorGroupId = groups.get(0).getId();
@@ -392,7 +392,7 @@ public class UserService {
                     Long rid = (Long)roleIdByCode.get(t);
                     if (rid == null) {
                         ++failure;
-                        this.addFailure(failures, rowNum, username, "\u89d2\u8272\u7f16\u7801\u4e0d\u5b58\u5728: " + t);
+                        this.addFailure(failures, rowNum, username, "\u89d2\u8272\u7f16\u7801\u4e0d\u5b58\u5728: " + t); // role code not found:
                         roleError = true;
                         break;
                     }
@@ -410,7 +410,7 @@ public class UserService {
             }
             catch (Exception e) {
                 ++failure;
-                this.addFailure(failures, rowNum, username, "\u521b\u5efa\u5931\u8d25: " + this.rootMessage((Throwable)e));
+                this.addFailure(failures, rowNum, username, "\u521b\u5efa\u5931\u8d25: " + this.rootMessage((Throwable)e)); // create failed:
             }
         }
         result.setSuccess(success);
@@ -425,11 +425,11 @@ public class UserService {
         response.setCharacterEncoding("UTF-8");
         response.setHeader("Content-Disposition", "attachment; filename=user-import-template.xlsx");
         try (ServletOutputStream out = response.getOutputStream();){
-            List<UserImportRow> samples = List.of(this.buildSample("zhangsan", "Init@123", "\u5f20\u4e09", "zhangsan@example.com", "13800138000", "\u7814\u53d1\u90e8", "\u738b\u6559\u6388\u8bfe\u9898\u7ec4", "user"), this.buildSample("lisi", "Init@123", "\u674e\u56db", "lisi@example.com", "13900139000", "\u8fd0\u8425\u90e8", "\u674e\u6559\u6388\u8bfe\u9898\u7ec4", "admin|user"));
-            FastExcel.write((OutputStream)out, UserImportRow.class).sheet("\u7528\u6237\u5bfc\u5165").doWrite(samples);
+            List<UserImportRow> samples = List.of(this.buildSample("zhangsan", "Init@123", "\u5f20\u4e09", "zhangsan@example.com", "13800138000", "\u7814\u53d1\u90e8", "\u738b\u6559\u6388\u8bfe\u9898\u7ec4", "user"), this.buildSample("lisi", "Init@123", "\u674e\u56db", "lisi@example.com", "13900139000", "\u8fd0\u8425\u90e8", "\u674e\u6559\u6388\u8bfe\u9898\u7ec4", "admin|user")); // Zhang San | R&D Department | Prof. Wang's research group | Li Si | Operations Department | Prof. Li's research group
+            FastExcel.write((OutputStream)out, UserImportRow.class).sheet("\u7528\u6237\u5bfc\u5165").doWrite(samples); // user import
         }
         catch (IOException e) {
-            throw new BizException(ResultCode.SERVER_ERROR, "\u6a21\u677f\u751f\u6210\u5931\u8d25: " + e.getMessage());
+            throw new BizException(ResultCode.SERVER_ERROR, "\u6a21\u677f\u751f\u6210\u5931\u8d25: " + e.getMessage()); // template generation failed:
         }
     }
 
@@ -449,13 +449,13 @@ public class UserService {
     private void validateExcel(MultipartFile file) {
         boolean ok;
         if (file == null || file.isEmpty()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u4e3a\u7a7a");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u4e3a\u7a7a"); // file empty
         }
         String ct = file.getContentType();
         String fn = file.getOriginalFilename();
         boolean bl = ok = ct != null && ct.contains("spreadsheet") || fn != null && fn.toLowerCase().endsWith(".xlsx");
         if (!ok) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u4ec5\u652f\u6301 .xlsx \u683c\u5f0f");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u4ec5\u652f\u6301 .xlsx \u683c\u5f0f"); // only .xlsx format supported
         }
     }
 

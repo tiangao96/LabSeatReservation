@@ -83,7 +83,7 @@ public class StudentApplyController {
         }
         for (CoreMentorGroup g : this.mentorGroupRepository.findAll()) {
             String gn = g.getName();
-            if (gn != null && (gn.contains(name) || name.contains(gn.replace("\u7ec4", "")))) {
+            if (gn != null && (gn.contains(name) || name.contains(gn.replace("\u7ec4", "")))) { // group
                 return g.getId();
             }
         }
@@ -122,7 +122,7 @@ public class StudentApplyController {
     public Result<List<Map<String, Object>>> workstations(@PathVariable(name = "labNanoId") String labNanoId) {
         Lab lab = this.labRepository.findByNanoId(labNanoId);
         if (lab == null) {
-            return Result.fail(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728: " + labNanoId);
+            return Result.fail(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728: " + labNanoId); // lab not found:
         }
         List<Workstation> wss = this.workstationRepository.findByLabId(lab.getId());
         List<Long> wsIds = wss.stream().map(BaseEntity::getId).toList();

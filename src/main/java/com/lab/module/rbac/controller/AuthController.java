@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u8ba4\u8bc1")
+@Tag(name="\u8ba4\u8bc1") // Authentication
 @RestController
 @RequestMapping(value={"/api/auth"})
 public class AuthController {
@@ -29,19 +29,19 @@ public class AuthController {
     }
 
     @PostMapping(value={"/login"})
-    @AuditLog(module="auth", action="login", description="\u7528\u6237\u767b\u5f55")
+    @AuditLog(module="auth", action="login", description="\u7528\u6237\u767b\u5f55") // user login
     public Result<LoginResponse> login(@RequestBody @Valid LoginRequest req) {
         return Result.ok(this.authService.login(req));
     }
 
     @PostMapping(value={"/refresh"})
-    @AuditLog(module="auth", action="refresh", description="\u5237\u65b0\u4ee4\u724c")
+    @AuditLog(module="auth", action="refresh", description="\u5237\u65b0\u4ee4\u724c") // refresh token
     public Result<LoginResponse> refresh(@RequestBody @Valid RefreshRequest req) {
         return Result.ok(this.authService.refresh(req.getRefreshToken()));
     }
 
     @PostMapping(value={"/logout"})
-    @AuditLog(module="auth", action="logout", description="\u7528\u6237\u767b\u51fa")
+    @AuditLog(module="auth", action="logout", description="\u7528\u6237\u767b\u51fa") // user logout
     public Result<Void> logout() {
         this.authService.logout();
         return Result.ok();

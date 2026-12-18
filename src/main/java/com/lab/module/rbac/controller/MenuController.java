@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u83dc\u5355")
+@Tag(name="\u83dc\u5355") // Menu
 @RestController
 @RequestMapping(value={"/api/menus"})
 public class MenuController {
@@ -46,14 +46,14 @@ public class MenuController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('system:menu:create')")
-    @AuditLog(module="menu", action="create", description="\u65b0\u589e\u83dc\u5355")
+    @AuditLog(module="menu", action="create", description="\u65b0\u589e\u83dc\u5355") // create menu
     public Result<String> create(@RequestBody @Valid MenuCreateRequest req) {
         return Result.ok(this.menuService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:menu:update')")
-    @AuditLog(module="menu", action="update", description="\u4fee\u6539\u83dc\u5355")
+    @AuditLog(module="menu", action="update", description="\u4fee\u6539\u83dc\u5355") // update menu
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid MenuCreateRequest req) {
         this.menuService.update(nanoId, req);
         return Result.ok();
@@ -61,7 +61,7 @@ public class MenuController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:menu:delete')")
-    @AuditLog(module="menu", action="delete", description="\u5220\u9664\u83dc\u5355")
+    @AuditLog(module="menu", action="delete", description="\u5220\u9664\u83dc\u5355") // delete menu
     public Result<Void> delete(@PathVariable String nanoId) {
         this.menuService.delete(nanoId);
         return Result.ok();

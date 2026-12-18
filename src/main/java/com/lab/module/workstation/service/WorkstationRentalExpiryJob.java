@@ -31,7 +31,7 @@ public class WorkstationRentalExpiryJob {
         String currentMonth = YearMonth.now().toString();
         List<Object[]> expired = this.historyRepository.findExpiredOpenRentalSegments(currentMonth);
         if (expired.isEmpty()) {
-            log.info("\u5de5\u4f4d\u6708\u79df\u5230\u671f\u626b\u63cf\uff08{}\uff09\uff1a\u65e0\u903e\u671f\u5360\u7528", (Object)currentMonth);
+            log.info("\u5de5\u4f4d\u6708\u79df\u5230\u671f\u626b\u63cf\uff08{}\uff09\uff1a\u65e0\u903e\u671f\u5360\u7528", (Object)currentMonth); // workstation monthly-rental expiry scan ({}): no overdue occupancy
             return;
         }
         int released = 0;
@@ -49,10 +49,10 @@ public class WorkstationRentalExpiryJob {
             }
             catch (Exception e) {
                 ++failed;
-                log.error("\u5de5\u4f4d\u5230\u671f\u81ea\u52a8\u91ca\u653e\u5931\u8d25 wsId={} rentalRequestId={}", new Object[]{wsId, rentalId, e});
+                log.error("\u5de5\u4f4d\u5230\u671f\u81ea\u52a8\u91ca\u653e\u5931\u8d25 wsId={} rentalRequestId={}", new Object[]{wsId, rentalId, e}); // auto-release of expired workstation failed wsId={} rentalRequestId={}
             }
         }
-        log.info("\u5de5\u4f4d\u6708\u79df\u5230\u671f\u626b\u63cf\u5b8c\u6210\uff08{}\uff09\uff1a\u547d\u4e2d {}\uff0c\u91ca\u653e {}\uff0c\u8df3\u8fc7 {}\uff0c\u5931\u8d25 {}", new Object[]{currentMonth, expired.size(), released, skipped, failed});
+        log.info("\u5de5\u4f4d\u6708\u79df\u5230\u671f\u626b\u63cf\u5b8c\u6210\uff08{}\uff09\uff1a\u547d\u4e2d {}\uff0c\u91ca\u653e {}\uff0c\u8df3\u8fc7 {}\uff0c\u5931\u8d25 {}", new Object[]{currentMonth, expired.size(), released, skipped, failed}); // workstation expiry scan complete ({}): matched {}, released {}, skipped {}, failed {}
     }
 
     public WorkstationRentalExpiryJob(WorkstationOccupancyHistoryRepository historyRepository, WorkstationService workstationService) {

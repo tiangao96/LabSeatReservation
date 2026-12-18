@@ -56,10 +56,10 @@ public class MentorGroupService {
         Long newParentId = this.resolveParentId(req.getParentNanoId());
         if (newParentId != null) {
             if (newParentId.equals(g.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u81ea\u8eab\u8bbe\u4e3a\u7236\u8282\u70b9");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u81ea\u8eab\u8bbe\u4e3a\u7236\u8282\u70b9"); // cannot set itself as parent node
             }
             if (this.isDescendant(newParentId, g.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u5b50\u8282\u70b9\u8bbe\u4e3a\u7236\u8282\u70b9\uff08\u4f1a\u5f62\u6210\u73af\uff09");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u5b50\u8282\u70b9\u8bbe\u4e3a\u7236\u8282\u70b9\uff08\u4f1a\u5f62\u6210\u73af\uff09"); // cannot set a child node as parent (would form a cycle)
             }
         }
         g.setParentId(newParentId);
@@ -74,10 +74,10 @@ public class MentorGroupService {
     public void delete(String nanoId) {
         CoreMentorGroup g = this.requireGroup(nanoId);
         if (this.mentorGroupRepository.existsByParentId(g.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b58\u5728\u5b50\u8282\u70b9\uff0c\u8bf7\u5148\u5220\u9664\u5b50\u8282\u70b9");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b58\u5728\u5b50\u8282\u70b9\uff0c\u8bf7\u5148\u5220\u9664\u5b50\u8282\u70b9"); // has child nodes; delete them first
         }
         if (this.userRepository.existsByMentorGroupId(g.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0b\u5b58\u5728\u7528\u6237\uff0c\u8bf7\u5148\u8fc1\u79fb\u7528\u6237");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0b\u5b58\u5728\u7528\u6237\uff0c\u8bf7\u5148\u8fc1\u79fb\u7528\u6237"); // mentor group has users; migrate them first
         }
         g.setIsDeleted(Integer.valueOf(1));
         this.mentorGroupRepository.save(g);
@@ -94,11 +94,11 @@ public class MentorGroupService {
     private int computeLevel(Long parentId) {
         int level = 1;
         if (parentId != null) {
-            CoreMentorGroup p = (CoreMentorGroup)this.mentorGroupRepository.findById(parentId).orElseThrow(() -> new BizException(ResultCode.BAD_REQUEST, "\u7236\u8282\u70b9\u4e0d\u5b58\u5728"));
+            CoreMentorGroup p = (CoreMentorGroup)this.mentorGroupRepository.findById(parentId).orElseThrow(() -> new BizException(ResultCode.BAD_REQUEST, "\u7236\u8282\u70b9\u4e0d\u5b58\u5728")); // parent node not found
             int n = level = p.getLevel() == null ? 2 : p.getLevel() + 1;
         }
         if (level > 3) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4ec5\u652f\u6301 3 \u5c42\u6811\uff08\u5bfc\u5e08\u7ec4\u4e3a\u7b2c 3 \u5c42\u53f6\u5b50\uff0c\u4e0d\u80fd\u518d\u6dfb\u52a0\u4e0b\u7ea7\uff09");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4ec5\u652f\u6301 3 \u5c42\u6811\uff08\u5bfc\u5e08\u7ec4\u4e3a\u7b2c 3 \u5c42\u53f6\u5b50\uff0c\u4e0d\u80fd\u518d\u6dfb\u52a0\u4e0b\u7ea7\uff09"); // mentor-group tree supports only 3 levels (mentor group is the 3rd-level leaf; no children allowed)
         }
         return level;
     }
@@ -109,7 +109,7 @@ public class MentorGroupService {
         }
         CoreMentorGroup p = this.mentorGroupRepository.findByNanoId(parentNanoId);
         if (p == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7236\u8282\u70b9\u4e0d\u5b58\u5728: " + parentNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7236\u8282\u70b9\u4e0d\u5b58\u5728: " + parentNanoId); // parent node not found:
         }
         return p.getId();
     }
@@ -120,7 +120,7 @@ public class MentorGroupService {
         }
         CoreUser u = this.userRepository.findByNanoId(leadNanoId);
         if (u == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8d1f\u8d23\u4eba\u7528\u6237\u4e0d\u5b58\u5728: " + leadNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8d1f\u8d23\u4eba\u7528\u6237\u4e0d\u5b58\u5728: " + leadNanoId); // lead user not found:
         }
         return u.getId();
     }

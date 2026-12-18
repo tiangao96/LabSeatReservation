@@ -115,10 +115,10 @@ public class MenuService {
         Long newParentId = this.resolveParentId(req.getParentNanoId());
         if (newParentId != null) {
             if (newParentId.equals(m.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u81ea\u8eab\u8bbe\u4e3a\u7236\u83dc\u5355");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u81ea\u8eab\u8bbe\u4e3a\u7236\u83dc\u5355"); // cannot set itself as parent menu
             }
             if (this.isDescendant(newParentId, m.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u5b50\u83dc\u5355\u8bbe\u4e3a\u7236\u83dc\u5355\uff08\u4f1a\u5f62\u6210\u73af\uff09");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u5b50\u83dc\u5355\u8bbe\u4e3a\u7236\u83dc\u5355\uff08\u4f1a\u5f62\u6210\u73af\uff09"); // cannot set a child menu as parent (would form a cycle)
             }
         }
         m.setParentId(newParentId);
@@ -135,10 +135,10 @@ public class MenuService {
     public void delete(String nanoId) {
         CoreMenu m = this.requireMenu(nanoId);
         if (m.getIsSystem() != null && m.getIsSystem() == 1) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7cfb\u7edf\u83dc\u5355\u4e0d\u53ef\u5220\u9664");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7cfb\u7edf\u83dc\u5355\u4e0d\u53ef\u5220\u9664"); // system menu cannot be deleted
         }
         if (this.menuRepository.existsByParentId(m.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b58\u5728\u5b50\u83dc\u5355\uff0c\u8bf7\u5148\u5220\u9664\u5b50\u83dc\u5355");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b58\u5728\u5b50\u83dc\u5355\uff0c\u8bf7\u5148\u5220\u9664\u5b50\u83dc\u5355"); // has child menus; delete them first
         }
         this.roleMenuRepository.deleteByMenuId(m.getId());
         m.setIsDeleted(Integer.valueOf(1));
@@ -159,7 +159,7 @@ public class MenuService {
         }
         CoreMenu parent = this.menuRepository.findByNanoId(parentNanoId);
         if (parent == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7236\u83dc\u5355\u4e0d\u5b58\u5728: " + parentNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7236\u83dc\u5355\u4e0d\u5b58\u5728: " + parentNanoId); // parent menu not found:
         }
         return parent.getId();
     }

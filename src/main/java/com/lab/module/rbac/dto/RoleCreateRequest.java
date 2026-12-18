@@ -3,10 +3,10 @@ package com.lab.module.rbac.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class RoleCreateRequest {
-    @NotBlank(message="\u89d2\u8272\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u89d2\u8272\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name;
-    @NotBlank(message="\u89d2\u8272\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u89d2\u8272\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a") String code;
+    @NotBlank(message="\u89d2\u8272\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // role name must not be blank
+    private @NotBlank(message="\u89d2\u8272\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // role name must not be blank
+    @NotBlank(message="\u89d2\u8272\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a") // role code must not be blank
+    private @NotBlank(message="\u89d2\u8272\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a") String code; // role code must not be blank
     private Integer roleType;
     private Integer status;
     private Integer priority;

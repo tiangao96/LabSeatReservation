@@ -3,10 +3,10 @@ package com.lab.module.rbac.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class MenuCreateRequest {
-    @NotBlank(message="\u83dc\u5355\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u83dc\u5355\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name;
-    @NotBlank(message="\u8def\u7531\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u8def\u7531\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a") String path;
+    @NotBlank(message="\u83dc\u5355\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // menu name must not be blank
+    private @NotBlank(message="\u83dc\u5355\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // menu name must not be blank
+    @NotBlank(message="\u8def\u7531\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a") // route path must not be blank
+    private @NotBlank(message="\u8def\u7531\u8def\u5f84\u4e0d\u80fd\u4e3a\u7a7a") String path; // route path must not be blank
     private String parentNanoId;
     private Long applicationId;
     private Integer isSystem;

@@ -3,8 +3,8 @@ package com.lab.module.workstation.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class WorkstationStatusChangeRequest {
-    @NotBlank(message="\u76ee\u6807\u72b6\u6001\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u76ee\u6807\u72b6\u6001\u4e0d\u80fd\u4e3a\u7a7a") String status;
+    @NotBlank(message="\u76ee\u6807\u72b6\u6001\u4e0d\u80fd\u4e3a\u7a7a") // target status must not be blank
+    private @NotBlank(message="\u76ee\u6807\u72b6\u6001\u4e0d\u80fd\u4e3a\u7a7a") String status; // target status must not be blank
 
     public WorkstationStatusChangeRequest() {
     }

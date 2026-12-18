@@ -44,7 +44,7 @@ public class WorkstationMentorService {
         } else if (hasId) {
             Long groupId = this.mentorGroupResolver.resolveMentorGroupId(mentorGroupNanoId);
             if (groupId == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728"); // mentor group not found
             }
             ws.setOccupantMentorGroupId(groupId);
             this.workstationRepository.save(ws);
@@ -71,12 +71,12 @@ public class WorkstationMentorService {
             throw new BizException(ResultCode.RESOURCE_NOT_FOUND);
         }
         if (ws.getCurrentUserId() == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5f53\u524d\u6ca1\u6709\u5360\u7528\u5b66\u751f");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5f53\u524d\u6ca1\u6709\u5360\u7528\u5b66\u751f"); // this workstation currently has no occupying student
         }
         if (name == null || name.trim().isEmpty()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b66\u751f\u59d3\u540d\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b66\u751f\u59d3\u540d\u4e0d\u80fd\u4e3a\u7a7a"); // student name must not be blank
         }
-        CoreUser user = this.coreUserRepository.findById(ws.getCurrentUserId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5360\u7528\u5b66\u751f\u4e0d\u5b58\u5728"));
+        CoreUser user = this.coreUserRepository.findById(ws.getCurrentUserId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5360\u7528\u5b66\u751f\u4e0d\u5b58\u5728")); // occupying student not found
         user.setName(name.trim());
         this.coreUserRepository.save(user);
     }

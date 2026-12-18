@@ -78,7 +78,7 @@ public class EquipmentService {
     private Lab requireLab(String nanoId) {
         Lab lab = this.labRepository.findByNanoId(nanoId);
         if (lab == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728");
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728"); // lab not found
         }
         return lab;
     }

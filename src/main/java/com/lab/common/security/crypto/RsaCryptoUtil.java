@@ -30,7 +30,7 @@ public class RsaCryptoUtil {
             return;
         }
         if (this.props.getPrivateKey() == null || this.props.getPrivateKey().isBlank()) {
-            throw new IllegalStateException("app.crypto.rsa.enabled=true \u4f46 private-key \u672a\u914d\u7f6e\uff1b\u5efa\u8bae\u901a\u8fc7\u73af\u5883\u53d8\u91cf RSA_PRIVATE_KEY \u6ce8\u5165");
+            throw new IllegalStateException("app.crypto.rsa.enabled=true \u4f46 private-key \u672a\u914d\u7f6e\uff1b\u5efa\u8bae\u901a\u8fc7\u73af\u5883\u53d8\u91cf RSA_PRIVATE_KEY \u6ce8\u5165"); // app.crypto.rsa.enabled=true but private-key not configured; inject via env var RSA_PRIVATE_KEY
         }
         try {
             byte[] privDer = Base64.getDecoder().decode(RsaCryptoUtil.stripPem((String)this.props.getPrivateKey()));
@@ -41,16 +41,16 @@ public class RsaCryptoUtil {
             }
         }
         catch (IllegalArgumentException e) {
-            throw new IllegalStateException("RSA \u5bc6\u94a5 base64 \u89e3\u7801\u5931\u8d25: " + e.getMessage(), e);
+            throw new IllegalStateException("RSA \u5bc6\u94a5 base64 \u89e3\u7801\u5931\u8d25: " + e.getMessage(), e); // RSA key base64 decode failed:
         }
         catch (Exception e) {
-            throw new IllegalStateException("RSA \u5bc6\u94a5\u52a0\u8f7d\u5931\u8d25: " + e.getMessage(), e);
+            throw new IllegalStateException("RSA \u5bc6\u94a5\u52a0\u8f7d\u5931\u8d25: " + e.getMessage(), e); // RSA key load failed:
         }
     }
 
     public String decrypt(String base64Cipher) {
         if (this.privateKey == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u767b\u5f55\u5bc6\u7801\u52a0\u5bc6\u672a\u542f\u7528");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u767b\u5f55\u5bc6\u7801\u52a0\u5bc6\u672a\u542f\u7528"); // login-password encryption not enabled
         }
         try {
             Cipher c = Cipher.getInstance("RSA/ECB/PKCS1Padding");
@@ -59,13 +59,13 @@ public class RsaCryptoUtil {
             return new String(plain, StandardCharsets.UTF_8);
         }
         catch (Exception e) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5bc6\u7801\u5bc6\u6587\u65e0\u6548\u6216\u5df2\u635f\u574f");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5bc6\u7801\u5bc6\u6587\u65e0\u6548\u6216\u5df2\u635f\u574f"); // password ciphertext invalid or corrupted
         }
     }
 
     public String encrypt(String plain) {
         if (this.publicKey == null) {
-            throw new IllegalStateException("public-key \u672a\u914d\u7f6e\uff0c\u65e0\u6cd5\u52a0\u5bc6");
+            throw new IllegalStateException("public-key \u672a\u914d\u7f6e\uff0c\u65e0\u6cd5\u52a0\u5bc6"); // public-key not configured, cannot encrypt
         }
         try {
             Cipher c = Cipher.getInstance("RSA/ECB/PKCS1Padding");
@@ -74,7 +74,7 @@ public class RsaCryptoUtil {
             return Base64.getEncoder().encodeToString(cipher);
         }
         catch (Exception e) {
-            throw new IllegalStateException("RSA \u52a0\u5bc6\u5931\u8d25: " + e.getMessage(), e);
+            throw new IllegalStateException("RSA \u52a0\u5bc6\u5931\u8d25: " + e.getMessage(), e); // RSA encryption failed:
         }
     }
 

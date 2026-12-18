@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u89d2\u8272")
+@Tag(name="\u89d2\u8272") // Role
 @RestController
 @RequestMapping(value={"/api/roles"})
 public class RoleController {
@@ -41,14 +41,14 @@ public class RoleController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('system:role:create')")
-    @AuditLog(module="role", action="create", description="\u65b0\u589e\u89d2\u8272")
+    @AuditLog(module="role", action="create", description="\u65b0\u589e\u89d2\u8272") // create role
     public Result<String> create(@RequestBody @Valid RoleCreateRequest req) {
         return Result.ok(this.roleService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:role:update')")
-    @AuditLog(module="role", action="update", description="\u4fee\u6539\u89d2\u8272")
+    @AuditLog(module="role", action="update", description="\u4fee\u6539\u89d2\u8272") // update role
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid RoleCreateRequest req) {
         this.roleService.update(nanoId, req);
         return Result.ok();
@@ -56,7 +56,7 @@ public class RoleController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:role:update')")
-    @AuditLog(module="role", action="delete", description="\u5220\u9664\u89d2\u8272")
+    @AuditLog(module="role", action="delete", description="\u5220\u9664\u89d2\u8272") // delete role
     public Result<Void> delete(@PathVariable String nanoId) {
         this.roleService.delete(nanoId);
         return Result.ok();
@@ -70,7 +70,7 @@ public class RoleController {
 
     @PutMapping(value={"/{nanoId}/permissions"})
     @PreAuthorize(value="@perm.has('system:role:assign')")
-    @AuditLog(module="role", action="assign", description="\u5206\u914d\u89d2\u8272\u6743\u9650")
+    @AuditLog(module="role", action="assign", description="\u5206\u914d\u89d2\u8272\u6743\u9650") // assign role permissions
     public Result<Void> assignPermissions(@PathVariable String nanoId, @RequestBody @Valid AssignPermissionsRequest req) {
         this.roleService.assignPermissions(nanoId, req.getPermissionNanoIds());
         return Result.ok();
@@ -84,7 +84,7 @@ public class RoleController {
 
     @PutMapping(value={"/{nanoId}/menus"})
     @PreAuthorize(value="@perm.has('system:role:assign')")
-    @AuditLog(module="role", action="assign", description="\u5206\u914d\u89d2\u8272\u83dc\u5355")
+    @AuditLog(module="role", action="assign", description="\u5206\u914d\u89d2\u8272\u83dc\u5355") // assign role menus
     public Result<Void> assignMenus(@PathVariable String nanoId, @RequestBody @Valid AssignMenusRequest req) {
         this.roleService.assignMenus(nanoId, req.getMenuNanoIds());
         return Result.ok();

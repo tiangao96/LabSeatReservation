@@ -4,10 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
 public class UserCreateRequest {
-    @NotBlank(message="\u7528\u6237\u540d\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u7528\u6237\u540d\u4e0d\u80fd\u4e3a\u7a7a") String username;
-    @NotBlank(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a") String password;
+    @NotBlank(message="\u7528\u6237\u540d\u4e0d\u80fd\u4e3a\u7a7a") // username must not be blank
+    private @NotBlank(message="\u7528\u6237\u540d\u4e0d\u80fd\u4e3a\u7a7a") String username; // username must not be blank
+    @NotBlank(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a") // password must not be blank
+    private @NotBlank(message="\u5bc6\u7801\u4e0d\u80fd\u4e3a\u7a7a") String password; // password must not be blank
     private String name;
     private String email;
     private String mobile;

@@ -44,7 +44,7 @@ public class LabService {
     @Transactional
     public String create(LabCreateRequest req) {
         if (req.getCode() != null && !req.getCode().isBlank() && this.labRepository.findByCode(req.getCode()) != null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u7f16\u7801\u5df2\u5b58\u5728");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u7f16\u7801\u5df2\u5b58\u5728"); // lab code already exists
         }
         Lab lab = new Lab();
         this.applyToEntity(lab, req);
@@ -57,7 +57,7 @@ public class LabService {
         Lab other;
         Lab lab = this.requireLab(nanoId);
         if (req.getCode() != null && !req.getCode().isBlank() && (other = this.labRepository.findByCode(req.getCode())) != null && !other.getId().equals(lab.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u7f16\u7801\u5df2\u5b58\u5728");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u7f16\u7801\u5df2\u5b58\u5728"); // lab code already exists
         }
         this.applyToEntity(lab, req);
         this.labRepository.save(lab);
@@ -67,10 +67,10 @@ public class LabService {
     public void delete(String nanoId) {
         Lab lab = this.requireLab(nanoId);
         if (this.workstationRepository.existsByLabId(lab.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0b\u5b58\u5728\u5de5\u4f4d\uff0c\u8bf7\u5148\u5220\u9664");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0b\u5b58\u5728\u5de5\u4f4d\uff0c\u8bf7\u5148\u5220\u9664"); // lab has workstations; delete them first
         }
         if (this.equipmentRepository.existsByLabId(lab.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0b\u5b58\u5728\u8bbe\u5907\uff0c\u8bf7\u5148\u5220\u9664");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0b\u5b58\u5728\u8bbe\u5907\uff0c\u8bf7\u5148\u5220\u9664"); // lab has equipment; delete it first
         }
         lab.setIsDeleted(Integer.valueOf(1));
         this.labRepository.save(lab);
@@ -83,7 +83,7 @@ public class LabService {
         Map<String, Workstation> byNano = wss.stream().collect(Collectors.toMap(BaseEntity::getNanoId, Function.identity(), (a, b) -> a));
         for (WorkstationLayoutItem item : req.getItems()) {
             if (byNano.containsKey(item.getWorkstationNanoId())) continue;
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u4e0d\u5c5e\u4e8e\u8be5\u5b9e\u9a8c\u5ba4: " + item.getWorkstationNanoId());
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u4e0d\u5c5e\u4e8e\u8be5\u5b9e\u9a8c\u5ba4: " + item.getWorkstationNanoId()); // workstation does not belong to this lab:
         }
         Map<String, WorkstationLayoutItem> itemMap = req.getItems().stream().collect(Collectors.toMap(WorkstationLayoutItem::getWorkstationNanoId, Function.identity(), (a, b) -> a));
         for (Workstation ws : wss) {
@@ -130,7 +130,7 @@ public class LabService {
         }
         Long deptId = this.deptResolver.resolveDeptId(deptNanoId);
         if (deptId == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0d\u5b58\u5728: " + deptNanoId); // department not found:
         }
         return deptId;
     }

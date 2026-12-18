@@ -80,11 +80,11 @@ public class PermissionService {
 
     private Long resolveMenuId(String menuNanoId) {
         if (menuNanoId == null || menuNanoId.isBlank()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5173\u8054\u83dc\u5355\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5173\u8054\u83dc\u5355\u4e0d\u80fd\u4e3a\u7a7a"); // linked menu must not be blank
         }
         CoreMenu m = this.menuRepository.findByNanoId(menuNanoId);
         if (m == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u83dc\u5355\u4e0d\u5b58\u5728: " + menuNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u83dc\u5355\u4e0d\u5b58\u5728: " + menuNanoId); // menu not found:
         }
         return m.getId();
     }
@@ -92,7 +92,7 @@ public class PermissionService {
     private void checkUnique(Long menuId, String code, Long excludeId) {
         CorePermission exist = this.permissionRepository.findByMenuIdAndCode(menuId, code);
         if (exist != null && !exist.getId().equals(excludeId)) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6743\u9650\u7f16\u7801\u5728\u8be5\u83dc\u5355\u4e0b\u5df2\u5b58\u5728: " + code);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6743\u9650\u7f16\u7801\u5728\u8be5\u83dc\u5355\u4e0b\u5df2\u5b58\u5728: " + code); // permission code already exists under this menu:
         }
     }
 

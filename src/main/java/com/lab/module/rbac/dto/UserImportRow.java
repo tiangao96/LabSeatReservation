@@ -3,21 +3,21 @@ package com.lab.module.rbac.dto;
 import cn.idev.excel.annotation.ExcelProperty;
 
 public class UserImportRow {
-    @ExcelProperty(value={"\u7528\u6237\u540d"}, index=0)
+    @ExcelProperty(value={"\u7528\u6237\u540d"}, index=0) // username
     private String username;
-    @ExcelProperty(value={"\u5bc6\u7801"}, index=1)
+    @ExcelProperty(value={"\u5bc6\u7801"}, index=1) // password
     private String password;
-    @ExcelProperty(value={"\u59d3\u540d"}, index=2)
+    @ExcelProperty(value={"\u59d3\u540d"}, index=2) // full name
     private String name;
-    @ExcelProperty(value={"\u90ae\u7bb1"}, index=3)
+    @ExcelProperty(value={"\u90ae\u7bb1"}, index=3) // email
     private String email;
-    @ExcelProperty(value={"\u624b\u673a\u53f7"}, index=4)
+    @ExcelProperty(value={"\u624b\u673a\u53f7"}, index=4) // phone number
     private String mobile;
-    @ExcelProperty(value={"\u90e8\u95e8\u540d\u79f0"}, index=5)
+    @ExcelProperty(value={"\u90e8\u95e8\u540d\u79f0"}, index=5) // department name
     private String deptName;
-    @ExcelProperty(value={"\u5bfc\u5e08\u7ec4\u540d\u79f0"}, index=6)
+    @ExcelProperty(value={"\u5bfc\u5e08\u7ec4\u540d\u79f0"}, index=6) // mentor group name
     private String mentorGroupName;
-    @ExcelProperty(value={"\u89d2\u8272\u7f16\u7801"}, index=7)
+    @ExcelProperty(value={"\u89d2\u8272\u7f16\u7801"}, index=7) // role code
     private String roleCodes;
 
     public UserImportRow() {

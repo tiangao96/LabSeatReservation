@@ -70,18 +70,18 @@ public class WorkstationRentalRequestService {
         if (mgNanoId != null && !mgNanoId.isBlank()) {
             mentorGroupId = this.mentorGroupResolver.resolveMentorGroupId(mgNanoId);
             if (mentorGroupId == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mgNanoId);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mgNanoId); // applying mentor group not found:
             }
         }
         RentalCalculator.parseMonth((String)req.getStartMonth());
         RentalCalculator.parseMonth((String)req.getEndMonth());
         if (req.getStartMonth().compareTo(req.getEndMonth()) > 0) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u8d77\u59cb\u6708");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u8d77\u59cb\u6708"); // end month must not be before start month
         }
         List<Workstation> workstations = this.validateWorkstations(req.getWorkstationNanoIds(), lab.getId(), req.getStartMonth());
         List<Long> wsIds = workstations.stream().map(BaseEntity::getId).toList();
         if (this.itemRepository.countApprovedConflicts(wsIds, req.getStartMonth(), req.getEndMonth()) > 0L) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6240\u9009\u5de5\u4f4d\u5728\u6307\u5b9a\u6708\u4efd\u5185\u5df2\u6709\u5ba1\u6279\u901a\u8fc7\u7684\u5de5\u4f4d\u7533\u8bf7\uff0c\u5b58\u5728\u51b2\u7a81");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6240\u9009\u5de5\u4f4d\u5728\u6307\u5b9a\u6708\u4efd\u5185\u5df2\u6709\u5ba1\u6279\u901a\u8fc7\u7684\u5de5\u4f4d\u7533\u8bf7\uff0c\u5b58\u5728\u51b2\u7a81"); // selected workstation already has an approved application in the given month (conflict)
         }
         int monthCount = RentalCalculator.calcMonthCount((String)req.getStartMonth(), (String)req.getEndMonth(), (int)workstations.size());
         WorkstationRentalRequest r = new WorkstationRentalRequest();
@@ -121,12 +121,12 @@ public class WorkstationRentalRequestService {
     public void approve(String requestNanoId) {
         WorkstationRentalRequest r = this.requireRequest(requestNanoId);
         if (!r.getStatus().isPending()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u4e0d\u5728\u5f85\u5ba1\u6279\u72b6\u6001: " + String.valueOf(r.getStatus()));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u4e0d\u5728\u5f85\u5ba1\u6279\u72b6\u6001: " + String.valueOf(r.getStatus())); // request is not in pending-approval state:
         }
         List<WorkstationRentalRequestItem> items = this.itemRepository.findByRentalRequestId(r.getId());
         List<Long> wsIds = items.stream().map(WorkstationRentalRequestItem::getWorkstationId).toList();
         if (this.itemRepository.countApprovedConflictsExcluding(r.getId(), wsIds, r.getStartMonth(), r.getEndMonth()) > 0L) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6240\u9009\u5de5\u4f4d\u5728\u6307\u5b9a\u6708\u4efd\u5185\u5df2\u6709\u5176\u4ed6\u5ba1\u6279\u901a\u8fc7\u7684\u6708\u79df\u7533\u8bf7\uff0c\u5b58\u5728\u51b2\u7a81");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6240\u9009\u5de5\u4f4d\u5728\u6307\u5b9a\u6708\u4efd\u5185\u5df2\u6709\u5176\u4ed6\u5ba1\u6279\u901a\u8fc7\u7684\u6708\u79df\u7533\u8bf7\uff0c\u5b58\u5728\u51b2\u7a81"); // selected workstation already has another approved monthly-rental application in the given month (conflict)
         }
         // Uniqueness guard: write the (workstation_id, month) claim into the claim table first; the primary key provides atomicity.
         // On concurrent approval the later transaction hits the primary key -> DuplicateKeyException -> BizException -> the whole request rolls back and stays PENDING.
@@ -142,10 +142,10 @@ public class WorkstationRentalRequestService {
         WorkstationRentalRequestService.StudentInfo studentInfo = WorkstationRentalRequestService.parseStudentInfo(r.getReason());
         if (studentInfo != null) {
             for (WorkstationRentalRequestItem item : items) {
-                Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728"));
+                Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728")); // workstation not found
                 boolean occByStudent = ws.getCurrentUserId() != null || (ws.getManualOccupantName() != null && !ws.getManualOccupantName().isBlank());
                 if (ws.getStatus() != WorkstationStatus.IDLE && !(ws.getStatus() == WorkstationStatus.PRE_RESERVED && !occByStudent)) {
-                    throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u4e0d\u53ef\u5360\u7528: " + ws.getCode());
+                    throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u4e0d\u53ef\u5360\u7528: " + ws.getCode()); // workstation currently not occupiable:
                 }
                 ws.setStatus(WorkstationStatus.OCCUPIED);
                 ws.setOccupantMentorGroupId(r.getRequesterMentorGroupId());
@@ -157,7 +157,7 @@ public class WorkstationRentalRequestService {
             }
         } else {
             for (WorkstationRentalRequestItem item : items) {
-                Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728"));
+                Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728")); // workstation not found
                 this.workstationService.doReserve(ws, r.getId(), r.getRequesterMentorGroupId());
             }
         }
@@ -167,7 +167,7 @@ public class WorkstationRentalRequestService {
     public void reject(String requestNanoId, RentalRejectRequest req) {
         WorkstationRentalRequest r = this.requireRequest(requestNanoId);
         if (!r.getStatus().isPending()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u4e0d\u5728\u5f85\u5ba1\u6279\u72b6\u6001: " + String.valueOf(r.getStatus()));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u4e0d\u5728\u5f85\u5ba1\u6279\u72b6\u6001: " + String.valueOf(r.getStatus())); // request is not in pending-approval state:
         }
         r.setStatus(RentalRequestStatus.REJECTED);
         r.setApproverUserId(SecurityContextUtil.currentUserId());
@@ -180,7 +180,7 @@ public class WorkstationRentalRequestService {
     public void cancel(String requestNanoId) {
         WorkstationRentalRequest r = this.requireRequest(requestNanoId);
         if (r.getStatus() != RentalRequestStatus.PENDING && r.getStatus() != RentalRequestStatus.APPROVED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u4e0d\u53ef\u53d6\u6d88: " + String.valueOf(r.getStatus()));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7533\u8bf7\u4e0d\u53ef\u53d6\u6d88: " + String.valueOf(r.getStatus())); // request cannot be cancelled:
         }
         if (r.getStatus() == RentalRequestStatus.PENDING) {
             boolean isSameGroup;
@@ -189,11 +189,11 @@ public class WorkstationRentalRequestService {
             boolean isSubmitter = userId != null && userId.equals(r.getSysCreatorId());
             boolean bl = isSameGroup = mentorGroupId != null && mentorGroupId.equals(r.getRequesterMentorGroupId());
             if (!isSubmitter && !isSameGroup) {
-                throw new BizException(ResultCode.NO_PERMISSION, "\u4ec5\u63d0\u4ea4\u4eba\u6216\u540c\u5bfc\u5e08\u7ec4\u6210\u5458\u53ef\u53d6\u6d88");
+                throw new BizException(ResultCode.NO_PERMISSION, "\u4ec5\u63d0\u4ea4\u4eba\u6216\u540c\u5bfc\u5e08\u7ec4\u6210\u5458\u53ef\u53d6\u6d88"); // only the submitter or a same-mentor-group member can cancel
             }
         } else {
             if (!this.permissionService.has("workstation:rent:approve")) {
-                throw new BizException(ResultCode.NO_PERMISSION, "\u5df2\u901a\u8fc7\u7684\u7533\u8bf7\u4ec5\u7ba1\u7406\u5458\u53ef\u53d6\u6d88");
+                throw new BizException(ResultCode.NO_PERMISSION, "\u5df2\u901a\u8fc7\u7684\u7533\u8bf7\u4ec5\u7ba1\u7406\u5458\u53ef\u53d6\u6d88"); // approved requests can only be cancelled by an admin
             }
             List<WorkstationRentalRequestItem> items = this.itemRepository.findByRentalRequestId(r.getId());
             // An approved request is cancelled: release the seat-month claims so that workstation-month becomes rentable again
@@ -201,7 +201,7 @@ public class WorkstationRentalRequestService {
             WorkstationRentalRequestService.StudentInfo studentInfo = WorkstationRentalRequestService.parseStudentInfo(r.getReason());
             if (studentInfo != null) {
                 for (WorkstationRentalRequestItem item : items) {
-                    Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728"));
+                    Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728")); // workstation not found
                     WorkstationOccupancyHistoryService.OpenRentalInfo open = this.historyService.openRentalInfo(ws.getId());
                     if (open != null && r.getId().equals(open.rentalId())) {
                         this.historyService.closeCurrentAt(ws.getId(), LocalDateTime.now());
@@ -213,7 +213,7 @@ public class WorkstationRentalRequestService {
                 }
             } else {
                 for (WorkstationRentalRequestItem item : items) {
-                    Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728"));
+                    Workstation ws = this.workstationRepository.findById(item.getWorkstationId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728")); // workstation not found
                     this.workstationService.cancelReserve(ws, r.getId());
                 }
             }
@@ -228,13 +228,13 @@ public class WorkstationRentalRequestService {
         if (mine) {
             mentorGroupId = SecurityContextUtil.currentMentorGroupId();
         } else if (mentorGroupNanoId != null && !mentorGroupNanoId.isBlank() && (mentorGroupId = this.mentorGroupResolver.resolveMentorGroupId(mentorGroupNanoId)) == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId); // mentor group not found:
         }
         Long labId = null;
         if (labNanoId != null && !labNanoId.isBlank()) {
             Lab lab = this.labRepository.findByNanoId(labNanoId);
             if (lab == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728: " + labNanoId);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728: " + labNanoId); // lab not found:
             }
             labId = lab.getId();
         }
@@ -249,12 +249,12 @@ public class WorkstationRentalRequestService {
     public MentorGroupStudentUsageVo mentorGroupStudentUsage(String mentorGroupNanoId, String startMonth, String endMonth) {
         Long mentorGroupId = this.mentorGroupResolver.resolveMentorGroupId(mentorGroupNanoId);
         if (mentorGroupId == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728: " + mentorGroupNanoId); // mentor group not found:
         }
         RentalCalculator.parseMonth((String)startMonth);
         RentalCalculator.parseMonth((String)endMonth);
         if (startMonth.compareTo(endMonth) > 0) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u8d77\u59cb\u6708");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u8d77\u59cb\u6708"); // end month must not be before start month
         }
         LocalDateTime winStart = YearMonth.parse(startMonth).atDay(1).atStartOfDay();
         LocalDateTime winEnd = YearMonth.parse(endMonth).atEndOfMonth().atTime(23, 59, 59);
@@ -361,47 +361,47 @@ public class WorkstationRentalRequestService {
             if (!s.name().equalsIgnoreCase(raw)) continue;
             return s;
         }
-        throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u6cd5\u7533\u8bf7\u72b6\u6001: " + raw);
+        throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u6cd5\u7533\u8bf7\u72b6\u6001: " + raw); // invalid request status:
     }
 
     private WorkstationRentalRequest requireRequest(String nanoId) {
         WorkstationRentalRequest r = this.requestRepository.findByNanoId(nanoId);
         if (r == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u6708\u79df\u7533\u8bf7\u4e0d\u5b58\u5728");
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u6708\u79df\u7533\u8bf7\u4e0d\u5b58\u5728"); // monthly-rental request not found
         }
         return r;
     }
 
     private Lab requireLab(String nanoId) {
         if (nanoId == null || nanoId.isBlank()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a"); // lab must not be blank
         }
         Lab lab = this.labRepository.findByNanoId(nanoId);
         if (lab == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728: " + nanoId);
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728: " + nanoId); // lab not found:
         }
         return lab;
     }
 
     private List<Workstation> validateWorkstations(List<String> workstationNanoIds, Long labId, String startMonth) {
         if (workstationNanoIds == null || workstationNanoIds.isEmpty()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u81f3\u5c11\u9009\u62e9\u4e00\u4e2a\u5de5\u4f4d");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u81f3\u5c11\u9009\u62e9\u4e00\u4e2a\u5de5\u4f4d"); // select at least one workstation
         }
         HashSet<String> seen = new HashSet<String>();
         ArrayList<Workstation> result = new ArrayList<Workstation>();
         for (String nanoId : workstationNanoIds) {
             if (!seen.add(nanoId)) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u91cd\u590d: " + nanoId);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u91cd\u590d: " + nanoId); // duplicate workstation:
             }
             Workstation ws = this.workstationRepository.findByNanoId(nanoId);
             if (ws == null) {
-                throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + nanoId);
+                throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + nanoId); // workstation not found:
             }
             if (!labId.equals(ws.getLabId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u4e0d\u5c5e\u4e8e\u8be5\u5b9e\u9a8c\u5ba4: " + nanoId);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u4e0d\u5c5e\u4e8e\u8be5\u5b9e\u9a8c\u5ba4: " + nanoId); // workstation does not belong to this lab:
             }
             if (ws.getType() != WorkstationType.SEAT) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u5de5\u4f4d\u7c7b\u578b\u4e0d\u53ef\u6708\u79df: " + String.valueOf(ws.getType()));
+                throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u5de5\u4f4d\u7c7b\u578b\u4e0d\u53ef\u6708\u79df: " + String.valueOf(ws.getType())); // non-workstation type cannot be monthly-rented:
             }
             String reason = WorkstationService.unrentableReason((Workstation)ws, (boolean)false, (String)startMonth);
             if (reason != null) {
@@ -463,21 +463,21 @@ public class WorkstationRentalRequestService {
         // Submission is allowed with an empty mentor group as well (an administrator confirms manually in the back office)
         Workstation ws = this.workstationRepository.findByNanoId(workstationNanoId);
         if (ws == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + workstationNanoId);
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + workstationNanoId); // workstation not found:
         }
         boolean hasOccupant = ws.getCurrentUserId() != null || (ws.getManualOccupantName() != null && !ws.getManualOccupantName().isBlank());
         boolean canApply = ws.getStatus() == WorkstationStatus.IDLE || (ws.getStatus() == WorkstationStatus.PRE_RESERVED && !hasOccupant);
         if (!canApply) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5f53\u524d\u4e0d\u53ef\u7533\u8bf7(\u5df2\u88ab\u4f7f\u7528\u6216\u4e0d\u53ef\u7528): " + ws.getCode());
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5f53\u524d\u4e0d\u53ef\u7533\u8bf7(\u5df2\u88ab\u4f7f\u7528\u6216\u4e0d\u53ef\u7528): " + ws.getCode()); // this workstation cannot be applied now (in use or unavailable):
         }
         if (ws.getStatus() == WorkstationStatus.PRE_RESERVED && !hasOccupant && this.itemRepository.countApprovedByWorkstationAndMonth(ws.getId(), YearMonth.now().toString()) > 0L) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5df2\u88ab\u8bfe\u9898\u7ec4\u6b63\u5f0f\u5206\u914d, \u4e0d\u53ef\u7533\u8bf7: " + ws.getCode());
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5df2\u88ab\u8bfe\u9898\u7ec4\u6b63\u5f0f\u5206\u914d, \u4e0d\u53ef\u7533\u8bf7: " + ws.getCode()); // this workstation is formally assigned to a research group; cannot apply:
         }
         List<WorkstationRentalRequestItem> exists = this.itemRepository.findByWorkstationIdIn(java.util.List.of(ws.getId()));
         for (WorkstationRentalRequestItem it : exists) {
             WorkstationRentalRequest rr = it.getRentalRequestId() == null ? null : this.requestRepository.findById(it.getRentalRequestId()).orElse(null);
             if (rr != null && rr.getStatus() != null && (rr.getStatus().isPending() || rr.getStatus() == RentalRequestStatus.APPROVED)) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5df2\u6709\u5f85\u5ba1\u6279\u6216\u5df2\u901a\u8fc7\u7684\u7533\u8bf7: " + ws.getCode());
+                throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5de5\u4f4d\u5df2\u6709\u5f85\u5ba1\u6279\u6216\u5df2\u901a\u8fc7\u7684\u7533\u8bf7: " + ws.getCode()); // this workstation already has a pending or approved request:
             }
         }
         RentalRequestCreateRequest r = new RentalRequestCreateRequest();
@@ -489,11 +489,11 @@ public class WorkstationRentalRequestService {
             effEnd = WorkstationRentalRequestService.defaultStudentEndMonth();
         }
         if (!effEnd.matches("\\d{4}-\\d{2}")) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4efd\u683c\u5f0f\u5e94\u4e3a YYYY-MM");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4efd\u683c\u5f0f\u5e94\u4e3a YYYY-MM"); // end-month format must be YYYY-MM
         }
         YearMonth em = YearMonth.parse(effEnd);
         if (em.isBefore(YearMonth.now())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4efd\u4e0d\u80fd\u65e9\u4e8e\u5f53\u524d\u6708\u4efd");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4efd\u4e0d\u80fd\u65e9\u4e8e\u5f53\u524d\u6708\u4efd"); // end month must not be before the current month
         }
         r.setEndMonth(effEnd);
         r.setMentorGroupNanoId(this.mentorGroupResolver.resolveNanoId(mentorGroupId));
@@ -502,15 +502,15 @@ public class WorkstationRentalRequestService {
     }
 
     private static String buildStudentReason(String studentName, String studentNo, String gradeName, String mentorName) {
-        return "\u3010\u5b66\u751f\u7533\u8bf7\u3011\u59d3\u540d:" + studentName + ";\u5b66\u53f7:" + studentNo + ";\u5e74\u7ea7:" + gradeName + ";\u5bfc\u5e08:" + mentorName;
+        return "\u3010\u5b66\u751f\u7533\u8bf7\u3011\u59d3\u540d:" + studentName + ";\u5b66\u53f7:" + studentNo + ";\u5e74\u7ea7:" + gradeName + ";\u5bfc\u5e08:" + mentorName; // [Student Application] name: | ;student no: | ;grade: | ;mentor:
     }
 
     public static StudentInfo parseStudentInfo(String reason) {
-        if (reason == null || !reason.startsWith("\u3010\u5b66\u751f\u7533\u8bf7\u3011")) {
+        if (reason == null || !reason.startsWith("\u3010\u5b66\u751f\u7533\u8bf7\u3011")) { // [Student Application]
             return null;
         }
         StudentInfo info = new StudentInfo();
-        String body = reason.substring("\u3010\u5b66\u751f\u7533\u8bf7\u3011".length());
+        String body = reason.substring("\u3010\u5b66\u751f\u7533\u8bf7\u3011".length()); // [Student Application]
         String[] parts = body.split(";");
         for (String p : parts) {
             int i = p.indexOf(58);
@@ -519,13 +519,13 @@ public class WorkstationRentalRequestService {
             }
             String k = p.substring(0, i).trim();
             String v = p.substring(i + 1).trim();
-            if ("\u59d3\u540d".equals(k)) {
+            if ("\u59d3\u540d".equals(k)) { // full name
                 info.name = v;
-            } else if ("\u5b66\u53f7".equals(k)) {
+            } else if ("\u5b66\u53f7".equals(k)) { // student no
                 info.no = v;
-            } else if ("\u5e74\u7ea7".equals(k)) {
+            } else if ("\u5e74\u7ea7".equals(k)) { // grade
                 info.grade = v;
-            } else if ("\u5bfc\u5e08".equals(k)) {
+            } else if ("\u5bfc\u5e08".equals(k)) { // mentor
                 info.mentor = v;
             }
         }

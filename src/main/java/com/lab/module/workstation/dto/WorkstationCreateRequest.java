@@ -5,10 +5,10 @@ import com.lab.module.workstation.entity.WorkstationType;
 import jakarta.validation.constraints.NotBlank;
 
 public class WorkstationCreateRequest {
-    @NotBlank(message="\u5de5\u4f4d\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u5de5\u4f4d\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a") String code;
-    @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a") String labNanoId;
+    @NotBlank(message="\u5de5\u4f4d\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a") // workstation code must not be blank
+    private @NotBlank(message="\u5de5\u4f4d\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a") String code; // workstation code must not be blank
+    @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a") // the owning lab must not be blank
+    private @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a") String labNanoId; // the owning lab must not be blank
     private WorkstationType type;
     private String description;
     private Integer posX;

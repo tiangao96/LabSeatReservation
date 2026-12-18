@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u6743\u9650")
+@Tag(name="\u6743\u9650") // Permission
 @RestController
 @RequestMapping(value={"/api/permissions"})
 public class PermissionController {
@@ -38,14 +38,14 @@ public class PermissionController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('system:permission:create')")
-    @AuditLog(module="permission", action="create", description="\u65b0\u589e\u6743\u9650")
+    @AuditLog(module="permission", action="create", description="\u65b0\u589e\u6743\u9650") // create permission
     public Result<String> create(@RequestBody @Valid PermissionCreateRequest req) {
         return Result.ok(this.permissionService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:permission:update')")
-    @AuditLog(module="permission", action="update", description="\u4fee\u6539\u6743\u9650")
+    @AuditLog(module="permission", action="update", description="\u4fee\u6539\u6743\u9650") // update permission
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid PermissionCreateRequest req) {
         this.permissionService.update(nanoId, req);
         return Result.ok();
@@ -53,7 +53,7 @@ public class PermissionController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:permission:delete')")
-    @AuditLog(module="permission", action="delete", description="\u5220\u9664\u6743\u9650")
+    @AuditLog(module="permission", action="delete", description="\u5220\u9664\u6743\u9650") // delete permission
     public Result<Void> delete(@PathVariable String nanoId) {
         this.permissionService.delete(nanoId);
         return Result.ok();

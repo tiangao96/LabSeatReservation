@@ -53,10 +53,10 @@ public class DeptService {
         Long newParentId = this.resolveParentId(req.getParentNanoId());
         if (newParentId != null) {
             if (newParentId.equals(d.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u81ea\u8eab\u8bbe\u4e3a\u7236\u90e8\u95e8");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u81ea\u8eab\u8bbe\u4e3a\u7236\u90e8\u95e8"); // cannot set itself as parent department
             }
             if (this.isDescendant(newParentId, d.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u5b50\u90e8\u95e8\u8bbe\u4e3a\u7236\u90e8\u95e8\uff08\u4f1a\u5f62\u6210\u73af\uff09");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u4e0d\u80fd\u5c06\u5b50\u90e8\u95e8\u8bbe\u4e3a\u7236\u90e8\u95e8\uff08\u4f1a\u5f62\u6210\u73af\uff09"); // cannot set a child department as parent (would form a cycle)
             }
         }
         d.setParentId(newParentId);
@@ -70,10 +70,10 @@ public class DeptService {
     public void delete(String nanoId) {
         CoreDept d = this.requireDept(nanoId);
         if (this.deptRepository.existsByParentId(d.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b58\u5728\u5b50\u90e8\u95e8\uff0c\u8bf7\u5148\u5220\u9664\u5b50\u90e8\u95e8");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b58\u5728\u5b50\u90e8\u95e8\uff0c\u8bf7\u5148\u5220\u9664\u5b50\u90e8\u95e8"); // has child departments; delete them first
         }
         if (this.userRepository.existsByDeptId(d.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0b\u5b58\u5728\u7528\u6237\uff0c\u8bf7\u5148\u8fc1\u79fb\u7528\u6237");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u90e8\u95e8\u4e0b\u5b58\u5728\u7528\u6237\uff0c\u8bf7\u5148\u8fc1\u79fb\u7528\u6237"); // department has users; migrate them first
         }
         d.setIsDeleted(Integer.valueOf(1));
         this.deptRepository.save(d);
@@ -93,7 +93,7 @@ public class DeptService {
         }
         CoreDept p = this.deptRepository.findByNanoId(parentNanoId);
         if (p == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7236\u90e8\u95e8\u4e0d\u5b58\u5728: " + parentNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7236\u90e8\u95e8\u4e0d\u5b58\u5728: " + parentNanoId); // parent department not found:
         }
         return p.getId();
     }
@@ -104,7 +104,7 @@ public class DeptService {
         }
         CoreUser u = this.userRepository.findByNanoId(leadNanoId);
         if (u == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8d1f\u8d23\u4eba\u7528\u6237\u4e0d\u5b58\u5728: " + leadNanoId);
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8d1f\u8d23\u4eba\u7528\u6237\u4e0d\u5b58\u5728: " + leadNanoId); // lead user not found:
         }
         return u.getId();
     }

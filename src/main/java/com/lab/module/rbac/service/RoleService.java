@@ -76,7 +76,7 @@ public class RoleService {
     public void delete(String nanoId) {
         CoreRole r = this.requireRole(nanoId);
         if (this.userRoleRepository.existsByRoleId(r.getId())) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u89d2\u8272\u5df2\u5206\u914d\u7ed9\u7528\u6237\uff0c\u8bf7\u5148\u89e3\u9664");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u89d2\u8272\u5df2\u5206\u914d\u7ed9\u7528\u6237\uff0c\u8bf7\u5148\u89e3\u9664"); // role already assigned to users; unassign first
         }
         this.rolePermissionRepository.deleteByRoleId(r.getId());
         this.roleMenuRepository.deleteByRoleId(r.getId());

@@ -4,11 +4,11 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
 public class EquipmentCreateRequest {
-    @NotBlank(message="\u8bbe\u5907\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u8bbe\u5907\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name;
+    @NotBlank(message="\u8bbe\u5907\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // equipment name must not be blank
+    private @NotBlank(message="\u8bbe\u5907\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // equipment name must not be blank
     private String code;
-    @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a") String labNanoId;
+    @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a") // the owning lab must not be blank
+    private @NotBlank(message="\u6240\u5c5e\u5b9e\u9a8c\u5ba4\u4e0d\u80fd\u4e3a\u7a7a") String labNanoId; // the owning lab must not be blank
     private String category;
     private String model;
     private String serialNumber;

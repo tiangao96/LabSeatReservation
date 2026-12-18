@@ -102,7 +102,7 @@ public class WorkstationOccupancyHistoryService {
         LocalDateTime effectiveEnd;
         LocalDateTime localDateTime = effectiveEnd = endAt.isBefore(h.getOccupiedAt()) ? h.getOccupiedAt() : endAt;
         if (YearMonth.from(effectiveEnd).isBefore(YearMonth.from(h.getOccupiedAt()))) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u5360\u7528\u5f00\u59cb\u6708: " + String.valueOf(YearMonth.from(h.getOccupiedAt())));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u5360\u7528\u5f00\u59cb\u6708: " + String.valueOf(YearMonth.from(h.getOccupiedAt()))); // end month must not be before occupancy start month:
         }
         h.setReleasedAt(effectiveEnd);
         h.setDurationMonths(Integer.valueOf(RentalCalculator.calcMonthSpan((LocalDateTime)h.getOccupiedAt(), (LocalDateTime)effectiveEnd)));

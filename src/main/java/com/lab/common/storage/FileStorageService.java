@@ -44,11 +44,11 @@ public class FileStorageService {
         File target = new File(this.props.getUploadDirAbsolute(), AVATAR_SUBDIR + File.separator + fileName);
         try {
             if (!ImageIO.write((RenderedImage)normalized, "png", target)) {
-                throw new BizException(ResultCode.SERVER_ERROR, "\u5934\u50cf\u5199\u5165\u5931\u8d25\uff1a\u65e0\u53ef\u7528 PNG \u5199\u5165\u5668");
+                throw new BizException(ResultCode.SERVER_ERROR, "\u5934\u50cf\u5199\u5165\u5931\u8d25\uff1a\u65e0\u53ef\u7528 PNG \u5199\u5165\u5668"); // avatar write failed: no PNG writer available
             }
         }
         catch (IOException e) {
-            throw new BizException(ResultCode.SERVER_ERROR, "\u5934\u50cf\u5199\u5165\u5931\u8d25\uff1a" + e.getMessage());
+            throw new BizException(ResultCode.SERVER_ERROR, "\u5934\u50cf\u5199\u5165\u5931\u8d25\uff1a" + e.getMessage()); // avatar write failed:
         }
         return new StoredAvatar(uuid, this.avatarUrl(uuid));
     }
@@ -75,14 +75,14 @@ public class FileStorageService {
 
     private void validate(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5934\u50cf\u6587\u4ef6\u4e3a\u7a7a");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5934\u50cf\u6587\u4ef6\u4e3a\u7a7a"); // avatar file empty
         }
         if (file.getSize() > this.props.getAvatarMaxBytes()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u8fc7\u5927\uff0c\u6700\u5927 " + this.props.getAvatarMaxBytes() / 1024L + "KB");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6587\u4ef6\u8fc7\u5927\uff0c\u6700\u5927 " + this.props.getAvatarMaxBytes() / 1024L + "KB"); // file too large, max
         }
         String ct = file.getContentType();
         if (ct == null || !this.props.getAvatarAllowedContentTypes().contains(ct)) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u4ec5\u652f\u6301 JPG/PNG/GIF \u56fe\u7247");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u4ec5\u652f\u6301 JPG/PNG/GIF \u56fe\u7247"); // only JPG/PNG/GIF images supported
         }
     }
 
@@ -90,12 +90,12 @@ public class FileStorageService {
         try (InputStream in = file.getInputStream()) {
             BufferedImage img = ImageIO.read(in);
             if (img == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u65e0\u6548\u56fe\u7247\u6587\u4ef6");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u65e0\u6548\u56fe\u7247\u6587\u4ef6"); // invalid image file
             }
             return img;
         }
         catch (IOException e) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u56fe\u7247\u8bfb\u53d6\u5931\u8d25\uff1a" + e.getMessage());
+            throw new BizException(ResultCode.BAD_REQUEST, "\u56fe\u7247\u8bfb\u53d6\u5931\u8d25\uff1a" + e.getMessage()); // image read failed:
         }
     }
 

@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-@Tag(name="\u7528\u6237")
+@Tag(name="\u7528\u6237") // User
 @RestController
 @RequestMapping(value={"/api/users"})
 public class UserController {
@@ -48,14 +48,14 @@ public class UserController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('system:user:create')")
-    @AuditLog(module="user", action="create", description="\u65b0\u589e\u7528\u6237")
+    @AuditLog(module="user", action="create", description="\u65b0\u589e\u7528\u6237") // create user
     public Result<String> create(@RequestBody @Valid UserCreateRequest req) {
         return Result.ok(this.userService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:user:update')")
-    @AuditLog(module="user", action="update", description="\u4fee\u6539\u7528\u6237")
+    @AuditLog(module="user", action="update", description="\u4fee\u6539\u7528\u6237") // update user
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid UserUpdateRequest req) {
         this.userService.update(nanoId, req);
         return Result.ok();
@@ -63,7 +63,7 @@ public class UserController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('system:user:delete')")
-    @AuditLog(module="user", action="delete", description="\u5220\u9664\u7528\u6237")
+    @AuditLog(module="user", action="delete", description="\u5220\u9664\u7528\u6237") // delete user
     public Result<Void> delete(@PathVariable String nanoId) {
         this.userService.delete(nanoId);
         return Result.ok();
@@ -71,7 +71,7 @@ public class UserController {
 
     @PutMapping(value={"/{nanoId}/roles"})
     @PreAuthorize(value="@perm.has('system:user:assign')")
-    @AuditLog(module="user", action="assign", description="\u5206\u914d\u7528\u6237\u89d2\u8272")
+    @AuditLog(module="user", action="assign", description="\u5206\u914d\u7528\u6237\u89d2\u8272") // assign user roles
     public Result<Void> assignRoles(@PathVariable String nanoId, @RequestBody @Valid AssignRolesRequest req) {
         this.userService.assignRoles(nanoId, req.getRoleNanoIds());
         return Result.ok();
@@ -79,7 +79,7 @@ public class UserController {
 
     @PutMapping(value={"/{nanoId}/dept"})
     @PreAuthorize(value="@perm.has('system:user:update')")
-    @AuditLog(module="user", action="update", description="\u4fee\u6539\u7528\u6237\u90e8\u95e8")
+    @AuditLog(module="user", action="update", description="\u4fee\u6539\u7528\u6237\u90e8\u95e8") // change user department
     public Result<Void> changeDept(@PathVariable String nanoId, @RequestBody @Valid ChangeDeptRequest req) {
         this.userService.changeDept(nanoId, req.getDeptNanoId());
         return Result.ok();
@@ -87,7 +87,7 @@ public class UserController {
 
     @PutMapping(value={"/{nanoId}/mentor-group"})
     @PreAuthorize(value="@perm.has('system:user:update')")
-    @AuditLog(module="user", action="update", description="\u4fee\u6539\u7528\u6237\u5bfc\u5e08\u7ec4")
+    @AuditLog(module="user", action="update", description="\u4fee\u6539\u7528\u6237\u5bfc\u5e08\u7ec4") // change user mentor group
     public Result<Void> changeMentorGroup(@PathVariable String nanoId, @RequestBody @Valid ChangeMentorGroupRequest req) {
         this.userService.changeMentorGroup(nanoId, req.getMentorGroupNanoId());
         return Result.ok();
@@ -95,7 +95,7 @@ public class UserController {
 
     @PostMapping(value={"/import"})
     @PreAuthorize(value="@perm.has('system:user:import')")
-    @AuditLog(module="user", action="import", description="\u6279\u91cf\u5bfc\u5165\u7528\u6237", logArgs=false)
+    @AuditLog(module="user", action="import", description="\u6279\u91cf\u5bfc\u5165\u7528\u6237", logArgs=false) // batch import users
     public Result<UserImportResultVo> importUsers(@RequestParam(value="file") MultipartFile file) {
         return Result.ok(this.userService.importUsers(file));
     }
@@ -107,20 +107,20 @@ public class UserController {
     }
 
     @PostMapping(value={"/me/avatar"})
-    @AuditLog(module="user", action="update", description="\u66f4\u6362\u5934\u50cf", logArgs=false)
+    @AuditLog(module="user", action="update", description="\u66f4\u6362\u5934\u50cf", logArgs=false) // change avatar
     public Result<AvatarVo> uploadOwnAvatar(@RequestParam(value="file", required=false) MultipartFile file) {
         return Result.ok(this.userService.uploadAvatar(SecurityContextUtil.currentUserId(), file));
     }
 
     @PostMapping(value={"/{nanoId}/avatar"})
     @PreAuthorize(value="@perm.has('system:user:update')")
-    @AuditLog(module="user", action="update", description="\u66f4\u6362\u5934\u50cf", logArgs=false)
+    @AuditLog(module="user", action="update", description="\u66f4\u6362\u5934\u50cf", logArgs=false) // change avatar
     public Result<AvatarVo> uploadAvatar(@PathVariable String nanoId, @RequestParam(value="file", required=false) MultipartFile file) {
         return Result.ok(this.userService.uploadAvatar(nanoId, file));
     }
 
     @DeleteMapping(value={"/me/avatar"})
-    @AuditLog(module="user", action="update", description="\u5220\u9664\u5934\u50cf", logArgs=false)
+    @AuditLog(module="user", action="update", description="\u5220\u9664\u5934\u50cf", logArgs=false) // delete avatar
     public Result<Void> removeOwnAvatar() {
         this.userService.removeAvatar(SecurityContextUtil.currentUserId());
         return Result.ok();
@@ -128,7 +128,7 @@ public class UserController {
 
     @DeleteMapping(value={"/{nanoId}/avatar"})
     @PreAuthorize(value="@perm.has('system:user:update')")
-    @AuditLog(module="user", action="update", description="\u5220\u9664\u5934\u50cf", logArgs=false)
+    @AuditLog(module="user", action="update", description="\u5220\u9664\u5934\u50cf", logArgs=false) // delete avatar
     public Result<Void> removeAvatar(@PathVariable String nanoId) {
         this.userService.removeAvatar(nanoId);
         return Result.ok();

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u8bbe\u5907")
+@Tag(name="\u8bbe\u5907") // Equipment
 @RestController
 @RequestMapping(value={"/api/equipment"})
 public class EquipmentController {
@@ -39,14 +39,14 @@ public class EquipmentController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="equipment", action="create", description="\u65b0\u589e\u8bbe\u5907")
+    @AuditLog(module="equipment", action="create", description="\u65b0\u589e\u8bbe\u5907") // create equipment
     public Result<String> create(@RequestBody @Valid EquipmentCreateRequest req) {
         return Result.ok(this.equipmentService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="equipment", action="update", description="\u4fee\u6539\u8bbe\u5907")
+    @AuditLog(module="equipment", action="update", description="\u4fee\u6539\u8bbe\u5907") // update equipment
     public Result<Void> update(@PathVariable String nanoId, @RequestBody @Valid EquipmentCreateRequest req) {
         this.equipmentService.update(nanoId, req);
         return Result.ok();
@@ -54,7 +54,7 @@ public class EquipmentController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="equipment", action="delete", description="\u5220\u9664\u8bbe\u5907")
+    @AuditLog(module="equipment", action="delete", description="\u5220\u9664\u8bbe\u5907") // delete equipment
     public Result<Void> delete(@PathVariable String nanoId) {
         this.equipmentService.delete(nanoId);
         return Result.ok();

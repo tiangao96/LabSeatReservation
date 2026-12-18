@@ -73,7 +73,7 @@ public class WorkstationService {
         RentalCalculator.parseMonth((String)startMonth);
         RentalCalculator.parseMonth((String)endMonth);
         if (startMonth.compareTo(endMonth) > 0) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u8d77\u59cb\u6708");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u7ed3\u675f\u6708\u4e0d\u80fd\u65e9\u4e8e\u8d77\u59cb\u6708"); // end month must not be before start month
         }
         List<Workstation> seats = this.workstationRepository.findByLabId(lab.getId()).stream().filter(ws -> ws.getType() == null || ws.getType() == WorkstationType.SEAT).toList();
         if (seats.isEmpty()) {
@@ -93,13 +93,13 @@ public class WorkstationService {
 
     static String unrentableReason(Workstation ws, boolean monthConflict, String startMonth) {
         if (ws.getStatus() == WorkstationStatus.MAINTENANCE || ws.getStatus() == WorkstationStatus.DISABLED) {
-            return ws.getStatus() == WorkstationStatus.MAINTENANCE ? "\u5de5\u4f4d\u7ef4\u62a4\u4e2d" : "\u5de5\u4f4d\u5df2\u7981\u7528";
+            return ws.getStatus() == WorkstationStatus.MAINTENANCE ? "\u5de5\u4f4d\u7ef4\u62a4\u4e2d" : "\u5de5\u4f4d\u5df2\u7981\u7528"; // workstation under maintenance | workstation disabled
         }
         if (monthConflict) {
-            return "\u6240\u9009\u6708\u4efd\u4e0e\u5df2\u901a\u8fc7\u7684\u6708\u79df\u51b2\u7a81";
+            return "\u6240\u9009\u6708\u4efd\u4e0e\u5df2\u901a\u8fc7\u7684\u6708\u79df\u51b2\u7a81"; // selected month conflicts with an approved monthly rental
         }
         if (ws.getStatus() == WorkstationStatus.OCCUPIED && startMonth.compareTo(YearMonth.now().toString()) <= 0) {
-            return "\u5de5\u4f4d\u5f53\u524d\u88ab\u5360\u7528\uff0c\u8d77\u59cb\u6708\u987b\u665a\u4e8e\u5f53\u524d\u6708\uff08\u6216\u5148\u91ca\u653e\uff09";
+            return "\u5de5\u4f4d\u5f53\u524d\u88ab\u5360\u7528\uff0c\u8d77\u59cb\u6708\u987b\u665a\u4e8e\u5f53\u524d\u6708\uff08\u6216\u5148\u91ca\u653e\uff09"; // workstation currently occupied; start month must be later than the current month (or release first)
         }
         return null;
     }
@@ -122,7 +122,7 @@ public class WorkstationService {
     public String create(WorkstationCreateRequest req) {
         Lab lab = this.requireLab(req.getLabNanoId());
         this.workstationRepository.findByLabIdAndCode(lab.getId(), req.getCode()).ifPresent(w -> {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b9e\u9a8c\u5ba4\u5185\u5de5\u4f4d\u7f16\u53f7\u5df2\u5b58\u5728");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b9e\u9a8c\u5ba4\u5185\u5de5\u4f4d\u7f16\u53f7\u5df2\u5b58\u5728"); // workstation code already exists in this lab
         });
         Workstation ws = new Workstation();
         ws.setCode(req.getCode());
@@ -141,7 +141,7 @@ public class WorkstationService {
         Lab lab = this.requireLab(req.getLabNanoId());
         this.workstationRepository.findByLabIdAndCode(lab.getId(), req.getCode()).ifPresent(other -> {
             if (!other.getId().equals(ws.getId())) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b9e\u9a8c\u5ba4\u5185\u5de5\u4f4d\u7f16\u53f7\u5df2\u5b58\u5728");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b9e\u9a8c\u5ba4\u5185\u5de5\u4f4d\u7f16\u53f7\u5df2\u5b58\u5728"); // workstation code already exists in this lab
             }
         });
         ws.setCode(req.getCode());
@@ -156,10 +156,10 @@ public class WorkstationService {
     public void delete(String nanoId) {
         Workstation ws = this.requireWorkstation(nanoId);
         if (ws.getStatus() == WorkstationStatus.OCCUPIED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5360\u7528\u4e2d\u5de5\u4f4d\u4e0d\u53ef\u5220\u9664\uff0c\u8bf7\u5148\u91ca\u653e");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5360\u7528\u4e2d\u5de5\u4f4d\u4e0d\u53ef\u5220\u9664\uff0c\u8bf7\u5148\u91ca\u653e"); // occupied workstation cannot be deleted; release first
         }
         if (ws.getStatus() == WorkstationStatus.PRE_RESERVED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u9884\u5360\u4e2d\u5de5\u4f4d\u4e0d\u53ef\u5220\u9664\uff0c\u8bf7\u5148\u53d6\u6d88\u5de5\u4f4d\u7533\u8bf7");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u9884\u5360\u4e2d\u5de5\u4f4d\u4e0d\u53ef\u5220\u9664\uff0c\u8bf7\u5148\u53d6\u6d88\u5de5\u4f4d\u7533\u8bf7"); // pre-reserved workstation cannot be deleted; cancel the request first
         }
         ws.setIsDeleted(Integer.valueOf(1));
         this.workstationRepository.save(ws);
@@ -170,7 +170,7 @@ public class WorkstationService {
             return;
         }
         if (!ws.getStatus().canReserve()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u72b6\u6001\u4e0d\u53ef\u9884\u5360: " + String.valueOf(ws.getStatus()));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u72b6\u6001\u4e0d\u53ef\u9884\u5360: " + String.valueOf(ws.getStatus())); // workstation's current status cannot be pre-reserved:
         }
         ws.setStatus(WorkstationStatus.PRE_RESERVED);
         ws.setOccupantMentorGroupId(occupantMentorGroupId);
@@ -180,10 +180,10 @@ public class WorkstationService {
 
     void doSeatOccupy(Workstation ws, Long userId, LocalDateTime occupyAt, Long rentalId) {
         if (ws.getType() != WorkstationType.SEAT) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u5de5\u4f4d\u7c7b\u578b\u4e0d\u53ef\u5360\u9886: " + String.valueOf(ws.getType()));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u5de5\u4f4d\u7c7b\u578b\u4e0d\u53ef\u5360\u9886: " + String.valueOf(ws.getType())); // non-workstation type cannot be occupied:
         }
         if (!ws.getStatus().canSeatOccupy()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u72b6\u6001\u4e0d\u53ef\u88ab\u5b66\u751f\u5360\u9886\uff08\u987b\u5148\u9884\u5360\uff09: " + String.valueOf(ws.getStatus()));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u72b6\u6001\u4e0d\u53ef\u88ab\u5b66\u751f\u5360\u9886\uff08\u987b\u5148\u9884\u5360\uff09: " + String.valueOf(ws.getStatus())); // workstation's current status cannot be occupied by a student (must pre-reserve first):
         }
         ws.setStatus(WorkstationStatus.OCCUPIED);
         ws.setCurrentUserId(userId);
@@ -200,13 +200,13 @@ public class WorkstationService {
         Workstation ws = this.requireWorkstation(nanoId);
         Long userId = this.userIdResolver.resolveUserId(userNanoId);
         if (userId == null) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u88ab\u5360\u9886\u5b66\u751f\u4e0d\u5b58\u5728");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u88ab\u5360\u9886\u5b66\u751f\u4e0d\u5b58\u5728"); // occupied-by student not found
         }
         if (ws.getOccupantMentorGroupId() == null || this.userIdResolver.listByMentorGroup(ws.getOccupantMentorGroupId()).stream().noneMatch(u -> u.userId().equals(userId))) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b66\u751f\u4e0d\u5c5e\u4e8e\u6b64\u5de5\u4f4d\u7684\u5360\u7528\u7ec4");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b66\u751f\u4e0d\u5c5e\u4e8e\u6b64\u5de5\u4f4d\u7684\u5360\u7528\u7ec4"); // this student does not belong to this workstation's occupying group
         }
         if (this.workstationRepository.existsByCurrentUserId(userId)) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b66\u751f\u5df2\u5360\u7528\u5176\u4ed6\u5de5\u4f4d");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8be5\u5b66\u751f\u5df2\u5360\u7528\u5176\u4ed6\u5de5\u4f4d"); // this student already occupies another workstation
         }
         WorkstationOccupancyHistoryService.OpenRentalInfo openRental = this.historyService.openRentalInfo(ws.getId());
         String string = rentalStartMonth = openRental != null ? openRental.startMonth() : this.activeRentalStartMonth(ws.getId());
@@ -215,7 +215,7 @@ public class WorkstationService {
         } else {
             RentalCalculator.parseMonth((String)startMonth);
             if (rentalStartMonth != null && startMonth.compareTo(rentalStartMonth) < 0) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5360\u9886\u65e5\u671f\u4e0d\u5f97\u65e9\u4e8e\u5de5\u4f4d\u7533\u8bf7\u8d77\u59cb\u6708: " + rentalStartMonth);
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5360\u9886\u65e5\u671f\u4e0d\u5f97\u65e9\u4e8e\u5de5\u4f4d\u7533\u8bf7\u8d77\u59cb\u6708: " + rentalStartMonth); // occupation date must not be before the request start month:
             }
             occupyAt = WorkstationService.monthStart((String)startMonth);
         }
@@ -235,7 +235,7 @@ public class WorkstationService {
     public List<SeatCandidateVo> seatCandidates(String nanoId) {
         Workstation ws = this.requireWorkstation(nanoId);
         if (ws.getStatus() != WorkstationStatus.PRE_RESERVED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u975e\u9884\u5360\u6001\uff0c\u65e0\u6cd5\u5360\u9886");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5f53\u524d\u975e\u9884\u5360\u6001\uff0c\u65e0\u6cd5\u5360\u9886"); // workstation not in pre-reserved state; cannot occupy
         }
         if (ws.getOccupantMentorGroupId() == null) {
             return List.of();
@@ -250,12 +250,12 @@ public class WorkstationService {
 
     @Transactional
     public boolean autoReleaseExpiredRental(Long workstationId, Long rentalRequestId) {
-        Workstation ws = (Workstation)this.workstationRepository.findById(workstationId).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + workstationId));
+        Workstation ws = (Workstation)this.workstationRepository.findById(workstationId).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5de5\u4f4d\u4e0d\u5b58\u5728: " + workstationId)); // workstation not found:
         WorkstationOccupancyHistoryService.OpenRentalInfo open = this.historyService.openRentalInfo(ws.getId());
         if (open == null || !rentalRequestId.equals(open.rentalId())) {
             return false;
         }
-        WorkstationRentalRequest rental = (WorkstationRentalRequest)this.rentalRequestRepository.findById(rentalRequestId).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u6708\u79df\u7533\u8bf7\u4e0d\u5b58\u5728: " + rentalRequestId));
+        WorkstationRentalRequest rental = (WorkstationRentalRequest)this.rentalRequestRepository.findById(rentalRequestId).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u6708\u79df\u7533\u8bf7\u4e0d\u5b58\u5728: " + rentalRequestId)); // monthly-rental request not found:
         int[] ym = RentalCalculator.parseMonth((String)rental.getEndMonth());
         LocalDateTime releasedAt = LocalDateTime.of(ym[0], ym[1], 1, 0, 0).plusMonths(1L).minusSeconds(1L);
         this.historyService.closeCurrentAt(ws.getId(), releasedAt);
@@ -269,7 +269,7 @@ public class WorkstationService {
             return;
         }
         if (ws.getStatus() == WorkstationStatus.OCCUPIED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5df2\u88ab\u5b66\u751f\u5360\u9886\uff0c\u8bf7\u5148\u91ca\u653e: " + ws.getCode());
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5df2\u88ab\u5b66\u751f\u5360\u9886\uff0c\u8bf7\u5148\u91ca\u653e: " + ws.getCode()); // workstation already occupied by a student; release first:
         }
         this.historyService.closeCurrent(ws.getId());
         this.chainNextRental(ws, YearMonth.now().toString(), rentalRequestId);
@@ -299,12 +299,12 @@ public class WorkstationService {
         LocalDateTime releasedAt;
         Workstation ws = this.requireWorkstation(nanoId);
         if (ws.getStatus() != WorkstationStatus.OCCUPIED && ws.getStatus() != WorkstationStatus.PRE_RESERVED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u672a\u88ab\u5360\u7528");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u672a\u88ab\u5360\u7528"); // workstation not occupied
         }
         Long userId = SecurityContextUtil.currentUserId();
         boolean canForce = this.permissionService.has("workstation:manage");
         if (!(canForce || userId != null && userId.equals(ws.getCurrentUserId()))) {
-            throw new BizException(ResultCode.NO_PERMISSION, "\u4ec5\u5360\u7528\u8005\u672c\u4eba\u6216\u7ba1\u7406\u5458\u53ef\u91ca\u653e");
+            throw new BizException(ResultCode.NO_PERMISSION, "\u4ec5\u5360\u7528\u8005\u672c\u4eba\u6216\u7ba1\u7406\u5458\u53ef\u91ca\u653e"); // only the occupant or an admin can release
         }
         if (endMonth == null || endMonth.isBlank()) {
             releasedAt = LocalDateTime.now();
@@ -326,16 +326,16 @@ public class WorkstationService {
         WorkstationStatus current = ws.getStatus();
         WorkstationStatus target = this.parseStatus(req.getStatus());
         if (target == WorkstationStatus.OCCUPIED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8bf7\u4f7f\u7528\u5360\u7528\u63a5\u53e3\u8bbe\u7f6e\u5360\u7528\u72b6\u6001");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8bf7\u4f7f\u7528\u5360\u7528\u63a5\u53e3\u8bbe\u7f6e\u5360\u7528\u72b6\u6001"); // use the occupy endpoint to set the occupied status
         }
         if (target == WorkstationStatus.PRE_RESERVED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u8bf7\u901a\u8fc7\u6708\u79df\u5ba1\u6279\u8bbe\u7f6e\u9884\u5360\u72b6\u6001");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u8bf7\u901a\u8fc7\u6708\u79df\u5ba1\u6279\u8bbe\u7f6e\u9884\u5360\u72b6\u6001"); // use monthly-rental approval to set the pre-reserved status
         }
         if (target == current) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5df2\u662f\u8be5\u72b6\u6001: " + String.valueOf(current));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5df2\u662f\u8be5\u72b6\u6001: " + String.valueOf(current)); // workstation already in this state:
         }
         if (!current.canManageTo(target)) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u72b6\u6001\u6d41\u8f6c\u975e\u6cd5: " + String.valueOf(current) + " -> " + String.valueOf(target));
+            throw new BizException(ResultCode.BAD_REQUEST, "\u72b6\u6001\u6d41\u8f6c\u975e\u6cd5: " + String.valueOf(current) + " -> " + String.valueOf(target)); // illegal state transition:
         }
         if (current == WorkstationStatus.OCCUPIED) {
             ws.setCurrentUserId(null);
@@ -359,14 +359,14 @@ public class WorkstationService {
     public void setMentorGroup(String nanoId, String mentorGroupNanoId) {
         Workstation ws = this.requireWorkstation(nanoId);
         if (ws.getStatus() == WorkstationStatus.OCCUPIED) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5df2\u88ab\u5b66\u751f\u5360\u7528\uff0c\u8bf7\u5148\u91ca\u653e\u518d\u4fee\u6539\u5bfc\u5e08");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5de5\u4f4d\u5df2\u88ab\u5b66\u751f\u5360\u7528\uff0c\u8bf7\u5148\u91ca\u653e\u518d\u4fee\u6539\u5bfc\u5e08"); // workstation occupied by a student; release before changing mentor
         }
         if (mentorGroupNanoId == null || mentorGroupNanoId.isBlank()) {
             ws.setOccupantMentorGroupId(null);
         } else {
             Long groupId = this.mentorGroupResolver.resolveMentorGroupId(mentorGroupNanoId);
             if (groupId == null) {
-                throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728");
+                throw new BizException(ResultCode.BAD_REQUEST, "\u5bfc\u5e08\u7ec4\u4e0d\u5b58\u5728"); // mentor group not found
             }
             ws.setOccupantMentorGroupId(groupId);
         }
@@ -385,7 +385,7 @@ public class WorkstationService {
             if (!s.name().equalsIgnoreCase(raw)) continue;
             return s;
         }
-        throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u6cd5\u5de5\u4f4d\u72b6\u6001: " + raw);
+        throw new BizException(ResultCode.BAD_REQUEST, "\u975e\u6cd5\u5de5\u4f4d\u72b6\u6001: " + raw); // invalid workstation status:
     }
 
     private void applyLayout(Workstation ws, WorkstationCreateRequest req) {
@@ -412,7 +412,7 @@ public class WorkstationService {
     private Lab requireLab(String nanoId) {
         Lab lab = this.labRepository.findByNanoId(nanoId);
         if (lab == null) {
-            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728");
+            throw new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5b9e\u9a8c\u5ba4\u4e0d\u5b58\u5728"); // lab not found
         }
         return lab;
     }
@@ -495,7 +495,7 @@ public class WorkstationService {
         if (year < 2000 || year > 2100) {
             return null;
         }
-        int years = degree != null && degree.contains("\u672c\u79d1") ? 4 : 3;
+        int years = degree != null && degree.contains("\u672c\u79d1") ? 4 : 3; // undergraduate
         return (year + years) + "-06";
     }
 

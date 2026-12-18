@@ -5,13 +5,13 @@ import java.math.BigDecimal;
 
 public class UsageManualRecordRequest {
     private String teacherName;
-    @NotBlank(message = "\u623f\u95f4\u53f7\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message = "\u623f\u95f4\u53f7\u4e0d\u80fd\u4e3a\u7a7a") String labCode;
+    @NotBlank(message = "\u623f\u95f4\u53f7\u4e0d\u80fd\u4e3a\u7a7a") // room code must not be blank
+    private @NotBlank(message = "\u623f\u95f4\u53f7\u4e0d\u80fd\u4e3a\u7a7a") String labCode; // room code must not be blank
     private Integer quantity;
-    @NotBlank(message = "\u8d77\u59cb\u6708\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message = "\u8d77\u59cb\u6708\u4e0d\u80fd\u4e3a\u7a7a") String startMonth;
-    @NotBlank(message = "\u7ed3\u675f\u6708\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message = "\u7ed3\u675f\u6708\u4e0d\u80fd\u4e3a\u7a7a") String endMonth;
+    @NotBlank(message = "\u8d77\u59cb\u6708\u4e0d\u80fd\u4e3a\u7a7a") // start month must not be blank
+    private @NotBlank(message = "\u8d77\u59cb\u6708\u4e0d\u80fd\u4e3a\u7a7a") String startMonth; // start month must not be blank
+    @NotBlank(message = "\u7ed3\u675f\u6708\u4e0d\u80fd\u4e3a\u7a7a") // end month must not be blank
+    private @NotBlank(message = "\u7ed3\u675f\u6708\u4e0d\u80fd\u4e3a\u7a7a") String endMonth; // end month must not be blank
     private BigDecimal area;
     private String remark;
     public UsageManualRecordRequest() {

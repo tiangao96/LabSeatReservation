@@ -3,8 +3,8 @@ package com.lab.module.workstation.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class SeatRequest {
-    @NotBlank(message="\u88ab\u5360\u9886\u5b66\u751f\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u88ab\u5360\u9886\u5b66\u751f\u4e0d\u80fd\u4e3a\u7a7a") String userNanoId;
+    @NotBlank(message="\u88ab\u5360\u9886\u5b66\u751f\u4e0d\u80fd\u4e3a\u7a7a") // student to occupy must not be blank
+    private @NotBlank(message="\u88ab\u5360\u9886\u5b66\u751f\u4e0d\u80fd\u4e3a\u7a7a") String userNanoId; // student to occupy must not be blank
     private String startMonth;
 
     public SeatRequest() {

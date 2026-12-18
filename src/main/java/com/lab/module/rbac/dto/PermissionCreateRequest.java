@@ -3,10 +3,10 @@ package com.lab.module.rbac.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public class PermissionCreateRequest {
-    @NotBlank(message="\u6743\u9650\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u6743\u9650\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name;
-    @NotBlank(message="\u6743\u9650\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a")
-    private @NotBlank(message="\u6743\u9650\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a") String code;
+    @NotBlank(message="\u6743\u9650\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // permission name must not be blank
+    private @NotBlank(message="\u6743\u9650\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // permission name must not be blank
+    @NotBlank(message="\u6743\u9650\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a") // permission code must not be blank
+    private @NotBlank(message="\u6743\u9650\u7f16\u7801\u4e0d\u80fd\u4e3a\u7a7a") String code; // permission code must not be blank
     private String menuNanoId;
     private Integer permissionType;
     private String apiPath;

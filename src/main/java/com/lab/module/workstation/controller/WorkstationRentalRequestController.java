@@ -38,7 +38,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-@Tag(name="\u5de5\u4f4d\u7533\u8bf7")
+@Tag(name="\u5de5\u4f4d\u7533\u8bf7") // Workstation application
 @RestController
 @RequestMapping(value={"/api/workstation-rental-requests"})
 public class WorkstationRentalRequestController {
@@ -58,7 +58,7 @@ public class WorkstationRentalRequestController {
 
     @PutMapping(value={"/{nanoId}/approve"})
     @PreAuthorize(value="@perm.has('workstation:rent:approve')")
-    @AuditLog(module="workstation", action="approveRent", description="\u5ba1\u6279\u901a\u8fc7\u5de5\u4f4d\u7533\u8bf7")
+    @AuditLog(module="workstation", action="approveRent", description="\u5ba1\u6279\u901a\u8fc7\u5de5\u4f4d\u7533\u8bf7") // approve workstation application
     public Result<Void> approve(@PathVariable(name="nanoId") String nanoId) {
         this.rentalRequestService.approve(nanoId);
         return Result.ok();
@@ -66,7 +66,7 @@ public class WorkstationRentalRequestController {
 
     @PutMapping(value={"/{nanoId}/reject"})
     @PreAuthorize(value="@perm.has('workstation:rent:approve')")
-    @AuditLog(module="workstation", action="rejectRent", description="\u5ba1\u6279\u62d2\u7edd\u5de5\u4f4d\u7533\u8bf7")
+    @AuditLog(module="workstation", action="rejectRent", description="\u5ba1\u6279\u62d2\u7edd\u5de5\u4f4d\u7533\u8bf7") // reject workstation application
     public Result<Void> reject(@PathVariable(name="nanoId") String nanoId, @RequestBody(required=false) @Valid RentalRejectRequest req) {
         this.rentalRequestService.reject(nanoId, req == null ? new RentalRejectRequest() : req);
         return Result.ok();
@@ -74,7 +74,7 @@ public class WorkstationRentalRequestController {
 
     @PutMapping(value={"/{nanoId}/cancel"})
     @PreAuthorize(value="@perm.hasAny('workstation:rent:apply','workstation:rent:approve')")
-    @AuditLog(module="workstation", action="cancelRent", description="\u53d6\u6d88\u5de5\u4f4d\u7533\u8bf7")
+    @AuditLog(module="workstation", action="cancelRent", description="\u53d6\u6d88\u5de5\u4f4d\u7533\u8bf7") // cancel workstation application
     public Result<Void> cancel(@PathVariable(name="nanoId") String nanoId) {
         this.rentalRequestService.cancel(nanoId);
         return Result.ok();

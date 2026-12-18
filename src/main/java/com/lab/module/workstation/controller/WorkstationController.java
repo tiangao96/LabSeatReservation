@@ -42,7 +42,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name="\u5de5\u4f4d")
+@Tag(name="\u5de5\u4f4d") // Workstation
 @RestController
 @RequestMapping(value={"/api/workstations"})
 public class WorkstationController {
@@ -74,14 +74,14 @@ public class WorkstationController {
 
     @PostMapping
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="create", description="\u65b0\u589e\u5de5\u4f4d")
+    @AuditLog(module="workstation", action="create", description="\u65b0\u589e\u5de5\u4f4d") // create workstation
     public Result<String> create(@RequestBody @Valid WorkstationCreateRequest req) {
         return Result.ok(this.workstationService.create(req));
     }
 
     @PutMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="update", description="\u4fee\u6539\u5de5\u4f4d")
+    @AuditLog(module="workstation", action="update", description="\u4fee\u6539\u5de5\u4f4d") // update workstation
     public Result<Void> update(@PathVariable("nanoId") String nanoId, @RequestBody @Valid WorkstationCreateRequest req) {
         this.workstationService.update(nanoId, req);
         return Result.ok();
@@ -89,7 +89,7 @@ public class WorkstationController {
 
     @DeleteMapping(value={"/{nanoId}"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="delete", description="\u5220\u9664\u5de5\u4f4d")
+    @AuditLog(module="workstation", action="delete", description="\u5220\u9664\u5de5\u4f4d") // delete workstation
     public Result<Void> delete(@PathVariable("nanoId") String nanoId) {
         this.workstationService.delete(nanoId);
         return Result.ok();
@@ -97,14 +97,14 @@ public class WorkstationController {
 
     @PostMapping(value={"/{labNanoId}/rent-request"})
     @PreAuthorize(value="@perm.hasAny('workstation:rent:apply','workstation:rent:approve')")
-    @AuditLog(module="workstation", action="applyRent", description="\u7533\u8bf7\u5de5\u4f4d")
+    @AuditLog(module="workstation", action="applyRent", description="\u7533\u8bf7\u5de5\u4f4d") // apply for workstation
     public Result<String> applyRent(@PathVariable("labNanoId") String labNanoId, @RequestBody @Valid RentalRequestCreateRequest req) {
         return Result.ok(this.rentalRequestService.create(labNanoId, req));
     }
 
     @PutMapping(value={"/{nanoId}/release"})
     @PreAuthorize(value="@perm.has('workstation:release')")
-    @AuditLog(module="workstation", action="release", description="\u91ca\u653e\u5de5\u4f4d")
+    @AuditLog(module="workstation", action="release", description="\u91ca\u653e\u5de5\u4f4d") // release workstation
     public Result<Void> release(@PathVariable("nanoId") String nanoId, @RequestBody(required=false) ReleaseRequest req) {
         this.workstationService.release(nanoId, req != null ? req.getEndMonth() : null);
         return Result.ok();
@@ -112,7 +112,7 @@ public class WorkstationController {
 
     @PostMapping(value={"/{nanoId}/seat"})
     @PreAuthorize(value="@perm.has('workstation:seat')")
-    @AuditLog(module="workstation", action="seat", description="\u5b66\u751f\u5360\u9886\u5de5\u4f4d")
+    @AuditLog(module="workstation", action="seat", description="\u5b66\u751f\u5360\u9886\u5de5\u4f4d") // student occupies workstation
     public Result<Void> seat(@PathVariable("nanoId") String nanoId, @RequestBody @Valid SeatRequest req) {
         this.workstationService.seat(nanoId, req.getUserNanoId(), req.getStartMonth());
         return Result.ok();
@@ -126,7 +126,7 @@ public class WorkstationController {
 
     @PutMapping(value={"/{nanoId}/status"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="changeStatus", description="\u5207\u6362\u5de5\u4f4d\u72b6\u6001")
+    @AuditLog(module="workstation", action="changeStatus", description="\u5207\u6362\u5de5\u4f4d\u72b6\u6001") // change workstation status
     public Result<Void> changeStatus(@PathVariable("nanoId") String nanoId, @RequestBody @Valid WorkstationStatusChangeRequest req) {
         this.workstationService.changeStatus(nanoId, req);
         return Result.ok();
@@ -134,7 +134,7 @@ public class WorkstationController {
 
     @PutMapping(value={"/{nanoId}/mentor-group"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="updateMentorGroup", description="\u4fee\u6539\u5de5\u4f4d\u5f52\u5c5e\u5bfc\u5e08")
+    @AuditLog(module="workstation", action="updateMentorGroup", description="\u4fee\u6539\u5de5\u4f4d\u5f52\u5c5e\u5bfc\u5e08") // change workstation's mentor
     public Result<Void> updateMentorGroup(@PathVariable("nanoId") String nanoId, @RequestBody(required=false) MentorGroupUpdateRequest req) {
         this.workstationMentorService.setMentorGroup(nanoId, req != null ? req.getMentorGroupNanoId() : null, req != null ? req.getMentorGroupName() : null);
         return Result.ok();
@@ -142,7 +142,7 @@ public class WorkstationController {
 
     @PutMapping(value={"/{nanoId}/occupant-name"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="updateOccupantName", description="\u4fee\u6539\u5de5\u4f4d\u5360\u7528\u5b66\u751f\u59d3\u540d")
+    @AuditLog(module="workstation", action="updateOccupantName", description="\u4fee\u6539\u5de5\u4f4d\u5360\u7528\u5b66\u751f\u59d3\u540d") // change occupying student name
     public Result<Void> updateOccupantName(@PathVariable("nanoId") String nanoId, @RequestParam("name") String name) {
         Workstation ws = this.workstationRepository.findByNanoId(nanoId);
         if (ws == null) {
@@ -166,9 +166,9 @@ public class WorkstationController {
             return Result.ok();
         }
         if (name == null || name.trim().isEmpty()) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u5b66\u751f\u59d3\u540d\u4e0d\u80fd\u4e3a\u7a7a");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u5b66\u751f\u59d3\u540d\u4e0d\u80fd\u4e3a\u7a7a"); // student name must not be blank
         }
-        CoreUser user = this.coreUserRepository.findById(ws.getCurrentUserId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5360\u7528\u5b66\u751f\u4e0d\u5b58\u5728"));
+        CoreUser user = this.coreUserRepository.findById(ws.getCurrentUserId()).orElseThrow(() -> new BizException(ResultCode.RESOURCE_NOT_FOUND, "\u5360\u7528\u5b66\u751f\u4e0d\u5b58\u5728")); // occupying student not found
         user.setName(name.trim());
         this.coreUserRepository.save(user);
         return Result.ok();
@@ -176,14 +176,14 @@ public class WorkstationController {
 
     @PutMapping(value={"/{nanoId}/reserved-end-month"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="updateReservedEndMonth", description="\u4fee\u6539\u5de5\u4f4d\u9884\u8ba1\u91ca\u653e\u6708\u4efd")
+    @AuditLog(module="workstation", action="updateReservedEndMonth", description="\u4fee\u6539\u5de5\u4f4d\u9884\u8ba1\u91ca\u653e\u6708\u4efd") // change expected release month
     public Result<Void> updateReservedEndMonth(@PathVariable("nanoId") String nanoId, @RequestParam("month") String month) {
         Workstation ws = this.workstationRepository.findByNanoId(nanoId);
         if (ws == null) {
             throw new BizException(ResultCode.RESOURCE_NOT_FOUND);
         }
         if (month == null || !month.matches("\\d{4}-\\d{2}")) {
-            throw new BizException(ResultCode.BAD_REQUEST, "\u6708\u4efd\u683c\u5f0f\u5e94\u4e3a YYYY-MM");
+            throw new BizException(ResultCode.BAD_REQUEST, "\u6708\u4efd\u683c\u5f0f\u5e94\u4e3a YYYY-MM"); // month format must be YYYY-MM
         }
         String m = month.trim();
         // 1) workstation expected_release_month (manual occupied w/o rental also allowed)
@@ -216,7 +216,7 @@ public class WorkstationController {
 
     @PutMapping(value={"/{nanoId}/grade-info"})
     @PreAuthorize(value="@perm.has('workstation:manage')")
-    @AuditLog(module="workstation", action="updateGradeInfo", description="\u4fee\u6539\u5de5\u4f4d\u5e74\u7ea7\u4e0e\u5b66\u5386")
+    @AuditLog(module="workstation", action="updateGradeInfo", description="\u4fee\u6539\u5de5\u4f4d\u5e74\u7ea7\u4e0e\u5b66\u5386") // change workstation grade and degree
     public Result<Void> updateGradeInfo(@PathVariable("nanoId") String nanoId, @RequestParam(value="gradeName", required=false) String gradeName, @RequestParam(value="degree", required=false) String degree) {
         this.workstationService.updateGradeInfo(nanoId, gradeName, degree);
         return Result.ok();

@@ -30,27 +30,27 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(value={MethodArgumentNotValidException.class})
     public Result<Void> handleValid(MethodArgumentNotValidException e) {
         FieldError fe = e.getBindingResult().getFieldError();
-        String msg = fe != null ? fe.getField() + ": " + fe.getDefaultMessage() : "\u53c2\u6570\u6821\u9a8c\u5931\u8d25";
+        String msg = fe != null ? fe.getField() + ": " + fe.getDefaultMessage() : "\u53c2\u6570\u6821\u9a8c\u5931\u8d25"; // parameter validation failed
         return Result.fail((ResultCode)ResultCode.BAD_REQUEST, (String)msg);
     }
 
     @ExceptionHandler(value={BindException.class})
     public Result<Void> handleBind(BindException e) {
         FieldError fe = e.getBindingResult().getFieldError();
-        String msg = fe != null ? fe.getField() + ": " + fe.getDefaultMessage() : "\u53c2\u6570\u7ed1\u5b9a\u5931\u8d25";
+        String msg = fe != null ? fe.getField() + ": " + fe.getDefaultMessage() : "\u53c2\u6570\u7ed1\u5b9a\u5931\u8d25"; // parameter binding failed
         return Result.fail((ResultCode)ResultCode.BAD_REQUEST, (String)msg);
     }
 
     @ExceptionHandler(value={MaxUploadSizeExceededException.class})
     public Result<Void> handleUploadSize(MaxUploadSizeExceededException e) {
         log.warn("upload size exceeded: {}", (Object)e.getMessage());
-        return Result.fail((ResultCode)ResultCode.BAD_REQUEST, (String)"\u6587\u4ef6\u8fc7\u5927\uff0c\u5df2\u8d85\u8fc7\u4e0a\u4f20\u4e0a\u9650");
+        return Result.fail((ResultCode)ResultCode.BAD_REQUEST, (String)"\u6587\u4ef6\u8fc7\u5927\uff0c\u5df2\u8d85\u8fc7\u4e0a\u4f20\u4e0a\u9650"); // file too large, exceeds upload limit
     }
 
     @ExceptionHandler(value={NoResourceFoundException.class})
     public Result<Void> handleNoResource(NoResourceFoundException e, HttpServletResponse resp) {
         resp.setStatus(HttpStatus.NOT_FOUND.value());
-        return Result.fail((ResultCode)ResultCode.NOT_FOUND, (String)"\u8d44\u6e90\u4e0d\u5b58\u5728");
+        return Result.fail((ResultCode)ResultCode.NOT_FOUND, (String)"\u8d44\u6e90\u4e0d\u5b58\u5728"); // resource not found
     }
 
     @ExceptionHandler(value={AuthenticationException.class})

@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request body for refreshing a token.
+ */
 public class RefreshRequest {
     @NotBlank
     private String refreshToken;

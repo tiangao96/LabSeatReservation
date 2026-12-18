@@ -4,6 +4,9 @@ import com.lab.module.workstation.dto.StudentUsageItemVo;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * View object for a mentor group's student usage summary.
+ */
 public class MentorGroupStudentUsageVo {
     private String mentorGroupNanoId;
     private String mentorGroupName;

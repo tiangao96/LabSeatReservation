@@ -7,6 +7,9 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "equipment" table.
+ */
 @Entity
 @Table(name="equipment")
 @SQLRestriction(value="is_deleted = 0")

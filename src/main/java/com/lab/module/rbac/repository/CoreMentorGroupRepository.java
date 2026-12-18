@@ -5,6 +5,9 @@ import java.util.Collection;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+/**
+ * Spring Data JPA repository for {@link CoreMentorGroup}.
+ */
 public interface CoreMentorGroupRepository
 extends JpaRepository<CoreMentorGroup, Long> {
     public CoreMentorGroup findByNanoId(String var1);

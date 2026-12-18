@@ -2,6 +2,9 @@ package com.lab.common.audit.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * View object for an audit log record returned to clients.
+ */
 public class AuditLogVo {
     private String nanoId;
     private Long userId;

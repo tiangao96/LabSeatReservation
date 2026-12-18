@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * View object for a department.
+ */
 public class DeptVo {
     private String nanoId;
     private String parentNanoId;

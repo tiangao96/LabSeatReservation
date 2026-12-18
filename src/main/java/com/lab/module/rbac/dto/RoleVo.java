@@ -1,6 +1,9 @@
 package com.lab.module.rbac.dto;
 
 
+/**
+ * View object for a role.
+ */
 public class RoleVo {
     private String nanoId;
     private String name;

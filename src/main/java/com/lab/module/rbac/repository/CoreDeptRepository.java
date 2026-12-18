@@ -5,6 +5,9 @@ import java.util.Collection;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+/**
+ * Spring Data JPA repository for {@link CoreDept}.
+ */
 public interface CoreDeptRepository
 extends JpaRepository<CoreDept, Long> {
     public CoreDept findByNanoId(String var1);

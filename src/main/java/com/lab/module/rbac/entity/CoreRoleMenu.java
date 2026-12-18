@@ -6,6 +6,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 
+/**
+ * JPA entity mapping the "core_role_menu" join table.
+ */
 @Entity
 @Table(name="core_role_menu")
 @IdClass(value=CoreRoleMenuId.class)

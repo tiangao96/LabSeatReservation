@@ -9,6 +9,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Spring Data JPA repository for {@link CoreRoleMenu}.
+ */
 public interface CoreRoleMenuRepository
 extends JpaRepository<CoreRoleMenu, CoreRoleMenuId> {
     @Query(value="SELECT DISTINCT rm.menu_id FROM core_user_role ur JOIN core_role_menu rm ON rm.role_id = ur.role_id WHERE ur.user_id = :userId AND ur.is_deleted = 0", nativeQuery=true)

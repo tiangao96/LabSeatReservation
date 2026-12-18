@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "core_permission" table.
+ */
 @Entity
 @Table(name="core_permission")
 @SQLRestriction(value="is_deleted = 0")

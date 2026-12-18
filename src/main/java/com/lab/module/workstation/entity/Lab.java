@@ -7,6 +7,9 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "lab" table.
+ */
 @Entity
 @Table(name="lab")
 @SQLRestriction(value="is_deleted = 0")

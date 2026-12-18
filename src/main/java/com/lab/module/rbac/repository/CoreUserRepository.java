@@ -9,6 +9,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/**
+ * Spring Data JPA repository for {@link CoreUser}.
+ */
 public interface CoreUserRepository
 extends JpaRepository<CoreUser, Long> {
     public java.util.List<CoreUser> findByName(String name);

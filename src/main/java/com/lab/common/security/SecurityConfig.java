@@ -24,6 +24,9 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+/**
+ * Spring Security configuration (filter chain, CORS, password encoder).
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled=true)

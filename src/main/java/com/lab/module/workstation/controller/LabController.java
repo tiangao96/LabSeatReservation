@@ -20,6 +20,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for lab management and floor-plan layout.
+ */
 @Tag(name="\u5b9e\u9a8c\u5ba4") // Lab
 @RestController
 @RequestMapping(value={"/api/labs"})

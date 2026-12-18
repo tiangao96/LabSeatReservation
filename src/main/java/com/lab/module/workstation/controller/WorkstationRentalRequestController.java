@@ -38,6 +38,9 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * REST controller for workstation rental request approval.
+ */
 @Tag(name="\u5de5\u4f4d\u7533\u8bf7") // Workstation application
 @RestController
 @RequestMapping(value={"/api/workstation-rental-requests"})

@@ -2,6 +2,9 @@ package com.lab.common.util;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+/**
+ * Utility for extracting the client IP address from a request.
+ */
 public final class IpUtils {
     private IpUtils() {
     }

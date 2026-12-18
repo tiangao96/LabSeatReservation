@@ -1,6 +1,9 @@
 package com.lab.module.rbac.dto;
 
 
+/**
+ * Request body for changing a user's mentor group.
+ */
 public class ChangeMentorGroupRequest {
     private String mentorGroupNanoId;
 

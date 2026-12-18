@@ -1,6 +1,9 @@
 package com.lab.module.rbac.dto;
 
 
+/**
+ * View object for a user's avatar.
+ */
 public class AvatarVo {
     private String avatarUrl;
 

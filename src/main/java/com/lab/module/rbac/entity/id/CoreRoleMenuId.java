@@ -2,6 +2,9 @@ package com.lab.module.rbac.entity.id;
 
 import java.io.Serializable;
 
+/**
+ * Composite primary key for {@link CoreRoleMenu}.
+ */
 public class CoreRoleMenuId
 implements Serializable {
     private Long roleId;

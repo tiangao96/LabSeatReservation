@@ -3,6 +3,9 @@ package com.lab.module.workstation.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * A single workstation's layout item in the floor-plan.
+ */
 public class WorkstationLayoutItem {
     @NotBlank(message="\u5de5\u4f4d\u6807\u8bc6\u4e0d\u80fd\u4e3a\u7a7a") // workstation identifier must not be blank
     private @NotBlank(message="\u5de5\u4f4d\u6807\u8bc6\u4e0d\u80fd\u4e3a\u7a7a") String workstationNanoId; // workstation identifier must not be blank

@@ -2,6 +2,9 @@ package com.lab.common.audit.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Query parameters for paging audit logs.
+ */
 public class AuditLogQueryRequest {
     private String keyword;
     private String module;

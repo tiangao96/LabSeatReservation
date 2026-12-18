@@ -4,6 +4,9 @@ import java.time.Duration;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
+/**
+ * Redis-backed JWT session (jti) store for revocation and TTL tracking.
+ */
 @Component
 public class SessionStore {
     private static final String KEY_PREFIX = "auth:session:";

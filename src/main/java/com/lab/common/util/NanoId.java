@@ -2,6 +2,9 @@ package com.lab.common.util;
 
 import java.security.SecureRandom;
 
+/**
+ * Utility for generating URL-safe Nano ID strings.
+ */
 public final class NanoId {
     private static final char[] ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-".toCharArray();
     private static final int SIZE = 21;

@@ -5,6 +5,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+/**
+ * Maps the avatar storage directory to a static resource URL.
+ */
 @Configuration
 public class StorageWebConfig
 implements WebMvcConfigurer {

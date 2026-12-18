@@ -8,6 +8,9 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import java.time.LocalDateTime;
 
+/**
+ * JPA entity listener that fills audit fields on persist and update.
+ */
 public class AuditListener {
     @PrePersist
     void prePersist(Object o) {

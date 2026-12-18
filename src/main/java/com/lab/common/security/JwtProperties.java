@@ -3,6 +3,9 @@ package com.lab.common.security;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Configuration properties for JWT (secret and TTLs).
+ */
 @Configuration
 @ConfigurationProperties(prefix="app.jwt")
 public class JwtProperties {

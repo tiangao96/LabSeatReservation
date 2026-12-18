@@ -13,6 +13,9 @@ import java.util.Set;
 import javax.crypto.SecretKey;
 import org.springframework.stereotype.Component;
 
+/**
+ * Helper for creating and parsing JWT access/refresh tokens.
+ */
 @Component
 public class JwtUtil {
     private final SecretKey key;

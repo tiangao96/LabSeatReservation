@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for mentor group management.
+ */
 @Tag(name="\u5bfc\u5e08\u7ec4") // Mentor group
 @RestController
 @RequestMapping(value={"/api/mentor-groups"})

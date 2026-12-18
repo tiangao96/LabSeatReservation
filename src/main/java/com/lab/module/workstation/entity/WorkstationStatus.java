@@ -2,6 +2,9 @@ package com.lab.module.workstation.entity;
 
 import com.lab.module.workstation.entity.WorkstationStatus;
 
+/**
+ * Enumeration of workstation states with transition rules.
+ */
 public enum WorkstationStatus {
     IDLE,
     PRE_RESERVED,

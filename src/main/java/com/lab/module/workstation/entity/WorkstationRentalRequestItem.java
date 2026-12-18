@@ -6,6 +6,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "workstation_rental_request_item" table.
+ */
 @Entity
 @Table(name="workstation_rental_request_item")
 @SQLRestriction(value="is_deleted = 0")

@@ -1,6 +1,9 @@
 package com.lab.module.workstation.dto;
 
 
+/**
+ * View object for a seat-occupation candidate.
+ */
 public class SeatCandidateVo {
     private String nanoId;
     private String name;

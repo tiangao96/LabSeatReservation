@@ -3,6 +3,9 @@ package com.lab.module.workstation.dto;
 import jakarta.validation.constraints.NotBlank;
 import java.math.BigDecimal;
 
+/**
+ * Request body for creating/updating a lab.
+ */
 public class LabCreateRequest {
     @NotBlank(message="\u5b9e\u9a8c\u5ba4\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // lab name must not be blank
     private @NotBlank(message="\u5b9e\u9a8c\u5ba4\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // lab name must not be blank

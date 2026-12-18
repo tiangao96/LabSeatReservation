@@ -11,6 +11,9 @@ import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+/**
+ * Scheduled job that auto-releases expired monthly rentals.
+ */
 @Component
 public class WorkstationRentalExpiryJob {
     private static final Logger log = LoggerFactory.getLogger(WorkstationRentalExpiryJob.class);

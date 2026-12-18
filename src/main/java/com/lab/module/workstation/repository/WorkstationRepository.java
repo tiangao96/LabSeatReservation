@@ -8,6 +8,9 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/**
+ * Spring Data JPA repository for {@link Workstation}.
+ */
 public interface WorkstationRepository
 extends JpaRepository<Workstation, Long> {
     public Workstation findByNanoId(String var1);

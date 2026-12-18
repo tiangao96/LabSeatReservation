@@ -2,6 +2,9 @@ package com.lab.common.audit;
 
 import com.lab.common.audit.AuditLogEntry;
 
+/**
+ * Fluent builder value object describing a single audit log entry.
+ */
 public class AuditLogEntry {
     private final Long userId;
     private final String username;

@@ -3,6 +3,9 @@ package com.lab.common.security.crypto;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Configuration properties for RSA login-password encryption.
+ */
 @Configuration
 @ConfigurationProperties(prefix="app.crypto.rsa")
 public class RsaCryptoProperties {

@@ -18,6 +18,9 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+/**
+ * Servlet filter that validates the JWT and populates the security context.
+ */
 @Component
 public class JwtAuthFilter
 extends OncePerRequestFilter {

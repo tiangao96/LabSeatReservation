@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for department management.
+ */
 @Tag(name="\u90e8\u95e8") // Department
 @RestController
 @RequestMapping(value={"/api/depts"})

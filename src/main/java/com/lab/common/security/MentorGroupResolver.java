@@ -1,5 +1,8 @@
 package com.lab.common.security;
 
+/**
+ * Strategy for resolving mentor group id/name/nano-id.
+ */
 public interface MentorGroupResolver {
     public String resolveNanoId(Long var1);
 

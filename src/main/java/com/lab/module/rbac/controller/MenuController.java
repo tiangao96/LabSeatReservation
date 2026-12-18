@@ -20,6 +20,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for menu management.
+ */
 @Tag(name="\u83dc\u5355") // Menu
 @RestController
 @RequestMapping(value={"/api/menus"})

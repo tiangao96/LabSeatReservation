@@ -3,6 +3,9 @@ package com.lab.module.workstation.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 
+/**
+ * View object for a workstation.
+ */
 public class WorkstationVo {
     private String nanoId;
     private String code;

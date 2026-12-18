@@ -7,6 +7,9 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
+/**
+ * ApplicationRunner that preloads caches into Redis at startup.
+ */
 @Component
 public class RedisWarmupRunner
 implements ApplicationRunner {

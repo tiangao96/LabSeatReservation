@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for permission management.
+ */
 @Tag(name="\u6743\u9650") // Permission
 @RestController
 @RequestMapping(value={"/api/permissions"})

@@ -3,6 +3,9 @@ package com.lab.module.workstation.dto;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
+/**
+ * Request body for creating/updating equipment.
+ */
 public class EquipmentCreateRequest {
     @NotBlank(message="\u8bbe\u5907\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // equipment name must not be blank
     private @NotBlank(message="\u8bbe\u5907\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // equipment name must not be blank

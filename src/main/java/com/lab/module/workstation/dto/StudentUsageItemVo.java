@@ -2,6 +2,9 @@ package com.lab.module.workstation.dto;
 
 import java.math.BigDecimal;
 
+/**
+ * View object for a student's usage item.
+ */
 public class StudentUsageItemVo {
     private String studentUserNanoId;
     private String studentUserName;

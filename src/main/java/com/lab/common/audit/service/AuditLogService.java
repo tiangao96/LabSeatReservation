@@ -22,6 +22,9 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Service that persists audit log entries and queries them by filter.
+ */
 @Service
 public class AuditLogService {
     private static final Logger log = LoggerFactory.getLogger(AuditLogService.class);

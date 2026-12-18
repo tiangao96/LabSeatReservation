@@ -9,6 +9,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import java.time.LocalDateTime;
 
+/**
+ * Base entity carrying id, nano-id, soft-delete flag and audit columns.
+ */
 @MappedSuperclass
 @EntityListeners(value={AuditListener.class})
 public abstract class BaseEntity {

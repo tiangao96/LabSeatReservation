@@ -2,6 +2,9 @@ package com.lab.module.workstation.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * View object for a workstation occupancy history record.
+ */
 public class OccupancyHistoryVo {
     private String nanoId;
     private String occupancyType;

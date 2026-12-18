@@ -20,6 +20,9 @@ import java.nio.charset.StandardCharsets;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+/**
+ * Filter that decrypts the RSA-encrypted login password before authentication.
+ */
 @Component
 public class LoginDecryptFilter
 extends OncePerRequestFilter {

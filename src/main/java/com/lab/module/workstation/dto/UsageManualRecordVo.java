@@ -3,6 +3,9 @@ package com.lab.module.workstation.dto;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+/**
+ * View object for a manual usage supplement record.
+ */
 public class UsageManualRecordVo {
     private String nanoId;
     private String teacherName;

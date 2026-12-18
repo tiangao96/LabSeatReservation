@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/**
+ * Spring Data JPA repository for {@link CorePermission}.
+ */
 public interface CorePermissionRepository
 extends JpaRepository<CorePermission, Long> {
     public List<CorePermission> findAllByNanoIdIn(Collection<String> var1);

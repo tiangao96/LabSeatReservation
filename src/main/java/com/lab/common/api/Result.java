@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.lab.common.api.ResultCode;
 import java.time.Instant;
 
+/**
+ * Unified API response envelope (code, message, data, timestamp).
+ */
 @JsonInclude(value=JsonInclude.Include.NON_NULL)
 public class Result<T> {
     private int code;

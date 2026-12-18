@@ -11,6 +11,9 @@ import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "workstation" table.
+ */
 @Entity
 @Table(name="workstation")
 @SQLRestriction(value="is_deleted = 0")

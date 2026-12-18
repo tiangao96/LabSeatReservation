@@ -12,6 +12,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "workstation_occupancy_history" table.
+ */
 @Entity
 @Table(name="workstation_occupancy_history")
 @SQLRestriction(value="is_deleted = 0")

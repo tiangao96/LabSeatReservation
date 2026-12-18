@@ -11,6 +11,9 @@ import java.util.regex.Pattern;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * Pure helper for rental calculations (month span, per-workstation area).
+ */
 public final class RentalCalculator {
     private static final Pattern MONTH_PATTERN = Pattern.compile("^(\\d{4})-(0[1-9]|1[0-2])$");
 

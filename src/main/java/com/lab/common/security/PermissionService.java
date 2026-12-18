@@ -4,6 +4,9 @@ import com.lab.common.security.SecurityContextUtil;
 import com.lab.common.security.UserPrincipal;
 import org.springframework.stereotype.Component;
 
+/**
+ * Runtime permission checks against the current authenticated principal.
+ */
 @Component(value="perm")
 public class PermissionService {
     public boolean has(String code) {

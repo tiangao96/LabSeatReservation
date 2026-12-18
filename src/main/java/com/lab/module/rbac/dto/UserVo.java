@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * View object for a user.
+ */
 public class UserVo {
     private String nanoId;
     private String username;

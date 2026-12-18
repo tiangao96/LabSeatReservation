@@ -17,6 +17,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Mentor group management business logic (3-level tree).
+ */
 @Service
 public class MentorGroupService {
     private static final int MAX_LEVEL = 3;

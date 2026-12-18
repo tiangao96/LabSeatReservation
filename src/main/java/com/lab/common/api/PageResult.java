@@ -3,6 +3,9 @@ package com.lab.common.api;
 import java.util.List;
 import org.springframework.data.domain.Page;
 
+/**
+ * Generic pagination envelope carrying a page of records plus the total count.
+ */
 public class PageResult<T> {
     private List<T> records;
     private long total;

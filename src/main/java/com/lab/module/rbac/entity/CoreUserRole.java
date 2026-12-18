@@ -8,6 +8,9 @@ import jakarta.persistence.IdClass;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "core_user_role" join table.
+ */
 @Entity
 @Table(name="core_user_role")
 @SQLRestriction(value="is_deleted = 0")

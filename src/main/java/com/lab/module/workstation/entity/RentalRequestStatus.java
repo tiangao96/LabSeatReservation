@@ -1,5 +1,8 @@
 package com.lab.module.workstation.entity;
 
+/**
+ * Enumeration of rental request lifecycle states.
+ */
 public enum RentalRequestStatus {
     PENDING,
     APPROVED,

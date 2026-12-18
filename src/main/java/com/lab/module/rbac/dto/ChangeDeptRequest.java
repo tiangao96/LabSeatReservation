@@ -1,6 +1,9 @@
 package com.lab.module.rbac.dto;
 
 
+/**
+ * Request body for changing a user's department.
+ */
 public class ChangeDeptRequest {
     private String deptNanoId;
 

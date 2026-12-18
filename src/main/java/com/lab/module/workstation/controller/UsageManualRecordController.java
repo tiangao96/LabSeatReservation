@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for manual usage supplement records.
+ */
 @Tag(name = "\u5de5\u4f4d\u7528\u65f6\u7edf\u8ba1-\u624b\u52a8\u8865\u5145") // workstation usage statistics - manual supplement
 @RestController
 @RequestMapping(value = {"/api/usage-manual-records"})

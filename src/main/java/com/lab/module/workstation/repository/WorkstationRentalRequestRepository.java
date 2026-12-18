@@ -7,6 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+/**
+ * Spring Data JPA repository for {@link WorkstationRentalRequest}.
+ */
 public interface WorkstationRentalRequestRepository
 extends JpaRepository<WorkstationRentalRequest, Long> {
     public WorkstationRentalRequest findByNanoId(String var1);

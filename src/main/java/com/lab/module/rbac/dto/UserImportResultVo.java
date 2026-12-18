@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import com.lab.module.rbac.dto.UserImportResultVo;
 import java.util.List;
 
+/**
+ * Result of a batch user import (counts and per-row failures).
+ */
 public class UserImportResultVo {
     private int total;
     private int success;

@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
+/**
+ * Request body for assigning menus to a role.
+ */
 public class AssignMenusRequest {
     @NotNull(message="\u83dc\u5355\u5217\u8868\u4e0d\u80fd\u4e3a null") // menu list must not be null
     private @NotNull(message="\u83dc\u5355\u5217\u8868\u4e0d\u80fd\u4e3a null") List<String> menuNanoIds; // menu list must not be null

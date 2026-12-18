@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for querying operation audit logs.
+ */
 @Tag(name="\u64cd\u4f5c\u5ba1\u8ba1\u65e5\u5fd7") // operation audit log
 @RestController
 @RequestMapping(value={"/api/audit-logs"})

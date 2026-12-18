@@ -7,6 +7,9 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "usage_manual_record" table.
+ */
 @Entity
 @Table(name = "usage_manual_record")
 @SQLRestriction(value = "is_deleted = 0")

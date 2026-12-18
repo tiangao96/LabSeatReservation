@@ -21,6 +21,9 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Scheduled job that releases workstations when students graduate.
+ */
 @Component
 public class StudentGraduationReleaseJob {
     private static final Logger log = LoggerFactory.getLogger(StudentGraduationReleaseJob.class);

@@ -7,6 +7,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "core_user" table.
+ */
 @Entity
 @Table(name="core_user")
 @SQLRestriction(value="is_deleted = 0")

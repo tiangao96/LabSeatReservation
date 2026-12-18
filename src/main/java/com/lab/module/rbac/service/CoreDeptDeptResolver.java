@@ -13,6 +13,9 @@ import java.util.Map;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
+/**
+ * {@link DeptResolver} backed by the department repository.
+ */
 @Component
 public class CoreDeptDeptResolver
 implements DeptResolver {

@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import cn.idev.excel.annotation.ExcelProperty;
 
+/**
+ * Row model for the Excel user import template.
+ */
 public class UserImportRow {
     @ExcelProperty(value={"\u7528\u6237\u540d"}, index=0) // username
     private String username;

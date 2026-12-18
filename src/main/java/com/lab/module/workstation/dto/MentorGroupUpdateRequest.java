@@ -1,5 +1,8 @@
 package com.lab.module.workstation.dto;
 
+/**
+ * Request body for changing a workstation's mentor group.
+ */
 public class MentorGroupUpdateRequest {
     private String mentorGroupNanoId;
     private String mentorGroupName;

@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for equipment management.
+ */
 @Tag(name="\u8bbe\u5907") // Equipment
 @RestController
 @RequestMapping(value={"/api/equipment"})

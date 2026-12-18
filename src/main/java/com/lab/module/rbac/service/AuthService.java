@@ -20,6 +20,9 @@ import java.util.UUID;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+/**
+ * Authentication business logic (login, refresh, logout, me).
+ */
 @Service
 public class AuthService {
     private final CoreUserRepository userRepository;

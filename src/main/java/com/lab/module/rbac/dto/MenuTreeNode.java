@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Node of the menu tree returned to the frontend.
+ */
 public class MenuTreeNode {
     private String nanoId;
     private String name;

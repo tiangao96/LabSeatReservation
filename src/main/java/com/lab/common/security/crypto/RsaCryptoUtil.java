@@ -17,6 +17,9 @@ import org.springframework.stereotype.Component;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * RSA encrypt/decrypt helper for the login password exchange.
+ */
 @Component
 public class RsaCryptoUtil {
     private static final String TRANSFORMATION = "RSA/ECB/PKCS1Padding";

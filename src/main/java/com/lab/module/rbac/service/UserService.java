@@ -47,6 +47,9 @@ import org.springframework.web.multipart.MultipartFile;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * User management business logic (CRUD, roles, dept, avatar, import).
+ */
 @Service
 public class UserService {
     private final CoreUserRepository userRepository;

@@ -42,6 +42,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for workstations, rentals, seat occupation and usage.
+ */
 @Tag(name="\u5de5\u4f4d") // Workstation
 @RestController
 @RequestMapping(value={"/api/workstations"})

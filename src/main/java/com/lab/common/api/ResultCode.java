@@ -1,6 +1,9 @@
 package com.lab.common.api;
 
 
+/**
+ * Enumeration of API result codes and their default messages.
+ */
 public enum ResultCode {
     SUCCESS(0, "success"),
     BAD_REQUEST(400, "\u8bf7\u6c42\u53c2\u6570\u9519\u8bef"), // bad request / invalid parameter

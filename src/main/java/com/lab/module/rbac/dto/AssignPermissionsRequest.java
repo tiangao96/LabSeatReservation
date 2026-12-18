@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
+/**
+ * Request body for assigning permissions to a role.
+ */
 public class AssignPermissionsRequest {
     @NotNull(message="\u6743\u9650\u5217\u8868\u4e0d\u80fd\u4e3a null\uff08\u53ef\u4e3a\u7a7a\u5217\u8868\u8868\u793a\u6e05\u7a7a\uff09") // permission list must not be null (empty list clears all)
     private @NotNull(message="\u6743\u9650\u5217\u8868\u4e0d\u80fd\u4e3a null\uff08\u53ef\u4e3a\u7a7a\u5217\u8868\u8868\u793a\u6e05\u7a7a\uff09") List<String> permissionNanoIds; // permission list must not be null (empty list clears all)

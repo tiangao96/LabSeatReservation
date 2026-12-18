@@ -15,6 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Business logic for the workstation-to-mentor-group relationship.
+ */
 @Service
 public class WorkstationMentorService {
     private final WorkstationRepository workstationRepository;

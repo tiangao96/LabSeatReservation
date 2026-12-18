@@ -1,6 +1,9 @@
 package com.lab.module.workstation.dto;
 
 
+/**
+ * Request body for rejecting a rental request.
+ */
 public class RentalRejectRequest {
     private String rejectReason;
 

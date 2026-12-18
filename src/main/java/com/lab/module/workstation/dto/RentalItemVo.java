@@ -1,6 +1,9 @@
 package com.lab.module.workstation.dto;
 
 
+/**
+ * View object for a workstation rental request item.
+ */
 public class RentalItemVo {
     private String workstationNanoId;
     private String workstationCode;

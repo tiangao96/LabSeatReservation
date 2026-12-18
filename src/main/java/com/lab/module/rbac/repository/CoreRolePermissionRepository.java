@@ -9,6 +9,9 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Spring Data JPA repository for {@link CoreRolePermission}.
+ */
 public interface CoreRolePermissionRepository
 extends JpaRepository<CoreRolePermission, CoreRolePermissionId> {
     @Query(value="SELECT rp.permissionId FROM CoreRolePermission rp WHERE rp.id.roleId = :roleId")

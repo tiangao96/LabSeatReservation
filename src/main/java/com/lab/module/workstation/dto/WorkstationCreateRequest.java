@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.lab.module.workstation.entity.WorkstationType;
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request body for creating/updating a workstation.
+ */
 public class WorkstationCreateRequest {
     @NotBlank(message="\u5de5\u4f4d\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a") // workstation code must not be blank
     private @NotBlank(message="\u5de5\u4f4d\u7f16\u53f7\u4e0d\u80fd\u4e3a\u7a7a") String code; // workstation code must not be blank

@@ -9,6 +9,9 @@ import java.util.List;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 
+/**
+ * Loads a user's permissions, roles and menu ids from the database.
+ */
 @Service
 public class PermissionLoader {
     private final CoreRoleRepository roleRepository;

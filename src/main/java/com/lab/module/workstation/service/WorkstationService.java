@@ -37,6 +37,9 @@ import org.springframework.transaction.annotation.Transactional;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * Core workstation business logic (CRUD, seat occupation, release, status, usage).
+ */
 @Service
 public class WorkstationService {
     private final WorkstationRepository workstationRepository;

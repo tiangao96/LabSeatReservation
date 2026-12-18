@@ -1,6 +1,9 @@
 package com.lab.module.rbac.dto;
 
 
+/**
+ * View object for a permission.
+ */
 public class PermissionVo {
     private String nanoId;
     private String name;

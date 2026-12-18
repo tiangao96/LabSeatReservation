@@ -7,6 +7,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * Static accessors for the current authenticated principal.
+ */
 public final class SecurityContextUtil {
     private SecurityContextUtil() {
     }

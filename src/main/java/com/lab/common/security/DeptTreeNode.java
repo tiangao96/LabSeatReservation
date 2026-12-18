@@ -3,6 +3,9 @@ package com.lab.common.security;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Node of the department tree returned to the frontend.
+ */
 public class DeptTreeNode {
     private String nanoId;
     private String name;

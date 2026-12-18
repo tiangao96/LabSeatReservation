@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request body for creating/updating a menu.
+ */
 public class MenuCreateRequest {
     @NotBlank(message="\u83dc\u5355\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // menu name must not be blank
     private @NotBlank(message="\u83dc\u5355\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // menu name must not be blank

@@ -11,6 +11,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Manual usage supplement record business logic.
+ */
 @Service
 public class UsageManualRecordService {
     private final UsageManualRecordRepository repository;

@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
+/**
+ * Request body for assigning roles to a user.
+ */
 public class AssignRolesRequest {
     @NotNull(message="\u89d2\u8272\u5217\u8868\u4e0d\u80fd\u4e3a null") // role list must not be null
     private @NotNull(message="\u89d2\u8272\u5217\u8868\u4e0d\u80fd\u4e3a null") List<String> roleNanoIds; // role list must not be null

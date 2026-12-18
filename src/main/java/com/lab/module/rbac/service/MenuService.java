@@ -20,6 +20,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Menu management and per-user menu tree building.
+ */
 @Service
 public class MenuService {
     private final CoreRoleMenuRepository roleMenuRepository;

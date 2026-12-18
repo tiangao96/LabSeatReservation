@@ -8,6 +8,9 @@ import java.util.Set;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+/**
+ * Authenticated principal holding user identity, permissions and roles.
+ */
 public class UserPrincipal
 implements UserDetails {
     private final Long id;

@@ -1,6 +1,9 @@
 package com.lab.module.workstation.dto;
 
 
+/**
+ * Request body for releasing a workstation.
+ */
 public class ReleaseRequest {
     private String endMonth;
 

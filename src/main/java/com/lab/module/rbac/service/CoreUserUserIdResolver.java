@@ -11,6 +11,9 @@ import org.springframework.stereotype.Component;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * {@link UserIdResolver} backed by the user repository.
+ */
 @Component
 public class CoreUserUserIdResolver
 implements UserIdResolver {

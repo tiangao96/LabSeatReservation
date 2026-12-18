@@ -21,6 +21,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for role management.
+ */
 @Tag(name="\u89d2\u8272") // Role
 @RestController
 @RequestMapping(value={"/api/roles"})

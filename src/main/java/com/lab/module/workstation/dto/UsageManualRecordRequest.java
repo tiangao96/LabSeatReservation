@@ -3,6 +3,9 @@ package com.lab.module.workstation.dto;
 import jakarta.validation.constraints.NotBlank;
 import java.math.BigDecimal;
 
+/**
+ * Request body for a manual usage supplement record.
+ */
 public class UsageManualRecordRequest {
     private String teacherName;
     @NotBlank(message = "\u623f\u95f4\u53f7\u4e0d\u80fd\u4e3a\u7a7a") // room code must not be blank

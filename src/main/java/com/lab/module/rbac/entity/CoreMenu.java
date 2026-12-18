@@ -6,6 +6,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "core_menu" table.
+ */
 @Entity
 @Table(name="core_menu")
 @SQLRestriction(value="is_deleted = 0")

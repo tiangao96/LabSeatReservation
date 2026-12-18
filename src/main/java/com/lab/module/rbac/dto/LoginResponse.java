@@ -3,6 +3,9 @@ package com.lab.module.rbac.dto;
 import com.lab.module.rbac.dto.LoginResponse;
 import java.util.Set;
 
+/**
+ * Response body for login/refresh carrying tokens and profile.
+ */
 public class LoginResponse {
     private String nanoId;
     private String username;

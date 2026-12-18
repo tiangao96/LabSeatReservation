@@ -17,6 +17,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Department management business logic (tree, create, update, delete).
+ */
 @Service
 public class DeptService {
     private final CoreDeptRepository deptRepository;

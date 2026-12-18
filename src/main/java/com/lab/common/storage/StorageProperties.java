@@ -5,6 +5,9 @@ import java.util.Set;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Configuration properties for file storage (root path, URL prefix, limits).
+ */
 @Configuration
 @ConfigurationProperties(prefix="app.storage")
 public class StorageProperties {

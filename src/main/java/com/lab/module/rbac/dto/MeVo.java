@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import java.util.Set;
 
+/**
+ * View object for the current user's profile.
+ */
 public class MeVo {
     private String nanoId;
     private String username;

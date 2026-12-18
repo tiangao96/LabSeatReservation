@@ -6,6 +6,9 @@ import com.lab.module.rbac.entity.CoreMentorGroup;
 import com.lab.module.rbac.repository.CoreMentorGroupRepository;
 import org.springframework.stereotype.Component;
 
+/**
+ * {@link MentorGroupResolver} backed by the mentor group repository.
+ */
 @Component
 public class CoreMentorGroupMentorGroupResolver
 implements MentorGroupResolver {

@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request body for creating/updating a mentor group.
+ */
 public class MentorGroupCreateRequest {
     @NotBlank(message="\u5bfc\u5e08\u7ec4\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // mentor group name must not be blank
     private @NotBlank(message="\u5bfc\u5e08\u7ec4\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // mentor group name must not be blank

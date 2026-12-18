@@ -31,6 +31,9 @@ import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
+/**
+ * AOP aspect that intercepts @AuditLog methods and records audit entries.
+ */
 @Aspect
 @Component
 public class AuditLogAspect {

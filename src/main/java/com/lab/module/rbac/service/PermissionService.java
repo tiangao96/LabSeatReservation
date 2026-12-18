@@ -14,6 +14,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Permission management business logic.
+ */
 @Service
 public class PermissionService {
     private final CorePermissionRepository permissionRepository;

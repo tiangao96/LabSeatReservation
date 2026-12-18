@@ -23,6 +23,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Tracks workstation occupancy segments and area snapshots.
+ */
 @Service
 public class WorkstationOccupancyHistoryService {
     private static final Logger log = LoggerFactory.getLogger(WorkstationOccupancyHistoryService.class);

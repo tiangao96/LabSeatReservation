@@ -28,6 +28,9 @@ import org.springframework.transaction.annotation.Transactional;
  * <p>This class deliberately uses {@link JdbcTemplate} rather than JPA: the primary key is composite and must be
  * persisted immediately within the transaction (not deferred to flush), otherwise the check-then-insert window remains.
  */
+/**
+ * App-level guard that claims workstation-months to prevent conflicts.
+ */
 @Service
 public class SeatMonthClaimService {
 

@@ -28,6 +28,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+/**
+ * REST controller for user management and avatar/import operations.
+ */
 @Tag(name="\u7528\u6237") // User
 @RestController
 @RequestMapping(value={"/api/users"})

@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
 
+/**
+ * JPA entity mapping the "audit_log" table.
+ */
 @Entity
 @Table(name="audit_log")
 public class AuditLog {

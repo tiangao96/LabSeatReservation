@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * REST controller for authentication (login, refresh, logout, me, public key).
+ */
 @Tag(name="\u8ba4\u8bc1") // Authentication
 @RestController
 @RequestMapping(value={"/api/auth"})

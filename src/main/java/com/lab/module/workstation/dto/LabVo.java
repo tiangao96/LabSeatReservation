@@ -2,6 +2,9 @@ package com.lab.module.workstation.dto;
 
 import java.math.BigDecimal;
 
+/**
+ * View object for a lab.
+ */
 public class LabVo {
     private String nanoId;
     private String name;

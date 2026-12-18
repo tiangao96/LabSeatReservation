@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request body for creating/updating a role.
+ */
 public class RoleCreateRequest {
     @NotBlank(message="\u89d2\u8272\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // role name must not be blank
     private @NotBlank(message="\u89d2\u8272\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // role name must not be blank

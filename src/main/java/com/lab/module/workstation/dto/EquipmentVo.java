@@ -2,6 +2,9 @@ package com.lab.module.workstation.dto;
 
 import java.time.LocalDate;
 
+/**
+ * View object for equipment.
+ */
 public class EquipmentVo {
     private String nanoId;
     private String name;

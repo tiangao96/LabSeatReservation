@@ -47,6 +47,9 @@ import org.springframework.transaction.annotation.Transactional;
 /*
  * Exception performing whole class analysis ignored.
  */
+/**
+ * Workstation rental request business logic (create, approve, reject, cancel, usage).
+ */
 @Service
 public class WorkstationRentalRequestService {
     private final WorkstationRentalRequestRepository requestRepository;

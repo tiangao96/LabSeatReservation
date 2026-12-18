@@ -6,6 +6,9 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
 import java.time.LocalDateTime;
 
+/**
+ * Base entity carrying the system audit columns (creator/modifier/dept/timestamps).
+ */
 @MappedSuperclass
 @EntityListeners(value={AuditListener.class})
 public abstract class AuditEntity {

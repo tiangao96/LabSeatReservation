@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.SQLRestriction;
 
+/**
+ * JPA entity mapping the "core_mentor_group" table.
+ */
 @Entity
 @Table(name="core_mentor_group")
 @SQLRestriction(value="is_deleted = 0")

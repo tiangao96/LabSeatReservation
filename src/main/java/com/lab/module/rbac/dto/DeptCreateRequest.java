@@ -2,6 +2,9 @@ package com.lab.module.rbac.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
+/**
+ * Request body for creating/updating a department.
+ */
 public class DeptCreateRequest {
     @NotBlank(message="\u90e8\u95e8\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") // department name must not be blank
     private @NotBlank(message="\u90e8\u95e8\u540d\u79f0\u4e0d\u80fd\u4e3a\u7a7a") String name; // department name must not be blank

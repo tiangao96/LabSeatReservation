@@ -19,8 +19,8 @@ rejection result in the "duplicate booking" experiment below is the SeatSurfing
 cell of Table 9.
 
 Compares LabWorkstation with **SeatSurfing 1.138.1** on the "duplicate booking is
-rejected" path that the two systems share. SeatSurfing allocates *seats/rooms by
-time slot* (person × day); LabWorkstation allocates *seats by calendar month*
+rejected" path that the two systems share. SeatSurfing allocates *desks/rooms by
+one-hour time slot* (desk × one-hour slot); LabWorkstation allocates *seats by calendar month*
 (group × month). What is comparable is the guarantee that two concurrent attempts
 to book the same allocatable unit for the same interval yield exactly one success
 and one rejection — i.e. no double allocation.
@@ -93,7 +93,7 @@ commit cells so that no cell measured conflict handling.
 | Path | LibreBooking 7.1.0 | SeatSurfing 1.138.1 | LabWorkstation |
 |---|---|---|---|
 | Duplicate allocation of the same unit/interval | 20/20 rejected | 20/20 rejected (1 win + 1 conflict) | 0 double allocations under the concurrency guard |
-| Allocation unit | 1-hour slot | seat × time slot | seat × calendar month (group) |
+| Allocation unit | 1-hour slot | desk × one-hour slot | seat × calendar month (group) |
 
 Both reference systems reject the duplicate; the article's contribution is the
 group-per-month seat model plus the occupancy state machine, which neither reference

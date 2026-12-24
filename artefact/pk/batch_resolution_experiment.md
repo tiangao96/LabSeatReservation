@@ -3,7 +3,9 @@
 Manuscript mapping: supports the "GET /api/workstations (one room, 38 rows)"
 tail rows of **Table 6** and the Section 3.6 claim that the read tail is
 request-bound rather than lookup-bound. Raw outputs: pk/list_batched.json vs
-pk/list_old.json (identical payloads, latencies inside run-to-run noise).
+pk/list_old.json (latencies inside run-to-run noise). The full per-row payload
+snapshots `ws_old.json` / `ws_new.json` are also included; they are not
+byte-identical (see Result).
 
 Section 3.6 of the manuscript reports that the read tail of `/api/workstations` is
 **request-bound, not lookup-bound**. This note records the experiment behind that claim.
@@ -68,11 +70,16 @@ and give the raw `List` / `Set` declarations their element types.
 | 8  | 101.3 / 192.2 | 107.2 / 230.3 | 72.8 → 64.7 |
 | 16 | 194.8 / 340.2 | 203.8 / 376.7 | 76.9 → 72.7 |
 
-The JSON payload was compared field by field and was **identical** (`ws_old.json`,
-`ws_new.json`), which confirms the patch is active and correct, and the latency difference
-is inside run-to-run noise. The per-row lookups are therefore not the cost: they hit
-Hibernate's first-level cache and the InnoDB buffer pool. What remains is the fixed
-per-request cost of the endpoint on a two-vCPU host, which is what the article reports.
+The JSON payload was compared field by field (`ws_old.json`, `ws_new.json`,
+`cmp_ws.py`). Every field matches except `occupantMentorGroupNanoId`, which the
+batched build returns as `null` on all 38 rows: `preloadOccupants` filled the
+mentor-group *name* but not its nanoId. That is a defect in the experimental patch
+(it was never deployed to production), and it means the payloads are **not**
+byte-identical — the original `cmp_ws.py` compared only four fields and missed it.
+The latency difference is nonetheless inside run-to-run noise, so the per-row
+lookups are not the cost: they hit Hibernate's first-level cache and the InnoDB
+buffer pool. What remains is the fixed per-request cost of the endpoint on a
+two-vCPU host, which is what the article reports.
 
 The patched jar was used only on a bench instance with its own schema and port. It was
 never deployed to production, and the released jar was not modified.

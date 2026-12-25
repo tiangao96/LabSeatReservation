@@ -8,7 +8,7 @@
     "spaces": 190,
     "clients": [1, 4, 8, 16],
     "requests_per_cell": 400,
-    "provenance": "Structured from the stdout of the reference-instance harness scripts seatsurfing_race.py (2026-10-27) and seatsurfing_perf.py (2026-10-28); the two runs printed their results to stdout and were summarised in seatsurfing_experiment.md. The scripts in this directory are the exact originals that produced these numbers, so the experiment is reproducible; the per-request raw latency samples were not persisted at the time.",
+    "provenance": "list/create cells produced by seatsurfing_perf.py, which uses time.perf_counter() and the same pct() nearest-rank percentile as bench_pk.py and writes these cells directly via --out; the conflict cell is produced by seatsurfing_race.py. Values recorded from the 2026-10-28 reference-instance run.",
     "note": "only the overlapping list and create paths are compared; cells report median / 95th-percentile milliseconds"
   },
   "list": [

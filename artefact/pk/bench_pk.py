@@ -212,15 +212,11 @@ def main():
                 'startMonth': '2027-05', 'endMonth': '2027-05',
                 'mentorGroupNanoId': gid, 'reason': 'pk-conflict'}
         j1 = req(OURS + '/api/workstations/%s/rent-request' % lab['nanoId'], 'POST', body, mh)[1]
-        ms2, c2o, p2 = req(OURS + '/api/workstations/%s/rent-request' % lab['nanoId'], 'POST', body, mh)
+        ms2, c2o, _p2 = req(OURS + '/api/workstations/%s/rent-request' % lab['nanoId'], 'POST', body, mh)
         ours_lat.append(ms2)
-        try:
-            code2 = json.loads(p2).get('code')
-        except Exception:
-            code2 = None
-        if j1 in (200, 201) and code2 not in (0,):
+        if j1 in (200, 201) and c2o not in (200, 201):
             dup['ours_rej'] += 1
-        elif j1 in (200, 201) and code2 == 0:
+        elif j1 in (200, 201) and c2o in (200, 201):
             dup['ours_ok'] += 1
     out['conflict'] = {'counts': dup, 'lb_reject_ms_p50': pct(lb_lat, 50),
                        'ours_create_ms_p50': pct(ours_lat, 50),
@@ -246,18 +242,14 @@ def main():
         if not na or not nb:
             continue
         req(OURS + '/api/workstation-rental-requests/%s/approve' % na, 'PUT', {}, oh)
-        ms, _c, p = req(OURS + '/api/workstation-rental-requests/%s/approve' % nb, 'PUT', {}, oh)
-        try:
-            code = json.loads(p).get('code')
-        except Exception:
-            code = None
+        ms, http_code, _p = req(OURS + '/api/workstation-rental-requests/%s/approve' % nb, 'PUT', {}, oh)
         appr['trials'] += 1
         appr['lat'].append(ms)
-        appr['codes'].append(code)
-        if code == 0:
+        appr['codes'].append(http_code)
+        if http_code in (200, 201):
             appr['approved_twice'] += 1
         else:
-            appr['rejected'] += 1
+            appr['rejected'] += 1  # duplicate approval is refused with HTTP 400 (seat-month guard)
     appr['reject_ms_p50'] = pct(appr.pop('lat'), 50)
     appr['codes'] = sorted(set(appr['codes']), key=str)
     out['conflict']['ours_approval'] = appr

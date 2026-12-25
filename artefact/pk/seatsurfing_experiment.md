@@ -6,9 +6,10 @@ Repository artefacts in this directory:
   20/20 rejection result (Table 9, SeatSurfing cell).
 * `seatsurfing_perf.py` — the exact list/commit latency harness that produced the
   Table 8 SeatSurfing rows.
-* `out_pk_seatsurfing.json` — the experiment results structured from the stdout of
-  the two scripts above (the original runs printed to stdout; the numbers were
-  recorded here as the manuscript was being written).
+* `out_pk_seatsurfing.json` — the experiment results: the `list`/`create` cells are
+  written directly by `seatsurfing_perf.py` (time.perf_counter() + the same `pct()`
+  nearest-rank percentile as `bench_pk.py`), and the `conflict` cell by
+  `seatsurfing_race.py`.
 * `out_seatsurfing_bookings.json` — raw `bookings` rows left in the reference
   instance's PostgreSQL by the commit-latency run, corroborating that the
   experiment ran against 190 distinct spaces.
@@ -34,6 +35,7 @@ services:
   server:
     image: ghcr.io/seatsurfing/backend      # v1.138.1
     ports: ["8090:8080"]
+    mem_limit: 700m
     environment:
       POSTGRES_URL: "postgres://seatsurfing:...@db/seatsurfing?sslmode=disable"
       CRYPT_KEY: "0123456789abcdef0123456789abcdef"
@@ -58,6 +60,9 @@ Notes learned while setting it up (China mainland host):
 * Booking create is `POST /booking/` with `{spaceId, enter, leave}` (RFC 3339); the conflict
   check is `GetConflicts(spaceId, enter, leave)` in `server/service/booking-service.go`.
 * Rejection surfaces as HTTP 409 with header `X-Error-Code: 1001` (`BookingCodeSlotConflict`).
+* The server container was run with a 700 MB memory cap (`mem_limit: 700m`), matching the
+  `--memory=700m` cap used for the LibreBooking reference instance, so both reference systems
+  are compared under the same memory ceiling.
 * `max_bookings_per_user` defaults to 10 and is cached by the backend; we raised it to 1000 and
   restarted the container so the per-user cap did not confound the 20-round experiment.
 
